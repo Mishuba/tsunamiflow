@@ -2481,15 +2481,15 @@ export class maxwell extends core {
                 {
                     system: "homepage",
                     canvas: this.mainOffscreenCanvas,
-                    ai: this.ai.sprite,
+                    ai: this.Halu.sprite,
                     user: this.stickman
                 },
                 [
                     this.mainOffscreenCanvas,
-                    this.stickman.sprite, this.stickman.battleBackground, this.ai.sprite.sprite, this.ai.sprite.battleBackground
+                    this.stickman.sprite, this.stickman.battleBackground, this.Halu.sprite.sprite, this.Halu.sprite.battleBackground
                 ]
             ),
-                [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground, this.ai.sprite.sprite, this.ai.sprite.battleBackground]
+                [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground, this.Halu.sprite.sprite, this.Halu.sprite.battleBackground]
             );
 
             if (this.sharedWorker === null) {
