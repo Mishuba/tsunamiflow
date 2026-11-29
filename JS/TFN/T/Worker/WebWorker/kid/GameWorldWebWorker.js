@@ -610,7 +610,11 @@ class GameWorld {
 					this.stickman = event.data.payload.user;
 				}
 				if (this.worldai === null) {
-					this.worldai = event.data.payload.ai;
+					if (event.data.payload.ai === "") {
+						this.worldai = event.data.payload.user;
+					} else {
+						this.worldai = event.data.payload.ai;
+					}
 				}
 				console.log(`✅ sprite dialog = ${this.stickman.spriteDialog.homepage}, textWidth = ${this.stickman.textWidth}, textHeight = ${this.stickman.textHeight}, speedX = ${this.stickman.speedX}, speedY = ${this.stickman.speedY}, color = ${this.stickman.color}, width = ${this.stickman.width}, height = ${this.stickman.height}, offscreencanvas.width = ${this.offscreencanvas.width}, offscreencanvas.height = ${this.offscreencanvas.height}, sprite = ${this.stickman.sprite}, sx = ${this.stickman.sx}, sy = ${this.stickman.sy}, dw = ${this.stickman.dw}, dh = ${this.stickman.dh}`);
 
@@ -658,7 +662,11 @@ class GameWorld {
 						this.stickman = event.data.payload.user;
 					}
 					if (this.worldai === null) {
-						this.worldai = event.data.payload.ai;
+						if (event.data.payload.ai === "") {
+							this.worldai = event.data.payload.user;
+						} else {
+							this.worldai = event.data.payload.ai;
+						}
 					}
 
 					this.RaceAgainstTheUniverse(this.stickman);
@@ -679,7 +687,11 @@ class GameWorld {
 						this.stickman = event.data.payload.user;
 					}
 					if (this.worldai === null) {
-						this.worldai = event.data.payload.ai;
+						if (event.data.payload.ai === "") {
+							this.worldai = event.data.payload.user;
+						} else {
+							this.worldai = event.data.payload.ai;
+						}
 					}
 
 					this.planetUniverse(entity);

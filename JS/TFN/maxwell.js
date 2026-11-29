@@ -601,6 +601,21 @@ export class maxwell extends core {
                 this.stickman.battleBackground = await createImageBitmap(this.stickmanBackground);
             };
         }
+        if (option.ackmaHawk) {
+            this.ackmaHawk = option.ackmaHawk;
+        } else {
+            this.AckmaHawkSprite = new Image();
+            this.AckmaHawkSprite.src = `./standingNwalking2400.png`;
+            this.AckmaHawkSprite.onload = async () => {
+                this.ackmaHawk.sprite = await createImageBitmap(this.AckmaHawkSprite);
+            };
+
+            this.AckmaHawkBackground = new Image();
+            this.AckmaHawkBackground.src = "./Tsunami Flow Logo.png";
+            this.AckmaHawkBackground.onload = async () => {
+                this.ackmaHawk.battleBackground = await createImageBitmap(this.AckmaHawkBackground);
+            };
+        }
         if (option.Halu) {
             this.Halu = option.Halu;
         } else {
@@ -2500,14 +2515,14 @@ export class maxwell extends core {
                 {
                     system: "homepage",
                     canvas: this.mainOffscreenCanvas,
-                    ai: this.Halu.sprite,
+                    ai: "",
                     user: this.stickman
                 },
                 [
-                    this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground, this.Halu.sprite.sprite, this.Halu.sprite.battleBackground
+                    this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground
                 ]
             ),
-                [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground, this.Halu.sprite.sprite, this.Halu.sprite.battleBackground]
+                [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground]
             );
 
             if (this.sharedWorker === null) {
