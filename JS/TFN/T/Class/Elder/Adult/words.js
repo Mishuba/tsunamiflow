@@ -72,11 +72,13 @@ export class HeaderWords extends TsDomCanvas {
         return this.theWords;
     }
     WordOfTheDay(time) {
-        if (this.theWords === null || this.theWords === undefined) {
-                console.error("no words");
-                return;
-            } else {
-                this.theWords = Math.floor(Math.random() * this.WordOfTheDayArray.length);
+     if (this.WordOfTheDayArray.length === 0) {
+        console.error("no words");
+        return;
+    }
+
+    if (this.theWords === null || this.theWords === undefined) {
+        this.theWords = Math.floor(Math.random() * this.WordOfTheDayArray.length);
                 const wordEntry = this.WordOfTheDayArray[this.theWords];
                 this.FirstWord = wordEntry.word;
                 this.FirstDefinition = wordEntry.definition;
