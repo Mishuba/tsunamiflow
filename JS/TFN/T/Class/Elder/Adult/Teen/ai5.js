@@ -1,10 +1,10 @@
-import { Aiintermedi } from "./Child/Ai4";
+import { Aiintermedi } from "./Child/Ai4.js";
 
 
 export class AiAdvance extends Aiintermedi {
 
-    constructor() {
-
+    constructor(options = {}) {
+        super(options);
     }
     addFact(fact, metadata = true) {
         if (!fact) throw new Error('Fact is required');

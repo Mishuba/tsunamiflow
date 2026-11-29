@@ -1,10 +1,10 @@
-import { AiBasic } from "./Toddler/Ai3";
+import { AiBasic } from "./Toddler/Ai3.js";
 
 
 export class Aiintermedi extends AiBasic {
 
-    constructor() {
-
+    constructor(options = {}) {
+        super(options);
     }
     addNode(id, data = {}) {
         if (!id) throw new Error('Node id is required');

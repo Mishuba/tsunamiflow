@@ -1,10 +1,10 @@
-import { AiAdvance } from "./Teen/ai5"
+import { AiAdvance } from "./Teen/ai5.js"
 
 
 export class AiWizard extends AiAdvance {
 
-    constructor() {
-
+    constructor(options = {}) {
+        super(options);
     }
     _key(state) {
         return typeof state === 'string' ? state : JSON.stringify(state);

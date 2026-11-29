@@ -1,10 +1,10 @@
-import { AiInterface } from "./Fetus/ai";
+import { AiInterface } from "./Fetus/ai.js";
 
 
 export class AICore extends AiInterface {
 
-    constructor() {
-
+    constructor(options = {}) {
+        super(options);
     }
     sigmoid(x) {
         return 1 / (1 + Math.exp(-x));

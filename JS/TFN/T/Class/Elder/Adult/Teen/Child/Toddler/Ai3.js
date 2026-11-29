@@ -1,4 +1,4 @@
-import { AICore } from "./Infant/ai2";
+import { AICore } from "./Infant/ai2.js";
 
 
 export class AiBasic extends AICore {
@@ -265,8 +265,8 @@ export class AiBasic extends AICore {
         }
         return arr;
     }
-    constructor() {
-
+    constructor(options = {}) {
+        super(options);
     }
     // forward pipeline: filters is array of kernels for conv layer1, options may include pooling and activation
     // image: 2D (grayscale) or 3D [H][W][C]
