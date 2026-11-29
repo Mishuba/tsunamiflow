@@ -9,8 +9,9 @@ import { Studio } from "./T/Class/Studio.js";
 import { TsunamiLiveVideoController } from "./T/Class/LiveVidController.js";
 import { SimpleDQNModel } from "./T/Class/Elder/Adult/Teen/Child/Toddler/Infant/Fetus/ai.js";
 import { AiMaster } from "./T/Class/Elder/ai7.js";
+import { core } from "./T/Class/Elder/Adult/Teen/Child/Toddler/Infant/Fetus/core.js";
 
-export class maxwell {
+export class maxwell extends core {
     mainSectionWidth = 800;
     mainSectionHeight = 600;
     mainOffscreenCanvas = null;

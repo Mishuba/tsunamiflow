@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Character>
+    <Personal>
+        <Information>
+            <first_name>
+
+            </first_name>
+            <middle_name>
+
+            </middle_name>
+            <last_name>
+
+            </last_name>
+            <nick_name>
+
+            </nick_name>
+            <hometown>
+
+            </hometown>
+            <birthplace>
+
+            </birthplace>
+
+        </Information>
+        <Favorite>
+            <color>
+       
+            </color>
+            <food>
+
+            </food>
+            <word>
+
+            </word>
+            <pharse>
+
+            </pharse>   
+            <location>
+
+            </location>
+
+        </Favorite>
+                <Innate>
+            <Race>
+                <Ability>
+
+                </Ability>
+                <Skill>
+
+                </Skill>
+            </Race>  
+            <Birthright>
+                <Ability>
+
+                </Ability>
+                <Skill>
+
+                </Skill>
+            </Birthright>
+        </Innate>
+        <Stats>
+            <Physical>
+                <health>
+
+                </health>
+                <stamina>
+
+                </stamina>
+                <weight>
+
+                </weight>
+                <strength>
+
+                </strength>
+                <agility>
+
+                </agility>
+                <toughness>
+
+                </toughness> 
+            </Physical>
+            <Intellectual>
+                <Science>
+
+                </Science>
+                <Creativity>
+
+                </Creativity>
+                <Math>
+
+                </Math>
+                <Memory>
+
+                </Memory>
+                <Awareness>
+
+                </Awareness>
+            </Intellectual>
+            <Social>
+                <Reflection>
+
+                </Reflection>
+                <Honesty>
+
+                </Honesty>
+                <Deception>
+
+                </Deception>
+                <Manipulation>
+
+                </Manipulation>
+                <Charisma>
+
+                </Charisma>
+            </Social>
+            <Emotional>
+                <Feelings>
+
+                </Feelings>
+                <Mood>
+
+                </Mood>
+                <Temper>
+
+                </Temper>
+                <Attitude>
+
+                </Attitude>
+                <Perspective>
+
+                </Perspective>
+            </Emotional>
+            <Existential>
+                <Consciousness>
+
+                </Consciousness>
+                <Time>
+
+                </Time>
+                <Dimension>
+
+                </Dimension>
+                <Space>
+
+                </Space>
+                <Nothing>
+
+                </Nothing>
+            </Existential>
+            <Energetic>
+                <Fire>
+
+                </Fire>
+                <Water>
+
+                </Water>
+                <Air>
+
+                </Air>
+                <Lightning>
+
+                </Lightning>
+                <Earth>
+
+                </Earth>
+            </Energetic>
+            <MetaCognitive>
+                <Magic>
+
+                </Magic>
+                <ESP>
+
+                </ESP>
+                <Dexterity>
+
+                </Dexterity>
+                <Genetic>
+
+                </Genetic>
+                <Personal>
+
+                </Personal>
+            </MetaCognitive>
+            <Armor>
+                <Head>
+
+                </Head>
+                <Body>
+
+                </Body>
+                <Arm>
+
+                </Arm>
+                <Hand>
+
+                </Hand>
+                <Leg>
+
+                </Leg>
+                <Foot>
+
+                </Foot>
+            </Armor>
+        </Stats>
+    </Personal>
+    <Dialog>
+
+    </Dialog>
+    <Ability>
+        <Main>
+
+        </Main>
+        <Evade>
+
+        </Evade>
+        <Defense>
+
+        </Defense>
+        <Knockback>
+
+        </Knockback>
+        <Range>
+
+        </Range>
+        <Area>
+
+        </Area>
+        <Buff>
+
+        </Buff>
+        <Debuff>
+
+        </Debuff>
+        <Ultimate>
+
+        </Ultimate>
+    </Ability>
+    <Inventory>
+    
+    </Inventory>
+</Character>

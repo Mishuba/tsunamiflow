@@ -1,5 +1,5 @@
 export class gameComponent {
-    static AmountOfComponents = 0;
+    static AmountofComponents = 0;
     constructor(SpriteNewWidth, SpriteNewHeight, color, sprite, SpritePlacementX, SpritePlacementY, type, SpriteStartClippinX, SpriteStartClippinY, SpriteClippedWidth, SpriteClippedHeight, SpriteTextSize, SpriteTextStyle, SpriteTextWidth, SpriteTextHeight, SpriteTextAlign, SpriteTextBaseline, SpriteTextDirection, SpriteLetterSpacing, SpriteFontKerning, SpriteFontStretch, SpriteFontVariantCaps, SpriteTextRendering, SpriteWordSpacing, SpriteTextSettings, SpriteDialog, SpriteState, battleBackground, firstname, lastname, nickname, PhysicalAbility, IntellectualAbility, SocialAbility, EmotionalAbility, ExistentialAbility, EnergeticAbility, MetaCognitiveAbility, headArmor, bodyArmor, armArmor, legArmor, weakAttack, strongAttack, specialAttack, mainSkill, evadeSkill, defenseSkill, knockbackSkill, rangeSkill, aoeSkill, buffSkill, debuffSkill, ultimateSkill) {
         gameComponent.AmountofComponents += 1;
         this.isLocalPlayer = false;

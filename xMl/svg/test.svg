@@ -1,0 +1,19 @@
+<svg viewBox="0 0 400 250">
+
+  <!-- Controller body -->
+  <path d="M50 80 Q20 140 60 200 L340 200 Q380 140 350 80 Z"
+        fill="#333" stroke="#222" stroke-width="4"/>
+
+  <!-- A/B/X/Y buttons -->
+  <circle id="btnA" class="btn" cx="300" cy="130" r="18" fill="#4CAF50"/>
+  <circle id="btnB" class="btn" cx="330" cy="110" r="18" fill="#F44336"/>
+  <circle id="btnX" class="btn" cx="270" cy="110" r="18" fill="#2196F3"/>
+  <circle id="btnY" class="btn" cx="300" cy="90"  r="18" fill="#FFEB3B"/>
+
+  <!-- D-pad -->
+  <rect id="dpadUp"    class="btn" x="120" y="90"  width="30" height="20" fill="#555"/>
+  <rect id="dpadDown"  class="btn" x="120" y="140" width="30" height="20" fill="#555"/>
+  <rect id="dpadLeft"  class="btn" x="100" y="110" width="20" height="30" fill="#555"/>
+  <rect id="dpadRight" class="btn" x="150" y="110" width="20" height="30" fill="#555"/>
+
+</svg>

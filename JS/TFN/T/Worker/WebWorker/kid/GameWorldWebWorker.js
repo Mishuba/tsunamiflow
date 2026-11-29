@@ -1,6 +1,8 @@
 //import { gameComponent } from "../../../../N/Games/Class/planetuniverse.js";
 class GameWorld {
 	stickman = null;
+	player = new Array();
+	opponent = new Array();
 	worldai = null;
 	worldaiEnabled = false;
 	worldaiDecisionInterval = 6;
@@ -11,7 +13,7 @@ class GameWorld {
 	offscreencanvas = null;
 	canvastype = null;
 	//Mechnics
-	tfGravity = 0.05;
+	tfGravity = 0.01;
 	tfGravitySpeed = 0;
 	tfGravityBounce = 0.6;
 	TfObstacles = [];
@@ -154,10 +156,29 @@ class GameWorld {
 	backgroundComponent(data) {
 		this.canvasctx.drawImage(data.battleBackground, 0, 0, this.offscreencanvas.width, this.offscreencanvas.height);
 	}
+	createObstacle() {
+		let minHeight = this.offscreencanvas.width * 0.10;
+		let maxHeight = this.offscreencanvas.width * 0.84;
+		let heightTF = Math.floor(Math.random() * (maxHeight - minHeight + 1) + minHeight);
+		let minGap = minHeight + 15;
+		let maxGap = maxHeight - 15;
+		let gap = Math.floor(Math.random() * (maxGap - minGap + 1) + minGap);
+
+		this.TfObstacles.push(this.createComponent(10, heightTF - gap, "green", this.offscreencanvas.width, 0, 0, 0));
+		this.TfObstacles.push(this.createComponent(10, this.offscreencanvas.width - heightTF - gap, "green", this.offscreencanvas.width, heightTF + gap, 0, 0));
+	}
 	obstacleComponent(data) {
 		this.canvasctx.fillStyle = data.color;
 		this.canvasctx.fillRect(data.x, data.y, data.width, data.height);
 	}
+	bottomMapTouch(sprite) {
+		let rockbottom = this.offscreencanvas.height - 30;
+		if (sprite.y > rockbottom) {
+			sprite.y = rockbottom;
+			this.tfGravitySpeed = -(this.tfGravitySpeed * this.tfGravityBounce)
+		}
+	}
+
 	animationInterval(frameNumber, n) {
 		return frameNumber % n === 0;
 	}
@@ -169,6 +190,10 @@ class GameWorld {
 		const frameCount = ai.spriteStates[row].frames;
 		ai.sy = row * ai.dh;
 		ai.sx = (Math.floor(ai.sx / ai.dw) + 1) % frameCount * ai.dw;
+	}
+	newComponentPos(data) {
+		data.x += data.speedX;
+		data.y += data.speedY;
 	}
 	updateUserComponent(data) {
 		/*
@@ -196,6 +221,51 @@ class GameWorld {
 			this.canvasctx.fillStyle = data.color;
 			this.canvasctx.fillRect(data.x, this.offscreencanvas.height - data.y, data.width, data.height);
 		}
+	}
+	crashWith(player, object) {
+		let myLeft = player.x;
+		let myRight = player.x + (player.width);
+		let myTop = player.y;
+		let myBottom = player.y + (player.height);
+		let badLeft = object.x;
+		let badRight = object.x + (object.width);
+		let badTop = object.y;
+		let badBottom = object.y + (object.height);
+		let crash = true;
+		switch (object.type) {
+			case "environment":
+				//Do not end game
+
+				break;
+			case "sprite":
+				if ((myBottom < badTop) || (myTop > badBottom) || (myRight < badLeft) || (myLeft > badRight)) {
+					crash = false;
+				} else {
+					crash = true;
+					//Create logic that determines who hit who first and also based on power, durability and weakness.
+					this.damageTotal(player, object, this.ActionMechanics(player));
+				}
+				//input damage function
+				break;
+			case "obstacle":
+				if ((myBottom < badTop) || (myTop > badBottom) || (myRight < badLeft) || (myLeft > badRight)) {
+					crash = false;
+				}
+				// prevent from moving in that direction or jump/climb/swim over it.
+				break;
+			case "background":
+				//idk what ima do for it yet / maybe no crash maybe just prevent from going off screen
+				if ((myBottom < badTop) || (myTop > badBottom) || (myRight < badLeft) || (myLeft > badRight)) {
+					crash = false;
+				}
+				break;
+			default:
+				if ((myBottom < badTop) || (myTop > badBottom) || (myRight < badLeft) || (myLeft > badRight)) {
+					crash = false;
+					break;
+				}
+		}
+		return crash;
 	}
 	MessageBoard(data) {
 		let text = "Score: " + this.frame;
@@ -251,67 +321,6 @@ class GameWorld {
 	}
 	clear() {
 		this.canvasctx.clearRect(0, 0, this.offscreencanvas.width, this.offscreencanvas.height);
-	}
-
-	createObstacle() {
-		let minHeight = this.offscreencanvas.width * 0.10;
-		let maxHeight = this.offscreencanvas.width * 0.84;
-		let heightTF = Math.floor(Math.random() * (maxHeight - minHeight + 1) + minHeight);
-		let minGap = minHeight + 15;
-		let maxGap = maxHeight - 15;
-		let gap = Math.floor(Math.random() * (maxGap - minGap + 1) + minGap);
-
-		this.TfObstacles.push(this.createComponent(10, heightTF - gap, "green", this.offscreencanvas.width, 0, 0, 0));
-		this.TfObstacles.push(this.createComponent(10, this.offscreencanvas.width - heightTF - gap, "green", this.offscreencanvas.width, heightTF + gap, 0, 0));
-	}
-	crashWith(player, object) {
-		let myLeft = player.x;
-		let myRight = player.x + (player.width);
-		let myTop = player.y;
-		let myBottom = player.y + (player.height);
-		let badLeft = object.x;
-		let badRight = object.x + (object.width);
-		let badTop = object.y;
-		let badBottom = object.y + (object.height);
-		let crash = true;
-		switch (object.type) {
-			case "environment":
-				//Do not end game
-
-				break;
-			case "sprite":
-				if ((myBottom < badTop) || (myTop > badBottom) || (myRight < badLeft) || (myLeft > badRight)) {
-					crash = false;
-				} else {
-					crash = true;
-					//Create logic that determines who hit who first and also based on power, durability and weakness.
-					this.damageTotal(player, object, this.ActionMechanics(player));
-				}
-				//input damage function
-				break;
-			case "obstacle":
-				if ((myBottom < badTop) || (myTop > badBottom) || (myRight < badLeft) || (myLeft > badRight)) {
-					crash = false;
-				}
-				// prevent from moving in that direction or jump/climb/swim over it.
-				break;
-			case "background":
-				//idk what ima do for it yet / maybe no crash maybe just prevent from going off screen
-				if ((myBottom < badTop) || (myTop > badBottom) || (myRight < badLeft) || (myLeft > badRight)) {
-					crash = false;
-				}
-				break;
-			default:
-				if ((myBottom < badTop) || (myTop > badBottom) || (myRight < badLeft) || (myLeft > badRight)) {
-					crash = false;
-					break;
-				}
-		}
-		return crash;
-	}
-	newComponentPos(data) {
-		data.x += data.speedX;
-		data.y += data.speedY;
 	}
 	buttonKey(event) {
 		switch (event.data.payload.key) {
@@ -370,6 +379,8 @@ class GameWorld {
 	}
 
 	gameActions(event) {
+		tfGravitySpeed = + tfGravity;
+		tfGravityBounce = 0.6;
 		switch (event.data.payload.action) {
 			case "leftTrigger": //left trigger
 				this.stickman.spriteState = "aoe skill";
@@ -392,7 +403,8 @@ class GameWorld {
 						this.stickman.spriteState = "walk";
 						//this.stickman.spriteState = "swim"; //in water.
 						//this.stickman.spriteState = "climb"; //when climbing.
-						this.stickman.y = this.stickman.y + 1;
+						tfGravity = -0.3;
+						this.stickman.y += this.stickman.speedY;
 						break;
 				}
 				break;
@@ -413,7 +425,7 @@ class GameWorld {
 						this.stickman.spriteState = "walk";
 						//this.stickman.spriteState = "swim"; //in water.
 						//this.stickman.spriteState = "climb"; //when climbing.
-						this.stickman.x = this.stickman.x - 1;
+						this.stickman.x += this.stickman.speedX;
 						break;
 				}
 				break;
@@ -425,7 +437,8 @@ class GameWorld {
 						this.stickman.spriteState = "walk";
 						//this.stickman.spriteState = "swim"; //in water.
 						//this.stickman.spriteState = "climb"; //when climbing.
-						this.stickman.x = this.stickman.x + 1;
+
+						this.stickman.x += this.stickman.speedX;
 						break;
 				}
 				break;
@@ -450,7 +463,7 @@ class GameWorld {
 						this.stickman.spriteState = "walk";
 						//this.stickman.spriteState = "swim"; //in water.
 						//this.stickman.spriteState = "climb"; //when climbing.
-						this.stickman.y = this.stickman.y - 1;
+						this.stickman.y += this.stickman.speedY;
 						break;
 				}
 				break;
@@ -501,7 +514,8 @@ class GameWorld {
 		this.clear();
 		ai.spriteFrameInterval++;
 
-		this.updateUserComponent(ai);
+		//this.updateUserComponent(ai);
+		this.updateUserComponent(user);
 		// Draw text
 		this.canvasctx.fillText(ai.spriteDialog.homepage[this.frame], ai.textWidth, ai.textHeight);
 
@@ -636,18 +650,18 @@ class GameWorld {
 
 			case "race against the universe":
 				const RATU = () => {
-					if (this.worldai === null) {
-						if (this.stickman !== null) {
-							this.worldai = this.stickman;
-						} else {
-							this.worldai = entity;
-						}
-					}
-
 					if (!this.visualizerRunning) {
 						return;
 					}
-					this.RaceAgainstTheUniverse(this.worldai);
+
+					if (this.stickman === null) {
+						this.stickman = event.data.payload.user;
+					}
+					if (this.worldai === null) {
+						this.worldai = event.data.payload.ai;
+					}
+
+					this.RaceAgainstTheUniverse(this.stickman);
 
 					this.visualizerFrame = this.scheduleVisualizerFrame(RATU);
 				};
@@ -659,6 +673,13 @@ class GameWorld {
 				const PlanetUniverse = () => {
 					if (!this.visualizerRunning) {
 						return;
+					}
+
+					if (this.stickman === null) {
+						this.stickman = event.data.payload.user;
+					}
+					if (this.worldai === null) {
+						this.worldai = event.data.payload.ai;
 					}
 
 					this.planetUniverse(entity);
@@ -720,15 +741,15 @@ class GameWorld {
 	StartVideoGame(event) {
 		switch (event.data.payload.system) {
 			case "homepage":
-				this.startVisualizerLoop(event.data.payload.ai, event.data.payload.system);
+				this.startVisualizerLoop(event);
 				break;
 			case "race against the universe":
-				this.startVisualizerLoop(this.stickman, event.data.payload.system);
+				this.startVisualizerLoop(event);
 				break;
 			case "planet universe":
-				this.startVisualizerLoop(this.stickman, event.data.payload.system);
+				this.startVisualizerLoop(event);
 			default:
-				this.startVisualizerLoop(event.data.payload.ai, event.data.payload.system);
+				this.startVisualizerLoop(event);
 				break;
 		}
 	}
