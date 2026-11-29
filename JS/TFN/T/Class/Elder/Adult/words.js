@@ -73,7 +73,6 @@ export class HeaderWords extends TsDomCanvas {
     }
     WordOfTheDay(time) {
         if (this.theWords === null || this.theWords === undefined) {
-            if (this.WordOfTheDayArray.length === 0) {
                 console.error("no words");
                 return;
             } else {
@@ -168,7 +167,6 @@ export class HeaderWords extends TsDomCanvas {
                     return this.SomeLegend4;
                 default:
                     return this.SomeOfEverythingOne;
-            }
         }
     };
 }
