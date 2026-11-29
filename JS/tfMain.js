@@ -48,7 +48,7 @@ const indexdb = {
 
   TsunamiController.site.EnHword(TFwordMishuba);
   for (let i = 0; i < TsunamiController.site.WordOfTheDayArray.length; i++) {
-    console.log(`suppose tfo be word ${TsunamiController.site.WordOfTheDayArray[i]}`);
+    console.log(`suppose tfo be word ${TsunamiController.site.WordOfTheDayArray[i].word}`);
   };
 
   TsunamiController.onDomEvent("DOMContentLoaded");

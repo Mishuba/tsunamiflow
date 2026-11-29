@@ -182,6 +182,8 @@ export class maxwell extends core {
         1,
         1
     );
+    AckmaHawkSprite = null;
+    AckmaHawkBackground = null;
     ackmaHawk = new AiMaster({
         inputSize: 4,
         outputSize: 2,
@@ -288,6 +290,8 @@ export class maxwell extends core {
         )
     });
 
+    HaluSprite = null;
+    HaluBackground = null;
     Halu = new AiMaster({
         inputSize: 4,
         outputSize: 2,
@@ -595,6 +599,21 @@ export class maxwell extends core {
             this.stickmanBackground.src = "./Tsunami Flow Logo.png";
             this.stickmanBackground.onload = async () => {
                 this.stickman.battleBackground = await createImageBitmap(this.stickmanBackground);
+            };
+        }
+        if (option.Halu) {
+            this.Halu = option.Halu;
+        } else {
+            this.HaluSprite = new Image();
+            this.HaluSprite.src = `./standingNwalking2400.png`;
+            this.HaluSprite.onload = async () => {
+                this.Halu.sprite = await createImageBitmap(this.HaluSprite);
+            };
+
+            this.HaluBackground = new Image();
+            this.HaluBackground.src = "./Tsunami Flow Logo.png";
+            this.HaluBackground.onload = async () => {
+                this.Halu.battleBackground = await createImageBitmap(this.HaluBackground);
             };
         }
     }
@@ -2485,8 +2504,7 @@ export class maxwell extends core {
                     user: this.stickman
                 },
                 [
-                    this.mainOffscreenCanvas,
-                    this.stickman.sprite, this.stickman.battleBackground, this.Halu.sprite.sprite, this.Halu.sprite.battleBackground
+                    this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground, this.Halu.sprite.sprite, this.Halu.sprite.battleBackground
                 ]
             ),
                 [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground, this.Halu.sprite.sprite, this.Halu.sprite.battleBackground]
