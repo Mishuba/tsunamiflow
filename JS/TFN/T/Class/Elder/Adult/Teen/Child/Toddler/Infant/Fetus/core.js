@@ -513,4 +513,9 @@ export class core {
         }
         throw new Error('Server did not wake up in time.');
     }
+async apiRequest(options = {}, onStatus) {
+        const API_BASE = 'https://world-l87q.onrender.com/health.php';
+        await this.waitForServer({ onStatus });
+        return fetch(`${API_BASE}`, options);
+    }
 }
