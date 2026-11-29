@@ -1,4 +1,4 @@
-import { AiWizard } from "./Adult/ai6";
+import { AiWizard } from "./Adult/ai6.js";
 
 
 export class AiMaster extends AiWizard {
