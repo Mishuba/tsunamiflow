@@ -182,7 +182,7 @@ export class maxwell extends core {
         1,
         1
     );
-    ackmaHawk = new aiSprite2d({
+    ackmaHawk = new AiMaster({
         inputSize: 4,
         outputSize: 2,
         actions: ['left', 'right'],
