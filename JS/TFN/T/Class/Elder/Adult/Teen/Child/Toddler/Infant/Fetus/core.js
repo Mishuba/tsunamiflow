@@ -1,5 +1,6 @@
 export class core {
     lang = "en-US";
+    listeners = {};
     tsunamisocketlink = null;
     VideoFrame = null;
     Arraybuffer = null;
