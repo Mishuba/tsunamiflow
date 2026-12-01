@@ -80,6 +80,8 @@ export class maxwell extends core {
         screens: {}
     };
     TsunamiKeyboard = null;
+    gameRepeatTag = false;
+    gameIdleTag = false;
     inputStates = new Map();
 
     stickmanSprite = null;
@@ -1444,11 +1446,21 @@ export class maxwell extends core {
 
         const isDown = event.type === "keydown";
 
-        if (event.repeat && isDown) return;
 
-        const state = this.updateInput(action, isDown);
 
-        if (state === "idle") return;
+        if (event.repeat && isDown && this.gameRepeatTag) {
+            return;
+        } else if (event.repeat && isDown && !this.gameRepeatTag) {
+            this.gameRepeatTag = true;
+        }
+
+        if (state === "idle" && this.gameIdleTag) {
+            return;
+        } else if (state === "idle" && !this.gameIdleTag) {
+            this.gameIdleTag = true;
+        }
+
+        const state = this.updateInput(action, event.type);
 
         const message = this.imageEngine.tycadome(
             "videogamemishuba",
