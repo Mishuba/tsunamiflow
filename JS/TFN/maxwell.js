@@ -1454,13 +1454,13 @@ export class maxwell extends core {
             this.gameRepeatTag = true;
         }
 
+        const state = this.updateInput(action, event.type);
+
         if (state === "idle" && this.gameIdleTag) {
             return;
         } else if (state === "idle" && !this.gameIdleTag) {
             this.gameIdleTag = true;
         }
-
-        const state = this.updateInput(action, event.type);
 
         const message = this.imageEngine.tycadome(
             "videogamemishuba",
