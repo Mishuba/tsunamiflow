@@ -1446,12 +1446,17 @@ export class maxwell extends core {
 
         const isDown = event.type === "keydown";
 
+        const isUp = event.type === "keyup";
 
 
         if (event.repeat && isDown && this.gameRepeatTag) {
             return;
         } else if (event.repeat && isDown && !this.gameRepeatTag) {
             this.gameRepeatTag = true;
+        }
+
+        if (isUp && this.gameRepeatTag) {
+            this.gameRepeatTag = false;
         }
 
         const state = this.updateInput(action, event.type);
@@ -1461,6 +1466,8 @@ export class maxwell extends core {
         } else if (state === "idle" && !this.gameIdleTag) {
             this.gameIdleTag = true;
         }
+
+
 
         const message = this.imageEngine.tycadome(
             "videogamemishuba",
