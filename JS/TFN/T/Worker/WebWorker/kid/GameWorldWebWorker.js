@@ -379,7 +379,7 @@ class GameWorld {
 	}
 
 	gameActions(event) {
-		tfGravitySpeed = + tfGravity;
+		tfGravitySpeed += tfGravity;
 		tfGravityBounce = 0.6;
 		switch (event.data.payload.action) {
 			case "leftTrigger": //left trigger
