@@ -2478,6 +2478,27 @@ export class maxwell extends core {
         }
     }
 
+    OnServerReady() {
+        this.worker.onmessage = async (e) => {
+            await this.handleWorkerMessage(e, this.worker);
+        }
+        this.worker.onerror = (e) => this.handleError(this.worker, e);
+
+        this.updateRadioState();
+
+        this.user.showProducts().then(async () => {
+            this.bindUsers();
+            this.bindPayments();
+            this.user.bindCart();
+            this.bindAudio();
+            //this.connectWebSocket();
+            console.log("TFN");
+        }).catch(err => {
+            console.error("Cart binding error:", err);
+            //throw err;
+        });
+    }
+
     async initTsunamiWorkers() {
         if (typeof Worker === "undefined") {
             console.warn("No Web Worker support");
@@ -2486,11 +2507,8 @@ export class maxwell extends core {
         } else {
             if (this.worker === null) {
                 this.worker = this.createSafeWorker("T/Worker/WebWorker/TaskWebWorker.js", "https://www.tsunamiflow.club/JS/TFN/T/Worker/WebWorker/TaskWebWorker.js", false);
-                this.worker.onmessage = async (e) => {
-                    await this.handleWorkerMessage(e, this.worker);
-                }
-                this.worker.onerror = (e) => this.handleError(this.worker, e);
 
+                this.OnServerReady();
                 this.worker.postMessage(
                     this.soundEngine.tycadome(
                         "tycadome-guest" + Date.now(),
@@ -2561,8 +2579,6 @@ export class maxwell extends core {
             console.warn("Server Sent Events not supported");
             return;
         }
-
-        this.bindAudio();
     }
     async onDomEvent(event) {
         switch (event) {
@@ -2622,41 +2638,28 @@ export class maxwell extends core {
                     window.addEventListener("blur", () => {
                         this.releaseAllInputs();
                     });
+
+                    if (window.Worker) {
+                        try {
+                            this.RadioOffscreenCanvas = this.RadioCanvas.transferControlToOffscreen();
+                            this.mainOffscreenCanvas = this.mainCanvas.transferControlToOffscreen();
+                            this.initTsunamiWorkers();
+
+                            //await this.loadNavSource("Iframe/Pages/homepage.html").then(() => {;});
+
+
+                        } catch (err) {
+                            console.warn("Offscreen canvas transfer failed:", err);
+                        }
+                    } else {
+                        this.bindAudio();
+                    }
                 }
                 break;
 
             default:
                 break;
         }
-    }
-    OnServerReady() {
-        this.updateRadioState();
 
-        this.user.showProducts().then(async () => {
-            this.bindUsers();
-            this.bindPayments();
-            this.user.bindCart();
-
-            if (window.Worker) {
-                try {
-                    this.RadioOffscreenCanvas = this.RadioCanvas.transferControlToOffscreen();
-                    this.mainOffscreenCanvas = this.mainCanvas.transferControlToOffscreen();
-                    this.initTsunamiWorkers();
-
-                    //await this.loadNavSource("Iframe/Pages/homepage.html").then(() => {;});
-
-
-                } catch (err) {
-                    console.warn("Offscreen canvas transfer failed:", err);
-                }
-            } else {
-                this.bindAudio();
-            }
-            //this.connectWebSocket();
-            console.log("TFN");
-        }).catch(err => {
-            console.error("Cart binding error:", err);
-            //throw err;
-        });
     }
 }
