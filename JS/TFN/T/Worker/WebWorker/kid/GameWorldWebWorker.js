@@ -506,6 +506,13 @@ class GameWorld {
 				//this.gameActions(event);
 				break;
 			default:
+				this.stickman.spriteState = "stand";
+				if (this.worldai !== null) {
+					this.worldai.spriteState = "stand";
+				} else {
+					this.worldai = this.stickman;
+					this.worldai.spriteState = "stand";
+				}
 				this.gameActions(event);
 				break;
 		}
