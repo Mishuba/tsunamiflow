@@ -379,8 +379,8 @@ class GameWorld {
 	}
 
 	gameActions(event) {
-		tfGravitySpeed += tfGravity;
-		tfGravityBounce = 0.6;
+		this.tfGravitySpeed += this.tfGravity;
+		this.tfGravityBounce = 0.6;
 		switch (event.data.payload.action) {
 			case "leftTrigger": //left trigger
 				this.stickman.spriteState = "aoe skill";
@@ -403,7 +403,7 @@ class GameWorld {
 						this.stickman.spriteState = "walk";
 						//this.stickman.spriteState = "swim"; //in water.
 						//this.stickman.spriteState = "climb"; //when climbing.
-						tfGravity = -0.3;
+						this.tfGravity = -0.3;
 						this.stickman.y += this.stickman.speedY;
 						break;
 				}
