@@ -1,6 +1,7 @@
 //import { gameComponent } from "../../../../N/Games/Class/planetuniverse.js";
 class GameWorld {
 	stickman = null;
+	buttonEventStatus = false;
 	player = new Array();
 	opponent = new Array();
 	worldai = null;
@@ -121,12 +122,6 @@ class GameWorld {
 				this.offscreencanvas = options.offscreencanvas;
 			}
 		}
-
-		/*
-		if (options.canvasctx) {
-			this.canvasctx = options.canvasctx;
-		}
-		*/
 	}
 	initRadioOffscreen(canvas, canvastype) {
 		if (this.offscreencanvas !== null) {
@@ -492,9 +487,12 @@ class GameWorld {
 				this.gameActions(event);
 				break;
 			case "held":
-				this.gameActions(event);
+				while (this.buttonEventStatus) {
+					this.gameActions(event);
+				}
 				break;
 			case "released":
+				this.buttonEventStatus = false;
 				this.stickman.spriteState = "stand";
 				if (this.worldai !== null) {
 					this.worldai.spriteState = "stand";
@@ -519,8 +517,6 @@ class GameWorld {
 	}
 	Visualizer(ai, user) {
 		this.clear();
-		ai.spriteFrameInterval++;
-
 		//this.updateUserComponent(ai);
 		this.updateUserComponent(user);
 		// Draw text
