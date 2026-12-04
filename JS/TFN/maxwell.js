@@ -1438,83 +1438,27 @@ sendInput(action, buttonState, key) {
 
         }
     }
-    gameKeyboard(event) {
-        const keymap = {
-            "2": "leftTrigger",
-            "3": "leftBumper",
-            "8": "rightBumper",
-            "9": "rightTrigger",
-            "w": "up",
-            "r": "select",
-            "y": "start",
-            "i": "move2",
-            "a": "left",
-            "d": "right",
-            "c": "padLeft",
-            "n": "padRight",
-            "j": "move1",
-            "l": "move4",
-            "x": "down",
-            "m": "move3"
-        };
+  gameKeyboard(event) {
+    const keymap = {
+        "2": "leftTrigger", "3": "leftBumper", "8": "rightBumper", "9": "rightTrigger",
+        w: "up", x: "down", a: "left", d: "right", r: "select", y: "start",
+        j: "move1", i: "move2", m: "move3", l: "move4", c: "padLeft", n: "padRight"
+    };
+    const key = event.key.toLowerCase();
+    const action = keymap[key];
+    if (!action) return;
+    event.preventDefault();
 
-        const action = keymap[event.key.toLowerCase()];
+    if (event.type === "keyup") return this.releaseInput(action, key);
+    if (event.repeat) return;
 
-        if (!action) return;
-
-        const isDown = event.type === "keydown";
-
-        const isUp = event.type === "keyup";
-
-
-        if (event.repeat && isDown && this.gameRepeatTag) {
-            return;
-        } else if (event.repeat && isDown && !this.gameRepeatTag) {
-            this.gameRepeatTag = true;
-        }
-
-        if (isUp && this.gameRepeatTag) {
-            this.gameRepeatTag = false;
-        }
-
-        const state = this.updateInput(action, event.type);
-
-        if (state === "idle" && this.gameIdleTag) {
-            return;
-        } else if (state === "idle" && !this.gameIdleTag) {
-            this.gameIdleTag = true;
-        }
-
-
-
-        const message = this.tycadome(
-            "videogamemishuba",
-            "game",
-            "controller.input",
-            {
-                source: "web",
-                target: "device:web-001",
-                worker: "world"
-            },
-            {
-                status: "pending",
-                priority: "low"
-            },
-            "async",
-            {
-                system: "homepage", //game name variable
-                ai: false,
-                user: true,
-                source: "keyboard",
-                action: action,
-                buttonState: state,
-                controller: "pc",
-                key: event.key,
-                timestamp: performance.now()
-            }
-        );
-        this.worker.postMessage(message);
-    }
+    this.sendInput(action, this.updateInput(action, true), key); // pressed
+    this.holdTimers ??= new Map();
+    clearTimeout(this.holdTimers.get(action));
+    this.holdTimers.set(action, setTimeout(() => {
+        this.sendInput(action, this.updateInput(action, true), key); // held
+    }, 300));
+}
     bindVideoGame() {
         this.mainSection.addEventListener("pointerenter", async (event) => {
             this.mainSection.setPointerCapture(event.pointerId);
