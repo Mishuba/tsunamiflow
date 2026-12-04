@@ -2614,7 +2614,8 @@ export class maxwell extends core {
                     this.mainCanvas = document.createElement("canvas");
                     this.mainCanvas.name = "TsunamiMainFlowContent";
                     this.mainCanvas.id = "TsunamiContent";
-
+                    this.mainCanvas.width = this.mainSection.width - 1;
+                    this.mainCanvas.height = this.mainSection.height - 1;
                     this.mainCanvas.style.margin = "0 auto";
                     this.mainCanvas.style.background = "rgb(255, 255, 255)";
                     this.mainCanvas.style.display = "block";
