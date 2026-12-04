@@ -1261,36 +1261,36 @@ export class maxwell extends core {
 
         return current;
     }
-releaseAllInputs() {
-    for (const action of this.inputStates.keys()) this.releaseInput(action);
-}
-releaseInput(action, key = null) {
-    const state = this.inputStates.get(action);
-    if (state !== "pressed" && state !== "held") return;
-    clearTimeout(this.holdTimers?.get(action));
-    this.sendInput(action, this.updateInput(action, false), key); // released
-    this.sendInput(action, this.updateInput(action, false), key); // idle
-}
-sendInput(action, buttonState, key) {
-    const message = this.tycadome(
-        "videogamemishuba",
-        "game",
-        "controller.input",
-        { source: "web", target: "device:web-001", worker: "world" },
-        { status: "pending", priority: "low" },
-        "async",
-        {
-            system: "homepage", ai: false, user: true,
-            source: "keyboard", controller: "pc",
-            action, buttonState, key,
-            timestamp: performance.now()
-        }
-    );
-    this.worker?.postMessage(message);
-    if (this.tsunamisocket?.readyState === WebSocket.OPEN) {
-        this.tsunamisocket.send(JSON.stringify(message));
+    releaseAllInputs() {
+        for (const action of this.inputStates.keys()) this.releaseInput(action);
     }
-}
+    releaseInput(action, key = null) {
+        const state = this.inputStates.get(action);
+        if (state !== "pressed" && state !== "held") return;
+        clearTimeout(this.holdTimers?.get(action));
+        this.sendInput(action, this.updateInput(action, false), key); // released
+        this.sendInput(action, this.updateInput(action, false), key); // idle
+    }
+    sendInput(action, buttonState, key) {
+        const message = this.tycadome(
+            "videogamemishuba",
+            "game",
+            "controller.input",
+            { source: "web", target: "device:web-001", worker: "world" },
+            { status: "pending", priority: "low" },
+            "async",
+            {
+                system: "homepage", ai: false, user: true,
+                source: "keyboard", controller: "pc",
+                action, buttonState, key,
+                timestamp: performance.now()
+            }
+        );
+        this.worker?.postMessage(message);
+        if (this.tsunamisocket?.readyState === WebSocket.OPEN) {
+            this.tsunamisocket.send(JSON.stringify(message));
+        }
+    }
     gameController() {
         /*
         this.TsunamiLeftTrigger = document.createElement("button");
@@ -1438,30 +1438,30 @@ sendInput(action, buttonState, key) {
 
         }
     }
-  gameKeyboard(event) {
-    const keymap = {
-        "2": "leftTrigger", "3": "leftBumper", "8": "rightBumper", "9": "rightTrigger",
-        w: "up", x: "down", a: "left", d: "right", r: "select", y: "start",
-        j: "move1", i: "move2", m: "move3", l: "move4", c: "padLeft", n: "padRight"
-    };
-    const key = event.key.toLowerCase();
-    const action = keymap[key];
-    if (!action) return;
-    event.preventDefault();
+    gameKeyboard(event) {
+        const keymap = {
+            "2": "leftTrigger", "3": "leftBumper", "8": "rightBumper", "9": "rightTrigger",
+            w: "up", x: "down", a: "left", d: "right", r: "select", y: "start",
+            j: "move1", i: "move2", m: "move3", l: "move4", c: "padLeft", n: "padRight"
+        };
+        const key = event.key.toLowerCase();
+        const action = keymap[key];
+        if (!action) return;
+        event.preventDefault();
 
-    if (event.type === "keyup") return this.releaseInput(action, key);
-    if (event.repeat) return;
+        if (event.type === "keyup") return this.releaseInput(action, key);
+        if (event.repeat) return;
 
-    this.sendInput(action, this.updateInput(action, true), key); // pressed
-    this.holdTimers ??= new Map();
-    clearTimeout(this.holdTimers.get(action));
-    this.holdTimers.set(action, setTimeout(() => {
-        this.sendInput(action, this.updateInput(action, true), key); // held
-    }, 300));
-}
+        this.sendInput(action, this.updateInput(action, true), key); // pressed
+        this.holdTimers ??= new Map();
+        clearTimeout(this.holdTimers.get(action));
+        this.holdTimers.set(action, setTimeout(() => {
+            this.sendInput(action, this.updateInput(action, true), key); // held
+        }, 300));
+    }
     bindVideoGame() {
-       if (this.gameBound) return;
-this.gameBound = true; this.mainSection.addEventListener("pointerenter", async (event) => {
+        if (this.gameBound) return;
+        this.gameBound = true; this.mainSection.addEventListener("pointerenter", async (event) => {
             this.mainSection.setPointerCapture(event.pointerId);
             console.log(`Pointer enter at ${event.offsetX} ${event.offsetY}, ${event.pressure}, ${event.width}, ${event.height}, ${event.isPrimary}`);
             this.TsunamiKeyboard = true;
@@ -1469,11 +1469,11 @@ this.gameBound = true; this.mainSection.addEventListener("pointerenter", async (
         }); //enable game controls
 
         window.addEventListener("keydown", (e) => {
-    if (this.TsunamiKeyboard && !e.target.closest?.("input, textarea, select")) {
-        this.gameKeyboard(e);
-    }
-});
-window.addEventListener("keyup", (e) => this.gameKeyboard(e));
+            if (this.TsunamiKeyboard && !e.target.closest?.("input, textarea, select")) {
+                this.gameKeyboard(e);
+            }
+        });
+        window.addEventListener("keyup", (e) => this.gameKeyboard(e));
         this.mainSection.addEventListener("pointerover", async (event) => {
             this.TsunamiKeyboard = true;
             this.gamePointer(event); //game movement think mouse 1st.
@@ -2573,8 +2573,8 @@ window.addEventListener("keyup", (e) => this.gameKeyboard(e));
                     this.mainCanvas = document.createElement("canvas");
                     this.mainCanvas.name = "TsunamiMainFlowContent";
                     this.mainCanvas.id = "TsunamiContent";
-                    this.mainCanvas.width = this.mainSection.width - 1;
-                    this.mainCanvas.height = this.mainSection.height - 1;
+                    this.mainCanvas.width = Math.max(this.mainSection.width - 2, 800);
+                    this.mainCanvas.height = Math.max(this.mainSection.height - 1, 600);
                     this.mainCanvas.style.margin = "0 auto";
                     this.mainCanvas.style.background = "rgb(255, 255, 255)";
                     this.mainCanvas.style.display = "block";

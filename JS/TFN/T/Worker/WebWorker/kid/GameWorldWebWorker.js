@@ -18,8 +18,8 @@ class GameWorld {
 	tfGravitySpeed = 0;
 	tfGravityBounce = 0.6;
 	TfObstacles = [];
-heldActions = new Set();
-moveStep = 4; // pixels per frame
+	heldActions = new Set();
+	moveStep = 4; // pixels per frame
 
 	//Ranking/PowerScaling
 	GodRank = Infinity;
@@ -375,50 +375,54 @@ moveStep = 4; // pixels per frame
 		}
 	}
 
-	
-buttonStatus(event) {
-    const { action, buttonState } = event.data.payload;
-    if (buttonState === "pressed") {
-        this.heldActions.add(action);
-        this.gameActions(action);
-    } else if (buttonState === "released") {
-        this.heldActions.delete(action);
-        if (this.heldActions.size === 0 && this.stickman) {
-            this.stickman.spriteState = "stand";
-        }
-    }
-    // "held" and "idle" need nothing here
-}
 
-gameActions(action) {
-    if (!this.stickman) return;
-    const states = {
-        up: "walk", down: "walk", left: "walk", right: "walk",
-        leftTrigger: "aoe skill", leftBumper: "ultimate skill",
-        rightBumper: "range skill", rightTrigger: "defense skill",
-        select: "select", start: "Start",
-        move1: "main attack", move2: "weak attack",
-        move3: "special attack", move4: "strong attack"
-    };
-    if (states[action]) this.stickman.spriteState = states[action];
-}
+	buttonStatus(event) {
+		const { action, buttonState } = event.data.payload;
+		if (buttonState === "pressed") {
+			this.heldActions.add(action);
+			this.gameActions(action);
+		} else if (buttonState === "released") {
+			this.heldActions.delete(action);
+			if (this.heldActions.size === 0 && this.stickman) {
+				this.stickman.spriteState = "stand";
+			}
+		}
+		// "held" and "idle" need nothing here
+	}
 
-moveHeld(p) {
-    const held = this.heldActions;
-    const step = this.moveStep;
-    if (held.has("left")) p.x -= step;
-    if (held.has("right")) p.x += step;
-    if (held.has("up")) p.y += step;   // your y goes upward
-    if (held.has("down")) p.y -= step;
+	gameActions(action) {
+		if (!this.stickman) return;
+		const states = {
+			up: "walk", down: "walk", left: "walk", right: "walk",
+			leftTrigger: "aoe skill", leftBumper: "ultimate skill",
+			rightBumper: "range skill", rightTrigger: "defense skill",
+			select: "select", start: "Start",
+			move1: "main attack", move2: "weak attack",
+			move3: "special attack", move4: "strong attack"
+		};
+		if (states[action]) this.stickman.spriteState = states[action];
+	}
 
-    const { width, height } = this.offscreencanvas;
-    p.x = Math.max(0, Math.min(p.x, width - p.width));
-    p.y = Math.max(p.height, Math.min(p.y, height));
-}
+	moveHeld(p) {
+		const held = this.heldActions;
+		const step = this.moveStep;
+		if (held.has("left")) p.x -= step;
+		if (held.has("right")) p.x += step;
+		if (held.has("up")) p.y += step;   // your y goes upward
+		if (held.has("down")) p.y -= step;
+
+		const { width, height } = this.offscreencanvas;
+		p.x = Math.max(0, Math.min(p.x, width - p.width));
+		p.y = Math.max(p.height, Math.min(p.y, height));
+	}
 	Visualizer(ai, user) {
 		this.clear();
 		//this.updateUserComponent(ai);
-this.moveHeld(user);
+		this.moveHeld(user);
+		if (!this.debugged) {
+			this.debugged = true;
+			console.log("draw", ai.spriteDialog.homepage[this.frame], ai.textWidth, ai.textHeight, ai.speedX, ai.speedY, this.offscreencanvas.width, this.offscreencanvas.height);
+		}
 		this.updateUserComponent(user);
 		// Draw text
 		this.canvasctx.fillText(ai.spriteDialog.homepage[this.frame], ai.textWidth, ai.textHeight);
@@ -455,7 +459,7 @@ this.moveHeld(user);
 		this.backgroundComponent(user);
 		this.MessageBoard(user);
 		this.newComponentPos(user);
-this.moveHeld(user);
+		this.moveHeld(user);
 		this.updateUserComponent(user);
 		for (let i = 0; i < this.TfObstacles.length; i += 1) {
 			if (this.crashWith(user, this.TfObstacles[i])) {
