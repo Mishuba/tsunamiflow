@@ -1261,13 +1261,36 @@ export class maxwell extends core {
 
         return current;
     }
-    releaseAllInputs() {
-        for (const [action, state] of this.inputStates) {
-            if (state === "pressed" || state === "held") {
-                this.inputStates.set(action, "released");
-            }
+releaseAllInputs() {
+    for (const action of this.inputStates.keys()) this.releaseInput(action);
+}
+releaseInput(action, key = null) {
+    const state = this.inputStates.get(action);
+    if (state !== "pressed" && state !== "held") return;
+    clearTimeout(this.holdTimers?.get(action));
+    this.sendInput(action, this.updateInput(action, false), key); // released
+    this.sendInput(action, this.updateInput(action, false), key); // idle
+}
+sendInput(action, buttonState, key) {
+    const message = this.tycadome(
+        "videogamemishuba",
+        "game",
+        "controller.input",
+        { source: "web", target: "device:web-001", worker: "world" },
+        { status: "pending", priority: "low" },
+        "async",
+        {
+            system: "homepage", ai: false, user: true,
+            source: "keyboard", controller: "pc",
+            action, buttonState, key,
+            timestamp: performance.now()
         }
+    );
+    this.worker?.postMessage(message);
+    if (this.tsunamisocket?.readyState === WebSocket.OPEN) {
+        this.tsunamisocket.send(JSON.stringify(message));
     }
+}
     gameController() {
         /*
         this.TsunamiLeftTrigger = document.createElement("button");
