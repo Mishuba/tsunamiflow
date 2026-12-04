@@ -791,7 +791,7 @@ export class maxwell extends core {
             let decision = "race against the universe"; //this.find("tfCompetitions").value
             this.stickman.type = "player"; // sprite
             if (this.currentMainElement === this.mainCanvas && this.mainOffscreenCanvas !== null) {
-                this.worker.postMessage(this.tycadome(
+                let msgok = this.tycadome(
                     "tycadome-guest" + Date.now(),
                     "game",
                     "start.game",
@@ -808,11 +808,12 @@ export class maxwell extends core {
                     {
                         system: decision,
                     },
-                ));
+                );
+                this.worker.postMessage(msgok, msgok.transfers);
             } else {
                 await this.switchmaincontent("canvas");
 
-                this.worker.postMessage(this.tycadome(
+                let msgok = this.tycadome(
                     "tycadome-guest" + Date.now(),
                     "game",
                     "start.game",
@@ -829,7 +830,8 @@ export class maxwell extends core {
                     {
                         system: decision,
                     },
-                ));
+                );
+                this.worker.postMessage(msgok, msgok.transfers);
             }
         });
 
@@ -1571,6 +1573,7 @@ export class maxwell extends core {
                     this.videoEngine.videoElement = videoElement;
 
                     try {
+                        let = ;
                         this.worker.postMessage(
                             this.tycadome(
                                 "tycadome-guest" + Date.now(),
@@ -2509,6 +2512,7 @@ export class maxwell extends core {
                 this.worker = this.createSafeWorker("T/Worker/WebWorker/TaskWebWorker.js", "https://www.tsunamiflow.club/JS/TFN/T/Worker/WebWorker/TaskWebWorker.js", false);
 
                 this.OnServerReady();
+
                 this.worker.postMessage(
                     this.tycadome(
                         "tycadome-guest" + Date.now(),
@@ -2535,7 +2539,7 @@ export class maxwell extends core {
                     [this.RadioOffscreenCanvas]);
             }
 
-            this.worker.postMessage(this.tycadome(
+            let msgok = this.tycadome(
                 "tycadome-guest" + Date.now(),
                 "canvas",
                 "load.game.world.canvas",
@@ -2558,8 +2562,8 @@ export class maxwell extends core {
                 [
                     this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground
                 ]
-            ),
-                [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground]
+            );
+            this.worker.postMessage(msgok, [msgok.transfers]
             );
 
             if (this.sharedWorker === null) {
