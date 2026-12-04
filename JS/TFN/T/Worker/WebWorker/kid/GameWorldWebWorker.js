@@ -19,7 +19,7 @@ class GameWorld {
 	tfGravityBounce = 0.6;
 	TfObstacles = [];
 	heldActions = new Set();
-	moveStep = 4; // pixels per frame
+	moveStep = 1; // pixels per frame
 
 	//Ranking/PowerScaling
 	GodRank = Infinity;
