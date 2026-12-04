@@ -588,51 +588,28 @@ export class maxwell extends core {
         if (option.sharedWorker) {
             this.sharedWorker = option.sharedWorker;
         }
-        if (option.stickman) {
-            this.stickman = option.stickman;
-        } else {
-            this.stickmanSprite = new Image();
-            this.stickmanSprite.src = `./standingNwalking2400.png`;
-            this.stickmanSprite.onload = async () => {
-                this.stickman.sprite = await createImageBitmap(this.stickmanSprite);
-            };
+const load = async (src) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    return createImageBitmap(img);
+};
 
-            this.stickmanBackground = new Image();
-            this.stickmanBackground.src = "./Tsunami Flow Logo.png";
-            this.stickmanBackground.onload = async () => {
-                this.stickman.battleBackground = await createImageBitmap(this.stickmanBackground);
-            };
+this.assetsReady = Promise.all(
+    ["stickman", "ackmaHawk", "Halu"].map(async (name) => {
+        if (option[name]) {
+            this[name] = option[name];
+            return;
         }
-        if (option.ackmaHawk) {
-            this.ackmaHawk = option.ackmaHawk;
-        } else {
-            this.AckmaHawkSprite = new Image();
-            this.AckmaHawkSprite.src = `./standingNwalking2400.png`;
-            this.AckmaHawkSprite.onload = async () => {
-                this.ackmaHawk.sprite = await createImageBitmap(this.AckmaHawkSprite);
-            };
-
-            this.AckmaHawkBackground = new Image();
-            this.AckmaHawkBackground.src = "./Tsunami Flow Logo.png";
-            this.AckmaHawkBackground.onload = async () => {
-                this.ackmaHawk.battleBackground = await createImageBitmap(this.AckmaHawkBackground);
-            };
-        }
-        if (option.Halu) {
-            this.Halu = option.Halu;
-        } else {
-            this.HaluSprite = new Image();
-            this.HaluSprite.src = `./standingNwalking2400.png`;
-            this.HaluSprite.onload = async () => {
-                this.Halu.sprite = await createImageBitmap(this.HaluSprite);
-            };
-
-            this.HaluBackground = new Image();
-            this.HaluBackground.src = "./Tsunami Flow Logo.png";
-            this.HaluBackground.onload = async () => {
-                this.Halu.battleBackground = await createImageBitmap(this.HaluBackground);
-            };
-        }
+        this[name] = this[name] || {};
+        const [sprite, bg] = await Promise.all([
+            load("./standingNwalking2400.png"),
+            load("./Tsunami Flow Logo.png")
+        ]);
+        this[name].sprite = sprite;
+        this[name].battleBackground = bg;
+    })
+);
     }
     log(element, msg) {
         let logBox = this.find(element); //"TFthought"
@@ -719,6 +696,22 @@ export class maxwell extends core {
         this._storeDomListener(id, el, runHandler, eventName);
     }
 
+toWorkerData(value, seen = new Map()) {
+    if (typeof value === "function" || typeof value === "symbol") return undefined;
+    if (typeof Node !== "undefined" && value instanceof Node) return undefined;
+
+    const isArray = Array.isArray(value);
+    const isObject = Object.prototype.toString.call(value) === "[object Object]";
+    if (!isArray && !isObject) return value; // numbers, strings, ImageBitmap, etc.
+
+    if (seen.has(value)) return seen.get(value);
+    const copy = isArray ? [] : {};
+    seen.set(value, copy);
+    for (const key of Object.keys(value)) {
+        copy[key] = this.toWorkerData(value[key], seen);
+    }
+    return copy;
+}
     onIframeEvent(event) {
         switch (event) {
             case "load":
@@ -2537,7 +2530,8 @@ export class maxwell extends core {
                     ),
                     [this.RadioOffscreenCanvas]);
             }
-
+await this.assetsReady;
+const stickman = this.toWorkerData(this.stickman);
             let msgok = this.tycadome(
                 "tycadome-guest" + Date.now(),
                 "canvas",
@@ -2555,10 +2549,10 @@ export class maxwell extends core {
                 {
                     system: "homepage",
                     canvas: this.mainOffscreenCanvas,
-                    ai: this.stickman,
-                    user: this.stickman
+                    ai: stickman,
+                    user: stickman
                 },
-                [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground]
+                [this.mainOffscreenCanvas, stickman.sprite, stickman.battleBackground]
             );
             this.worker.postMessage(msgok, msgok.transfer);
 
