@@ -588,28 +588,28 @@ export class maxwell extends core {
         if (option.sharedWorker) {
             this.sharedWorker = option.sharedWorker;
         }
-const load = async (src) => {
-    const img = new Image();
-    img.src = src;
-    await img.decode();
-    return createImageBitmap(img);
-};
+        const load = async (src) => {
+            const img = new Image();
+            img.src = src;
+            await img.decode();
+            return createImageBitmap(img);
+        };
 
-this.assetsReady = Promise.all(
-    ["stickman", "ackmaHawk", "Halu"].map(async (name) => {
-        if (option[name]) {
-            this[name] = option[name];
-            return;
-        }
-        this[name] = this[name] || {};
-        const [sprite, bg] = await Promise.all([
-            load("./standingNwalking2400.png"),
-            load("./Tsunami Flow Logo.png")
-        ]);
-        this[name].sprite = sprite;
-        this[name].battleBackground = bg;
-    })
-);
+        this.assetsReady = Promise.all(
+            ["stickman", "ackmaHawk", "Halu"].map(async (name) => {
+                if (option[name]) {
+                    this[name] = option[name];
+                    return;
+                }
+                this[name] = this[name] || {};
+                const [sprite, bg] = await Promise.all([
+                    load("./standingNwalking2400.png"),
+                    load("./Tsunami Flow Logo.png")
+                ]);
+                this[name].sprite = sprite;
+                this[name].battleBackground = bg;
+            })
+        );
     }
     log(element, msg) {
         let logBox = this.find(element); //"TFthought"
@@ -696,22 +696,22 @@ this.assetsReady = Promise.all(
         this._storeDomListener(id, el, runHandler, eventName);
     }
 
-toWorkerData(value, seen = new Map()) {
-    if (typeof value === "function" || typeof value === "symbol") return undefined;
-    if (typeof Node !== "undefined" && value instanceof Node) return undefined;
+    toWorkerData(value, seen = new Map()) {
+        if (typeof value === "function" || typeof value === "symbol") return undefined;
+        if (typeof Node !== "undefined" && value instanceof Node) return undefined;
 
-    const isArray = Array.isArray(value);
-    const isObject = Object.prototype.toString.call(value) === "[object Object]";
-    if (!isArray && !isObject) return value; // numbers, strings, ImageBitmap, etc.
+        const isArray = Array.isArray(value);
+        const isObject = Object.prototype.toString.call(value) === "[object Object]";
+        if (!isArray && !isObject) return value; // numbers, strings, ImageBitmap, etc.
 
-    if (seen.has(value)) return seen.get(value);
-    const copy = isArray ? [] : {};
-    seen.set(value, copy);
-    for (const key of Object.keys(value)) {
-        copy[key] = this.toWorkerData(value[key], seen);
+        if (seen.has(value)) return seen.get(value);
+        const copy = isArray ? [] : {};
+        seen.set(value, copy);
+        for (const key of Object.keys(value)) {
+            copy[key] = this.toWorkerData(value[key], seen);
+        }
+        return copy;
     }
-    return copy;
-}
     onIframeEvent(event) {
         switch (event) {
             case "load":
@@ -2530,8 +2530,8 @@ toWorkerData(value, seen = new Map()) {
                     ),
                     [this.RadioOffscreenCanvas]);
             }
-await this.assetsReady;
-const stickman = this.toWorkerData(this.stickman);
+            await this.assetsReady;
+            const stickman = this.toWorkerData(this.stickman);
             let msgok = this.tycadome(
                 "tycadome-guest" + Date.now(),
                 "canvas",
