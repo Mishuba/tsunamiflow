@@ -2557,7 +2557,8 @@ export class maxwell extends core {
                     canvas: this.mainOffscreenCanvas,
                     ai: this.stickman,
                     user: this.stickman
-                }
+                },
+                [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground]
             );
             this.worker.postMessage(msgok, msgok.tranfser);
 
