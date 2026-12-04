@@ -2559,7 +2559,7 @@ export class maxwell extends core {
                     user: this.stickman
                 }
             );
-            this.worker.postMessage(msgok, [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground]);
+            this.worker.postMessage(msgok, msgok.tranfser);
 
             if (this.sharedWorker === null) {
                 this.sharedWorker = this.createSafeWorker("T/Worker/Shared.js", "https://www.tsunamiflow.club/JS/TFN/T/Worker/Shared.js", true);
@@ -2641,10 +2641,8 @@ export class maxwell extends core {
 //                    this.bindAudio();
                 }
                 break;
-
             default:
                 break;
         }
-
     }
 }
