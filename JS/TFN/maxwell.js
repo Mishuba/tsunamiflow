@@ -1573,7 +1573,6 @@ export class maxwell extends core {
                     this.videoEngine.videoElement = videoElement;
 
                     try {
-                        let = ;
                         this.worker.postMessage(
                             this.tycadome(
                                 "tycadome-guest" + Date.now(),
