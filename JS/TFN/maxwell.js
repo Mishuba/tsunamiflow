@@ -1460,28 +1460,20 @@ sendInput(action, buttonState, key) {
     }, 300));
 }
     bindVideoGame() {
-        this.mainSection.addEventListener("pointerenter", async (event) => {
+       if (this.gameBound) return;
+this.gameBound = true; this.mainSection.addEventListener("pointerenter", async (event) => {
             this.mainSection.setPointerCapture(event.pointerId);
             console.log(`Pointer enter at ${event.offsetX} ${event.offsetY}, ${event.pressure}, ${event.width}, ${event.height}, ${event.isPrimary}`);
             this.TsunamiKeyboard = true;
             this.gamePointer(event);
         }); //enable game controls
 
-        window.addEventListener("keydown", async (event) => {
-            if (this.TsunamiKeyboard) {
-                event.preventDefault();
-
-                this.gameKeyboard(event);
-            }
-        });
-        window.addEventListener("keyup", async (event) => {
-            if (this.TsunamiKeyboard) {
-                event.preventDefault();
-
-                this.gameKeyboard(event);
-            }
-        });
-
+        window.addEventListener("keydown", (e) => {
+    if (this.TsunamiKeyboard && !e.target.closest?.("input, textarea, select")) {
+        this.gameKeyboard(e);
+    }
+});
+window.addEventListener("keyup", (e) => this.gameKeyboard(e));
         this.mainSection.addEventListener("pointerover", async (event) => {
             this.TsunamiKeyboard = true;
             this.gamePointer(event); //game movement think mouse 1st.
