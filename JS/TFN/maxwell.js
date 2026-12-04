@@ -2560,7 +2560,7 @@ export class maxwell extends core {
                 },
                 [this.mainOffscreenCanvas, this.stickman.sprite, this.stickman.battleBackground]
             );
-            this.worker.postMessage(msgok, msgok.tranfser);
+            this.worker.postMessage(msgok, msgok.transfer);
 
             if (this.sharedWorker === null) {
                 this.sharedWorker = this.createSafeWorker("T/Worker/Shared.js", "https://www.tsunamiflow.club/JS/TFN/T/Worker/Shared.js", true);
@@ -2639,7 +2639,7 @@ export class maxwell extends core {
                     this.RadioOffscreenCanvas = this.RadioCanvas.transferControlToOffscreen();
                     this.mainOffscreenCanvas = this.mainCanvas.transferControlToOffscreen();
                     this.initTsunamiWorkers();
-//                    this.bindAudio();
+                    //                    this.bindAudio();
                 }
                 break;
             default:
