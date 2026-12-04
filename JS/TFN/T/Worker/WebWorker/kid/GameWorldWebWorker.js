@@ -18,6 +18,8 @@ class GameWorld {
 	tfGravitySpeed = 0;
 	tfGravityBounce = 0.6;
 	TfObstacles = [];
+heldActions = new Set();
+moveStep = 4; // pixels per frame
 
 	//Ranking/PowerScaling
 	GodRank = Infinity;
@@ -373,151 +375,50 @@ class GameWorld {
 		}
 	}
 
-	gameActions(event) {
-		this.tfGravitySpeed += this.tfGravity;
-		this.tfGravityBounce = 0.6;
-		switch (event.data.payload.action) {
-			case "leftTrigger": //left trigger
-				this.stickman.spriteState = "aoe skill";
-				break;
-			case "leftBumper": //left bumper    
-				this.stickman.spriteState = "ultimate skill";
-				break;
-			case "rightBumper": //right bumper
-				this.stickman.spriteState = "range skill";
-				break;
-			case "rightTrigger": //right trigger
-				this.stickman.spriteState = "defense skill";
-				//this.stickman.spriteState = "parry";
-				break;
-			case "up": // dpadUp
-				switch (event.data.payload.system) {
-					default:
-						//this.stickman.spriteState = "crounch";
-						//this.stickman.spriteState = "crawl";
-						this.stickman.spriteState = "walk";
-						//this.stickman.spriteState = "swim"; //in water.
-						//this.stickman.spriteState = "climb"; //when climbing.
-						this.tfGravity = -0.3;
-						this.stickman.y += this.stickman.speedY;
-						break;
-				}
-				break;
-			case "select": // select
-				this.stickman.spriteState = "select";
-				break;
-			case "start": // start 
-				this.stickman.spriteState = "Start";
-				break;
-			case "move2": // move 2
-				this.stickman.spriteState = "weak attack";
-				break;
-			case "left":
-				switch (event.data.payload.system) {
-					default:
-						//this.stickman.spriteState = "crounch";
-						//this.stickman.spriteState = "crawl";
-						this.stickman.spriteState = "walk";
-						//this.stickman.spriteState = "swim"; //in water.
-						//this.stickman.spriteState = "climb"; //when climbing.
-						this.stickman.x += this.stickman.speedX;
-						break;
-				}
-				break;
-			case "right": // dpad right 
-				switch (event.data.payload.system) {
-					default:
-						//this.stickman.spriteState = "crounch";
-						//this.stickman.spriteState = "crawl";
-						this.stickman.spriteState = "walk";
-						//this.stickman.spriteState = "swim"; //in water.
-						//this.stickman.spriteState = "climb"; //when climbing.
+	
+buttonStatus(event) {
+    const { action, buttonState } = event.data.payload;
+    if (buttonState === "pressed") {
+        this.heldActions.add(action);
+        this.gameActions(action);
+    } else if (buttonState === "released") {
+        this.heldActions.delete(action);
+        if (this.heldActions.size === 0 && this.stickman) {
+            this.stickman.spriteState = "stand";
+        }
+    }
+    // "held" and "idle" need nothing here
+}
 
-						this.stickman.x += this.stickman.speedX;
-						break;
-				}
-				break;
-			case "padLeft": // controller pad left ()
+gameActions(action) {
+    if (!this.stickman) return;
+    const states = {
+        up: "walk", down: "walk", left: "walk", right: "walk",
+        leftTrigger: "aoe skill", leftBumper: "ultimate skill",
+        rightBumper: "range skill", rightTrigger: "defense skill",
+        select: "select", start: "Start",
+        move1: "main attack", move2: "weak attack",
+        move3: "special attack", move4: "strong attack"
+    };
+    if (states[action]) this.stickman.spriteState = states[action];
+}
 
-				break;
-			case "padRight": // controller pad right (h)
+moveHeld(p) {
+    const held = this.heldActions;
+    const step = this.moveStep;
+    if (held.has("left")) p.x -= step;
+    if (held.has("right")) p.x += step;
+    if (held.has("up")) p.y += step;   // your y goes upward
+    if (held.has("down")) p.y -= step;
 
-				break;
-			case "move1": // move 1
-				this.stickman.spriteState = "main attack";
-
-				break;
-			case "move4": // move 4
-				this.stickamn.spriteState = "strong attack";
-				break;
-			case "down": // dpad down
-				switch (event.data.payload.system) {
-					default:
-						//this.stickman.spriteState = "crounch";
-						//this.stickman.spriteState = "crawl";
-						this.stickman.spriteState = "walk";
-						//this.stickman.spriteState = "swim"; //in water.
-						//this.stickman.spriteState = "climb"; //when climbing.
-						this.stickman.y += this.stickman.speedY;
-						break;
-				}
-				break;
-			case "move3": // move 3
-				this.stickman.spriteState = "special attack";
-				break;
-			case "L stick click":
-				this.stickman.spriteState = "evade skill";
-				break;
-			case "R stick click":
-				//this.stickman.spriteState = "run"; //one hold
-				this.stickman.spriteState = "jump"; //one click
-				//this.stickman.spriteState = "fly"; // one click one hold
-				//sprite.spriteState = "double jump"; two click
-				//this.stickman.spriteState = "dive"; // one click in water. 
-				break;
-			default:
-				this.stickman.spriteState = "stand";
-				console.log("No action for this key: " + event.data.payload.key);
-				break;
-		}
-	}
-	buttonStatus(event) {
-		switch (event.data.payload.buttonState) {
-			case "pressed":
-				this.gameActions(event);
-				break;
-			case "held":
-				while (this.buttonEventStatus) {
-					this.gameActions(event);
-				}
-				break;
-			case "released":
-				this.buttonEventStatus = false;
-				this.stickman.spriteState = "stand";
-				if (this.worldai !== null) {
-					this.worldai.spriteState = "stand";
-				} else {
-					this.worldai = this.stickman;
-					this.worldai.spriteState = "stand";
-				}
-
-				//this.gameActions(event);
-				break;
-			default:
-				this.stickman.spriteState = "stand";
-				if (this.worldai !== null) {
-					this.worldai.spriteState = "stand";
-				} else {
-					this.worldai = this.stickman;
-					this.worldai.spriteState = "stand";
-				}
-				this.gameActions(event);
-				break;
-		}
-	}
+    const { width, height } = this.offscreencanvas;
+    p.x = Math.max(0, Math.min(p.x, width - p.width));
+    p.y = Math.max(p.height, Math.min(p.y, height));
+}
 	Visualizer(ai, user) {
 		this.clear();
 		//this.updateUserComponent(ai);
+this.moveHeld(user);
 		this.updateUserComponent(user);
 		// Draw text
 		this.canvasctx.fillText(ai.spriteDialog.homepage[this.frame], ai.textWidth, ai.textHeight);
@@ -554,6 +455,7 @@ class GameWorld {
 		this.backgroundComponent(user);
 		this.MessageBoard(user);
 		this.newComponentPos(user);
+this.moveHeld(user);
 		this.updateUserComponent(user);
 		for (let i = 0; i < this.TfObstacles.length; i += 1) {
 			if (this.crashWith(user, this.TfObstacles[i])) {
