@@ -791,7 +791,7 @@ export class maxwell extends core {
             let decision = "race against the universe"; //this.find("tfCompetitions").value
             this.stickman.type = "player"; // sprite
             if (this.currentMainElement === this.mainCanvas && this.mainOffscreenCanvas !== null) {
-                this.worker.postMessage(this.soundEngine.tycadome(
+                this.worker.postMessage(this.tycadome(
                     "tycadome-guest" + Date.now(),
                     "game",
                     "start.game",
@@ -812,7 +812,7 @@ export class maxwell extends core {
             } else {
                 await this.switchmaincontent("canvas");
 
-                this.worker.postMessage(this.soundEngine.tycadome(
+                this.worker.postMessage(this.tycadome(
                     "tycadome-guest" + Date.now(),
                     "game",
                     "start.game",
@@ -1113,7 +1113,7 @@ export class maxwell extends core {
             this.user.requestWorld(
                 "POST",
                 false,
-                this.user.tycadome(
+                this.tycadome(
                     this.userFields.tfUN.value,
                     "community",
                     "user.signup",
@@ -1353,7 +1353,7 @@ export class maxwell extends core {
         */
     }
     gameMouse(event) {
-        this.worker.postMessage(this.imageEngine.tycadome(
+        this.worker.postMessage(this.tycadome(
             "videogame" + "mishuba",
             "input",
             tsu,
@@ -1469,7 +1469,7 @@ export class maxwell extends core {
 
 
 
-        const message = this.imageEngine.tycadome(
+        const message = this.tycadome(
             "videogamemishuba",
             "game",
             "controller.input",
@@ -1572,7 +1572,7 @@ export class maxwell extends core {
 
                     try {
                         this.worker.postMessage(
-                            this.soundEngine.tycadome(
+                            this.tycadome(
                                 "tycadome-guest" + Date.now(),
                                 "canvas",
                                 "load.video.canvas",
@@ -1628,7 +1628,7 @@ export class maxwell extends core {
                                     element: "window"
                                 }, "webcam");
 
-                                this.worker.postMessage(this.soundEngine.tycadome(
+                                this.worker.postMessage(this.tycadome(
                                     "guest-video",
                                     "video",
                                     "video.processor",
@@ -1719,7 +1719,7 @@ export class maxwell extends core {
 
                     // Use chosen CHROMA KEY
                     this.onMe("TuseFthisKeycolor", "click", async () => {
-                        this.worker.postMessage(this.videoEngine.tycadome(
+                        this.worker.postMessage(this.tycadome(
                             "guest-video",
                             "video",
                             "video.chroma.key",
@@ -1742,7 +1742,7 @@ export class maxwell extends core {
 
                     // DISABLE CHROMA KEY
                     this.onMe("rmvTFchromakey", "click", () => {
-                        this.worker.postMessage(this.videoEngine.tycadome(
+                        this.worker.postMessage(this.tycadome(
                             "guest-video",
                             "video",
                             "video.chroma.delete",
@@ -1783,7 +1783,7 @@ export class maxwell extends core {
                     }, false, this.iframe.frame);
 
                     this.onMe("rmvTFvid", "click", async (e) => {
-                        this.worker.postMessage(this.videoEngine.tycadome(
+                        this.worker.postMessage(this.tycadome(
                             "guest-video",
                             "video",
                             "video.background",
@@ -1811,7 +1811,7 @@ export class maxwell extends core {
 
                     // START / STOP RECORDING if recorder exists
                     this.onMe("TfStartRecPlz", "click", () => {
-                        this.worker.postMessage(this.videoEngine.tycadome(
+                        this.worker.postMessage(this.tycadome(
                             "guest-video",
                             "video",
                             "video.recording.start",
@@ -1835,7 +1835,7 @@ export class maxwell extends core {
                     }, false, this.iframe.frame);
 
                     this.onMe("TfStopRecPlz", "click", () => {
-                        this.worker.postMessage(this.videoEngine.tycadome(
+                        this.worker.postMessage(this.tycadome(
                             "guest-video",
                             "video",
                             "video.recording.stop",
@@ -1882,7 +1882,7 @@ export class maxwell extends core {
                         this.liveStreamRole = this.find("role", this.iframe.frame).value;
 
                         this.connectWebSocket(this.liveStreamKey, this.liveStreamRole);
-                        this.worker.postMessage(this.videoEngine.tycadome(
+                        this.worker.postMessage(this.tycadome(
                             "guest-video",
                             "video",
                             "video.live.start",
@@ -1915,7 +1915,7 @@ export class maxwell extends core {
 
                     this.onMe("StopLive", "click", () => {
                         this.videoEngine.isLive = false;
-                        this.worker.postMessage(this.videoEngine.tycadome(
+                        this.worker.postMessage(this.tycadome(
                             "guest-video",
                             "video",
                             "video.live.stop",
@@ -2426,7 +2426,7 @@ export class maxwell extends core {
 
         this.tsunamisocket.send(JSON.stringify({ type: "chat", message: message, username: username }));
         //or
-        /*socket.send(this.user.tycadome(
+        /*socket.send(this.tycadome(
             "guest",
             "chat",
             "send.message",
@@ -2448,7 +2448,7 @@ export class maxwell extends core {
         this.chatInput.value = "";
     }
     receiveSharedWorkerMessage(e) {
-        const swtf = this.user.tycadome(
+        const swtf = this.tycadome(
             e.data.id || crypto.randomUUID(),
             e.data.type || "backend",
             e.data.action || "completed",
@@ -2510,7 +2510,7 @@ export class maxwell extends core {
 
                 this.OnServerReady();
                 this.worker.postMessage(
-                    this.soundEngine.tycadome(
+                    this.tycadome(
                         "tycadome-guest" + Date.now(),
                         "canvas",
                         "load.radio.canvas",
@@ -2535,7 +2535,7 @@ export class maxwell extends core {
                     [this.RadioOffscreenCanvas]);
             }
 
-            this.worker.postMessage(this.soundEngine.tycadome(
+            this.worker.postMessage(this.tycadome(
                 "tycadome-guest" + Date.now(),
                 "canvas",
                 "load.game.world.canvas",
@@ -2638,22 +2638,10 @@ export class maxwell extends core {
                     window.addEventListener("blur", () => {
                         this.releaseAllInputs();
                     });
-
-                    if (window.Worker) {
-                        try {
-                            this.RadioOffscreenCanvas = this.RadioCanvas.transferControlToOffscreen();
-                            this.mainOffscreenCanvas = this.mainCanvas.transferControlToOffscreen();
-                            this.initTsunamiWorkers();
-
-                            //await this.loadNavSource("Iframe/Pages/homepage.html").then(() => {;});
-
-
-                        } catch (err) {
-                            console.warn("Offscreen canvas transfer failed:", err);
-                        }
-                    } else {
-                        this.bindAudio();
-                    }
+                    this.RadioOffscreenCanvas = this.RadioCanvas.transferControlToOffscreen();
+                    this.mainOffscreenCanvas = this.mainCanvas.transferControlToOffscreen();
+                    this.initTsunamiWorkers();
+//                    this.bindAudio();
                 }
                 break;
 
