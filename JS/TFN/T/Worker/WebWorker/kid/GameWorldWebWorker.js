@@ -406,10 +406,10 @@ class GameWorld {
 	moveHeld(p) {
 		const held = this.heldActions;
 		const step = this.moveStep;
-		if (held.has("left")) p.x -= step + 1;
-		if (held.has("right")) p.x += step + 1;
-		if (held.has("up")) p.y += step;   // your y goes upward
-		if (held.has("down")) p.y -= step;
+		if (held.has("left")) p.x -= step;
+		if (held.has("right")) p.x += step;
+		if (held.has("up")) p.y += step + 1;   // your y goes upward
+		if (held.has("down")) p.y -= step + 1;
 
 		const { width, height } = this.offscreencanvas;
 		p.x = Math.max(0, Math.min(p.x, width - p.width));
