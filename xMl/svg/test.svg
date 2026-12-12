@@ -1,19 +1,3 @@
-<svg viewBox="0 0 400 250">
-
-  <!-- Controller body -->
-  <path d="M50 80 Q20 140 60 200 L340 200 Q380 140 350 80 Z"
-        fill="#333" stroke="#222" stroke-width="4"/>
-
-  <!-- A/B/X/Y buttons -->
-  <circle id="btnA" class="btn" cx="300" cy="130" r="18" fill="#4CAF50"/>
-  <circle id="btnB" class="btn" cx="330" cy="110" r="18" fill="#F44336"/>
-  <circle id="btnX" class="btn" cx="270" cy="110" r="18" fill="#2196F3"/>
-  <circle id="btnY" class="btn" cx="300" cy="90"  r="18" fill="#FFEB3B"/>
-
-  <!-- D-pad -->
-  <rect id="dpadUp"    class="btn" x="120" y="90"  width="30" height="20" fill="#555"/>
-  <rect id="dpadDown"  class="btn" x="120" y="140" width="30" height="20" fill="#555"/>
-  <rect id="dpadLeft"  class="btn" x="100" y="110" width="20" height="30" fill="#555"/>
-  <rect id="dpadRight" class="btn" x="150" y="110" width="20" height="30" fill="#555"/>
-
-</svg>
+<svg viewBox="0 0 400 250"><path fill="#333" stroke="#222" stroke-width="4" d="M50 80q-30 60 10 120h280q40-60 10-120Z"/><circle id="btnA" cx="300" cy="130" r="18" fill="#4caf50"/><circle id="btnB" cx="330" cy="110" r="18" fill="#f44336"/><circle id="btnX" cx="270" cy="110" r="18" fill="#2196f3"/><circle id="btnY" cx="300" cy="90" r="18" fill="#ffeb3b"/>
+<path id="btnStart" fill="#555" d="M200 120h20v10h-20z"/><path id="btnSelect" fill="#555" d="M200 140h20v10h-20z"/><path id="dpadCenter" fill="#555" d="M120 110h30v30h-30z"/><path id="dpadUp" fill="#555" d="M120 90h30v20h-30z"/><path id="dpadDown" fill="#555" d="M120 140h30v20h-30z"/><path id="dpadLeft" fill="#555" d="M100 110h20v30h-20z"/><path id="dpadRight" fill="#555" d="M150 110h20v30h-20z"/></svg>
+<path id="dpadUp" fill="#555" d="M120 90h30v20h-30z"/><path id="dpadDown" fill="#555" d="M120 140h30v20h-30z"/><path id="dpadLeft" fill="#555" d="M100 110h20v30h-20z"/><path id="dpadRight" fill="#555" d="M150 110h20v30h-20z"/></svg>

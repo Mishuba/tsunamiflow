@@ -1,0 +1,124 @@
+{
+    "idle": {
+        "frames": 2,
+        "keyframes": [
+            {
+                "frame": 1,
+                "pose": "neutral"
+            },
+            {
+                "frame": 2,
+                "pose": "slightly_moving"
+            }
+        ]
+    },
+    "walk": {
+        "frames": 6,
+        "keyframes": [
+            {
+                "frame": 1,
+                "pose": "left_step"
+            },
+            {
+                "frame": 2,
+                "pose": "neutral"
+            },
+            {
+                "frame": 3,
+                "pose": "right_step"
+            },
+            {
+                "frame": 4,
+                "pose": "neutral"
+            },
+            {
+                "frame": 5,
+                "pose": "left_step"
+            },
+            {
+                "frame": 6,
+                "pose": "neutral"
+            }
+        ]
+    },
+    "run": {
+        "frames": 6,
+        "keyframes": [
+            {
+                "frame": 1,
+                "pose": "left_leap"
+            },
+            {
+                "frame": 2,
+                "pose": "neutral"
+            },
+            {
+                "frame": 3,
+                "pose": "right_leap"
+            },
+            {
+                "frame": 4,
+                "pose": "neutral"
+            },
+            {
+                "frame": 5,
+                "pose": "left_leap"
+            },
+            {
+                "frame": 6,
+                "pose": "neutral"
+            }
+        ]
+    },
+    "jump": {
+        "frames": 3,
+        "keyframes": [
+            {
+                "frame": 1,
+                "pose": "pre_jump"
+            },
+            {
+                "frame": 2,
+                "pose": "in_air"
+            },
+            {
+                "frame": 3,
+                "pose": "landing"
+            }
+        ]
+    },
+    "attack": {
+        "frames": 4,
+        "keyframes": [
+            {
+                "frame": 1,
+                "pose": "windup"
+            },
+            {
+                "frame": 2,
+                "pose": "strike"
+            },
+            {
+                "frame": 3,
+                "pose": "follow_through"
+            },
+            {
+                "frame": 4,
+                "pose": "reset"
+            }
+        ]
+    },
+    "defend": {
+        "frames": 2,
+        "keyframes": [
+            {
+                "frame": 1,
+                "pose": "raise_shield"
+            },
+            {
+                "frame": 2,
+                "pose": "block"
+            }
+        ]
+    }
+}
