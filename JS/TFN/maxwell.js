@@ -2460,8 +2460,6 @@ export class maxwell extends core {
             if (this.worker === null) {
                 this.worker = this.createSafeWorker("T/Worker/WebWorker/TaskWebWorker.js", "https://www.tsunamiflow.club/JS/TFN/T/Worker/WebWorker/TaskWebWorker.js", false);
 
-                this.OnServerReady();
-
                 this.worker.postMessage(
                     this.tycadome(
                         "tycadome-guest" + Date.now(),
@@ -2517,6 +2515,8 @@ export class maxwell extends core {
                 await this.handleWorkerMessage(e, this.worker);
             }
             this.worker.onerror = (e) => this.handleError(this.worker, e);
+
+            this.OnServerReady();
 
             if (this.sharedWorker === null) {
                 this.sharedWorker = this.createSafeWorker("T/Worker/Shared.js", "https://www.tsunamiflow.club/JS/TFN/T/Worker/Shared.js", true);
