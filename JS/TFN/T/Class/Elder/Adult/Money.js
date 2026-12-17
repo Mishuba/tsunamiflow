@@ -38,7 +38,7 @@ export class StripeDonation extends TsDomCanvas {
 
     async initMoney() {
         await this.loadTFMoney();
-        this.stripe = Stripe(this.stripePublicKey);
+        this.stripe = Stripe(this.#stripePublicKey);
     }
 
     mountCard(elementId) {
