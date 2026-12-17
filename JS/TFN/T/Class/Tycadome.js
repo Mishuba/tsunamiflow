@@ -111,8 +111,9 @@ export class TfPrintful extends User {
                     }
                     const data = JSON.parse(xhr.responseText);
         */
-        const data = JSON.parse(xhr);
-        console.log("Printful items:", data.items);
+        const data = xhr;
+
+        console.log("Printful items:", data);
 
         const store = document.getElementById("TFstore");
         const ul = store.querySelector("ul");

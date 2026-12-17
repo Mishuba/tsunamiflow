@@ -2446,7 +2446,7 @@ export class maxwell extends core {
         this.user.showProducts().then(async () => {
             this.bindUsers();
             this.bindPayments();
-            this.user.bindCart();
+            //this.user.bindCart();
             this.bindAudio();
             //this.connectWebSocket();
             console.log("TFN");
