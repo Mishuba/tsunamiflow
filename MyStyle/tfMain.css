@@ -205,31 +205,23 @@ aside {
     align-self: stretch;
 }
 
-/* Outer card wrapper */
-.tf-donation-card {
+/* Donation card container in the left <aside> */
+.tf-donation-box {
     background: #111418;
     border: 1px solid #262c36;
     border-radius: 12px;
-    padding: 18px;
-    margin-top: 16px;
+    padding: 16px;
+    margin-top: 14px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    font-family: system-ui, -apple-system, sans-serif;
 }
 
-.tf-donation-title {
-    margin: 0 0 4px 0;
+.tf-donation-box h4 {
+    margin: 0 0 10px 0;
     color: #ffffff;
     font-size: 1rem;
-    font-weight: 600;
 }
 
-.tf-donation-subtitle {
-    margin: 0 0 14px 0;
-    color: #8b95a5;
-    font-size: 0.85rem;
-}
-
-/* The div where Stripe mounts the Card Element */
+/* Stripe card iframe wrapper */
 #TfDonation {
     background: #1a1f27;
     border: 1px solid #303744;
@@ -238,7 +230,6 @@ aside {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Stripe automatically adds these classes to #TfDonation */
 #TfDonation.StripeElement--focus {
     border-color: #00b4d8;
     box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
@@ -253,19 +244,11 @@ aside {
     border-color: #2ec4b6;
 }
 
-/* Optional error message text */
-#TfDonationErrors {
-    color: #ff4d6d;
-    font-size: 0.8rem;
-    min-height: 18px;
-    margin-top: 6px;
-}
-
 /* Donate button */
 #TfDonateBtn {
     width: 100%;
     margin-top: 10px;
-    padding: 12px 16px;
+    padding: 11px 16px;
     background: linear-gradient(135deg, #0096c7, #00b4d8);
     color: #ffffff;
     font-size: 0.95rem;
@@ -273,16 +256,16 @@ aside {
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: transform 0.12s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.12s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
-#TfDonateBtn:hover {
+#TfDonateBtn:hover:not(:disabled) {
     opacity: 0.95;
     box-shadow: 0 4px 14px rgba(0, 180, 216, 0.35);
     transform: translateY(-1px);
 }
 
-#TfDonateBtn:active {
+#TfDonateBtn:active:not(:disabled) {
     transform: translateY(0);
 }
 
@@ -291,7 +274,6 @@ aside {
     color: #6c7686;
     cursor: not-allowed;
     box-shadow: none;
-    transform: none;
 }
 
 
