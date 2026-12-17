@@ -2436,12 +2436,6 @@ export class maxwell extends core {
     }
 
     async OnServerReady() {
-        this.worker.onmessage = async (e) => {
-            await this.handleWorkerMessage(e, this.worker);
-
-        }
-        this.worker.onerror = (e) => this.handleError(this.worker, e);
-
         this.updateRadioState();
 
         await this.user.showProducts().then(async () => {
@@ -2518,6 +2512,11 @@ export class maxwell extends core {
                 [this.mainOffscreenCanvas, stickman.sprite, stickman.battleBackground]
             );
             this.worker.postMessage(msgok, msgok.transfer);
+
+            this.worker.onmessage = async (e) => {
+                await this.handleWorkerMessage(e, this.worker);
+            }
+            this.worker.onerror = (e) => this.handleError(this.worker, e);
 
             if (this.sharedWorker === null) {
                 this.sharedWorker = this.createSafeWorker("T/Worker/Shared.js", "https://www.tsunamiflow.club/JS/TFN/T/Worker/Shared.js", true);
