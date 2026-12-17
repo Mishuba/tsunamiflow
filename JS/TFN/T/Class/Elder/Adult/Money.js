@@ -41,13 +41,46 @@ export class StripeDonation extends TsDomCanvas {
         this.stripe = Stripe(this.#stripePublicKey);
     }
 
-    mountCard(elementId) {
-        if (!this.stripe) throw new Error("Stripe not initialized");
-        if (this.cardElement) this.cardElement.unmount();
-        const elements = this.stripe.elements();
-        this.cardElement = elements.create("card");
-        this.cardElement.mount(`#${elementId}`);
-    }
+ mountCard(elementId, customStyle = {}) {
+    if (!this.stripe) throw new Error("Stripe not initialized");
+    if (this.cardElement) this.cardElement.unmount();
+
+    const defaultStyle = {
+        base: {
+            color: "#f1f5f9",
+            fontFamily: "system-ui, -apple-system, sans-serif",
+            fontSmoothing: "antialiased",
+            fontSize: "15px",
+            iconColor: "#00b4d8",
+            "::placeholder": {
+                color: "#6b7280",
+            },
+        },
+        invalid: {
+            color: "#ff4d6d",
+            iconColor: "#ff4d6d",
+        },
+    };
+
+    const elements = this.stripe.elements();
+    this.cardElement = elements.create("card", {
+        style: {
+            ...defaultStyle,
+            ...customStyle,
+            base: {
+                ...defaultStyle.base,
+                ...customStyle.base,
+            },
+            invalid: {
+                ...defaultStyle.invalid,
+                ...customStyle.invalid,
+            },
+        },
+    });
+
+    this.cardElement.mount(`#${elementId}`);
+}
+
 
     async donate(amount, currency = "usd", saveCustomer = true, email = null, metadata = {}) {
         if (!this.stripe || !this.cardElement) throw new Error("Stripe not ready");
