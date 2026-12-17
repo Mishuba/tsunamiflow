@@ -1,6 +1,7 @@
 import { TsDomCanvas } from "./Child/Canvas.js";
 
 export class TsunamiFlowSound extends TsDomCanvas {
+    RadioElementId = null;
     AudioElement = null;
     AudioContextInitialized = false;
     audioConstraints = {
@@ -237,10 +238,14 @@ export class TsunamiFlowSound extends TsDomCanvas {
             //this.TfSoundsSource[id] = this.elementSourceMap.get(id);
             return;// sourceId;
         } else {
-
             if (type === "audio" || type === "video") {
-                source = this.MasterSoundsContext.createMediaElementSource(element);
-                this.elementSourceMap.set(id, source);
+                if (this.RadioElementId !== null) {
+                    return;
+                } else {
+                    this.RadioElementId = element.id;
+                    source = this.MasterSoundsContext.createMediaElementSource(element);
+                    this.elementSourceMap.set(id, source);
+                }
             } else if (type === "stream" || type === "webcam") {
                 source = this.MasterSoundsContext.createMediaStreamSource(element);
                 this.elementSourceMap.set(id, source);

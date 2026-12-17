@@ -2594,7 +2594,6 @@ export class maxwell extends core {
                     this.RadioOffscreenCanvas = this.RadioCanvas.transferControlToOffscreen();
                     this.mainOffscreenCanvas = this.mainCanvas.transferControlToOffscreen();
                     this.initTsunamiWorkers();
-                    //                    this.bindAudio();
                 }
                 break;
             default:

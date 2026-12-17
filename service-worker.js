@@ -3,7 +3,7 @@
    Backend + realtime always network-only
 */
 
-const VERSION = "v1.6";
+const VERSION = "v1.7";
 
 const CACHE_APP_SHELL = `tf-app-shell-${VERSION}`;
 const CACHE_ASSETS_JS = `tf-assets-js-${VERSION}`;
@@ -140,11 +140,8 @@ async function getManifest(key) {
 
 /* ---------------- UTIL ---------------- */
 const isNetworkOnly = (url) =>
-    /world\.tsunamiflow\.club/i.test(url.hostname) ||
-    url.pathname.startsWith("/api/") ||
-    url.pathname.startsWith("/webhook/") ||
-    url.pathname.startsWith("/ws/") ||
-    url.protocol.startsWith("ws");
+    // Render backend
+    url.hostname === "world-l87q.onrender.com" || /(^|\.)world\.tsunamiflow\.club$/i.test(url.hostname) || url.pathname.startsWith("/api/") || url.pathname.startsWith("/webhook/") || url.pathname.startsWith("/ws/") || url.protocol === "ws:" || url.protocol === "wss:";
 
 const isDynamic = (url) =>
     url.search.length > 0 ||
