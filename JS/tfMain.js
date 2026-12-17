@@ -55,9 +55,10 @@ const indexdb = {
   window.ControlMishuba = TsunamiController;
 
   // Example usage:
-  TsunamiController.apiRequest({ method: 'GET' }, (msg) => {
+  TsunamiController.apiRequest({ method: 'GET' }, async (msg) => {
     switch (msg) {
       case "Server is active.":
+        console.log(msg);
         TsunamiController.OnServerReady();
         break;
       default:

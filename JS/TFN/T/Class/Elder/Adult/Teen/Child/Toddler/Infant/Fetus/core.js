@@ -516,7 +516,7 @@ export class core {
     }
     async apiRequest(options = {}, onStatus) {
         const API_BASE = 'https://world-l87q.onrender.com/health.php';
-        await this.waitForServer({ onStatus });
+        await this.waitForServer({ onStatus: onStatus });
         return fetch(`${API_BASE}`, options);
     }
 }
