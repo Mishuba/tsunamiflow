@@ -90,6 +90,7 @@ export class TfPrintful extends User {
                 "xml"
             );
 
+            console.log(typeof response, "response:", response);
             const data = typeof response === "string"
                 ? JSON.parse(response)
                 : response;
@@ -181,6 +182,10 @@ export class TfPrintful extends User {
 
         } catch (error) {
             console.error("Printful items loading failed:", error);
+            console.error(`[${source}]message: `, error.message);
+            console.error(`[${source}]filename: `, error.filename);
+            console.error(`[${source}]lineno: `, error.lineno);
+            console.error(`[${source}]colno: `, error.colno);
         }
     }
 };
