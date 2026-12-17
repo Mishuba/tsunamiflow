@@ -31,7 +31,7 @@ export class maxwell extends core {
     site = new HeaderWeather();
     user = new TfPrintful({
         stripePublicKey: "pk_live_51LEZXZDEt62FFVusTpTno0riC4cY20IoRtuiM2UnA3AHUdwAAxRj3qaev1RUwonD1pSzOOLmDYUXg9NiOBngYfUy005Tw1msUZ",
-        backendUrl: "https://world.tsunamiflow.club/StripeStuff.php"
+        backendUrl: "https://world-l87q.onrender.com/"
     });
     membershipCostEl = null;
     paymentTypeEl = null;
@@ -2233,6 +2233,9 @@ export class maxwell extends core {
                 }
                 break;
             default:
+                if (payload.meta.worker === "media") {
+                    this.soundEngine.loadaudio(this.soundEngine.AudioFile(null));;
+                }
                 switch (payload.system) {
                     case "error":
                         console.error("Worker error:", payload);

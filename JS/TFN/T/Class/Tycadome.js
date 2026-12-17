@@ -81,50 +81,53 @@ export class TfPrintful extends User {
         this.updateTotals();
     }
     async showProducts() {
-        const xhr = new XMLHttpRequest();
-        console.log("created printful request");
-        xhr.open("GET", "https://world-l87q.onrender.com/", true);
-        xhr.setRequestHeader("X-Request-Type", "fetch_printful_items");
+        const xhr = this.requestWorld("GET", false, null, { "X-Request-Type": "fetch_printful_items" }, "xml");
+        /*
+                const xhr = new XMLHttpRequest();
+                console.log("created printful request");
+                xhr.open("GET", "https://world-l87q.onrender.com/", true);
+                xhr.setRequestHeader();
+        */
+        /*
+                xhr.onload = () => {
+                    console.log("Printful XHR status:", xhr.status);
+                    console.log("Raw response:", xhr.responseText);
+        
+                    if (xhr.status !== 200) {
+                        console.error("Fetch failed:", xhr.responseText);
+                        return;
+                    } else if (!xhr.responseText) {
+                        console.warn("Empty response received");
+                        return;
+                    } else if (xhr.responseText.trim() === "[]") {
+                        console.warn("Received empty items array");
+                        return;
+                    } else if (xhr.responseText.trim().startsWith("Error")) {
+                        console.error("Server error response:", xhr.responseText);
+                        return;
+                    } else if (xhr.responseText.trim().startsWith("<")) {
+                        console.error("Unexpected HTML response:", xhr.responseText);
+                        return;
+                    }
+                    const data = JSON.parse(xhr.responseText);
+        */
+        const data = JSON.parse(xhr);
+        console.log("Printful items:", data.items);
 
-        xhr.onload = () => {
-            console.log("Printful XHR status:", xhr.status);
-            console.log("Raw response:", xhr.responseText);
+        const store = document.getElementById("TFstore");
+        const ul = store.querySelector("ul");
 
-            if (xhr.status !== 200) {
-                console.error("Fetch failed:", xhr.responseText);
-                return;
-            } else if (!xhr.responseText) {
-                console.warn("Empty response received");
-                return;
-            } else if (xhr.responseText.trim() === "[]") {
-                console.warn("Received empty items array");
-                return;
-            } else if (xhr.responseText.trim().startsWith("Error")) {
-                console.error("Server error response:", xhr.responseText);
-                return;
-            } else if (xhr.responseText.trim().startsWith("<")) {
-                console.error("Unexpected HTML response:", xhr.responseText);
-                return;
-            }
+        ul.innerHTML = "";
 
+        if (!data.items.length) {
+            store.querySelector("p").style.display = "block";
+            return;
+        }
 
-            const data = JSON.parse(xhr.responseText);
-            console.log("Printful items:", data.items);
+        data.items.forEach(item => {
+            const li = document.createElement("li");
 
-            const store = document.getElementById("TFstore");
-            const ul = store.querySelector("ul");
-
-            ul.innerHTML = "";
-
-            if (!data.items.length) {
-                store.querySelector("p").style.display = "block";
-                return;
-            }
-
-            data.items.forEach(item => {
-                const li = document.createElement("li");
-
-                li.innerHTML = `
+            li.innerHTML = `
       <h4>${item.name}</h4>
       <img src="${item.thumbnail}" alt="Product Image">
       <p>${item.description || ""}</p>
@@ -137,39 +140,41 @@ export class TfPrintful extends User {
       </form>
     `;
 
-                const variantSelect = li.querySelector(".variantSelect");
+            const variantSelect = li.querySelector(".variantSelect");
 
-                if (item.variants.length) {
-                    item.variants.forEach(variant => {
-                        const opt = document.createElement("option");
-                        opt.value = variant.variant_id;
-                        opt.dataset.price = variant.price;
-                        opt.textContent = `${variant.name} — $${variant.price}`;
-                        variantSelect.appendChild(opt);
-                    });
-                } else {
-                    variantSelect.innerHTML = `<option>No Variants Available</option>`;
-                    variantSelect.disabled = true;
-                }
+            if (item.variants.length) {
+                item.variants.forEach(variant => {
+                    const opt = document.createElement("option");
+                    opt.value = variant.variant_id;
+                    opt.dataset.price = variant.price;
+                    opt.textContent = `${variant.name} — $${variant.price}`;
+                    variantSelect.appendChild(opt);
+                });
+            } else {
+                variantSelect.innerHTML = `<option>No Variants Available</option>`;
+                variantSelect.disabled = true;
+            }
 
-                // Subtotal calculation
-                const qtyInput = li.querySelector(".quantityInput");
-                const subtotalSpan = li.querySelector(".itemSubtotal");
+            // Subtotal calculation
+            const qtyInput = li.querySelector(".quantityInput");
+            const subtotalSpan = li.querySelector(".itemSubtotal");
 
-                function updateSubtotal() {
-                    const price = parseFloat(variantSelect.selectedOptions[0]?.dataset.price || 0);
-                    const qty = parseInt(qtyInput.value || 1);
-                    subtotalSpan.textContent = (price * qty).toFixed(2);
-                }
+            function updateSubtotal() {
+                const price = parseFloat(variantSelect.selectedOptions[0]?.dataset.price || 0);
+                const qty = parseInt(qtyInput.value || 1);
+                subtotalSpan.textContent = (price * qty).toFixed(2);
+            }
 
-                variantSelect.addEventListener("change", updateSubtotal);
-                qtyInput.addEventListener("input", updateSubtotal);
-                updateSubtotal();
+            variantSelect.addEventListener("change", updateSubtotal);
+            qtyInput.addEventListener("input", updateSubtotal);
+            updateSubtotal();
 
-                ul.appendChild(li);
-            });
-            this.bindCart();
-        };
+            ul.appendChild(li);
+        });
+        this.bindCart();
+        /*
+    };
+    */
         xhr.send();
 
         xhr.onerror = (e) => console.error("XHR fetch items failed error: " + e);

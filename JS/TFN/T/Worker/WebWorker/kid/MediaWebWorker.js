@@ -407,7 +407,7 @@ class TsunamilowNation {
         if (url === false) {
             url = "https://world-l87q.onrender.com/";
         } else {
-            url = "https://world.tsunamiflow.club/server.php";
+            url = "https://world.tsunamiflow.club/";
         }
         switch (transport.toLowerCase()) {
 
