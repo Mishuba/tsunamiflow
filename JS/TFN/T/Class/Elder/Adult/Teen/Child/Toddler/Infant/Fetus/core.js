@@ -285,14 +285,16 @@ export class core {
         }
         return 0; // fallback (FormData/URLSearchParams not easily measurable)
     }
-    async requestWorld(method = "GET", url = false, data = null, headers = {}, transport = "fetch") {
-        if (url !== true) {
-            url = "https://world-l87q.onrender.com/"
+    async requestWorld(method = "GET", url = false, data = null, headers = {}, transport = "xml") {
+        if (url === true) {
+            url = "https://world.tsunamiflow.club/";
+        } else if (!url === false) {
+            url = "https://world-l87q.onrender.com/";
+
         } else {
-            url = "https://world.tsunamiflow.club/server.php"
+            url = "https://world-l87q.onrender.com/";
         }
         switch (transport.toLowerCase()) {
-
             case "fetch":
                 try {
                     const options = {
