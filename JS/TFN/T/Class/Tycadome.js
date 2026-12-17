@@ -82,7 +82,7 @@ export class TfPrintful extends User {
     }
     async showProducts() {
         const xhr = await this.requestWorld("GET", false, null, { "X-Request-Type": "fetch_printful_items" }, "xml").then(async (data) => {
-            const data = JSON.parse(xhr.responseText);
+            data = JSON.parse(xhr.responseText);
 
             console.log("Printful items:", data);
 
