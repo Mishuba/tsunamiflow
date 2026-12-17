@@ -81,28 +81,7 @@ export class TfPrintful extends User {
         this.updateTotals();
     }
     async showProducts() {
-        const xhr = await this.requestWorld("GET", false, null, { "X-Request-Type": "fetch_printful_items" }, "xml");
-
-        xhr.onload = () => {
-            console.log("Printful XHR status:", xhr.status);
-            console.log("Raw response:", xhr.responseText);
-
-            if (xhr.status !== 200) {
-                console.error("Fetch failed:", xhr.responseText);
-                return;
-            } else if (!xhr.responseText) {
-                console.warn("Empty response received");
-                return;
-            } else if (xhr.responseText.trim() === "[]") {
-                console.warn("Received empty items array");
-                return;
-            } else if (xhr.responseText.trim().startsWith("Error")) {
-                console.error("Server error response:", xhr.responseText);
-                return;
-            } else if (xhr.responseText.trim().startsWith("<")) {
-                console.error("Unexpected HTML response:", xhr.responseText);
-                return;
-            }
+        const xhr = await this.requestWorld("GET", false, null, { "X-Request-Type": "fetch_printful_items" }, "xml").then(async (data) => {
             const data = JSON.parse(xhr.responseText);
 
             console.log("Printful items:", data);
@@ -171,7 +150,6 @@ export class TfPrintful extends User {
             xhr.send();
 
             xhr.onerror = (e) => console.error("XHR fetch items failed error: " + e);
-        }
-    };
-
-}
+        });
+    }
+};
