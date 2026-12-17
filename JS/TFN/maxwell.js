@@ -2435,15 +2435,16 @@ export class maxwell extends core {
         }
     }
 
-    OnServerReady() {
+    async OnServerReady() {
         this.worker.onmessage = async (e) => {
             await this.handleWorkerMessage(e, this.worker);
+
         }
         this.worker.onerror = (e) => this.handleError(this.worker, e);
 
         this.updateRadioState();
 
-        this.user.showProducts().then(async () => {
+        await this.user.showProducts().then(async () => {
             this.bindUsers();
             this.bindPayments();
             //this.user.bindCart();
