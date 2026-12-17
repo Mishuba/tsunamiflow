@@ -182,10 +182,10 @@ export class TfPrintful extends User {
 
         } catch (error) {
             console.error("Printful items loading failed:", error);
-            console.error(`[${source}]message: `, error.message);
-            console.error(`[${source}]filename: `, error.filename);
-            console.error(`[${source}]lineno: `, error.lineno);
-            console.error(`[${source}]colno: `, error.colno);
+            console.error(`Printful error message: `, error.message);
+            console.error(`Printful error filename: `, error.filename);
+            console.error(`Printful error lineno: `, error.lineno);
+            console.error(`Printful error colno: `, error.colno);
         }
     }
 };
