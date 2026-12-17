@@ -173,3 +173,5 @@ export class TfPrintful extends User {
             xhr.onerror = (e) => console.error("XHR fetch items failed error: " + e);
         }
     };
+
+}
