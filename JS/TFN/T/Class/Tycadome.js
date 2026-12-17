@@ -81,7 +81,7 @@ export class TfPrintful extends User {
         this.updateTotals();
     }
     async showProducts() {
-        const xhr = this.requestWorld("GET", false, null, { "X-Request-Type": "fetch_printful_items" }, "xml");
+        const xhr = await this.requestWorld("GET", false, null, { "X-Request-Type": "fetch_printful_items" }, "xml");
         /*
                 const xhr = new XMLHttpRequest();
                 console.log("created printful request");
