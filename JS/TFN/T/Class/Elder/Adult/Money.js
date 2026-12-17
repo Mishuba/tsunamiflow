@@ -74,13 +74,9 @@ export class StripeDonation extends TsDomCanvas {
                     customerId: this.customerId
                 }
             )
-            const data = await this.requestWorld("POST", false, payload, { "ContentType": "application/x-www-form-urlencoded" }, "xml");
-            const { clientSecret, customerId } = data;
-
-            if (saveCustomer && customerId) {
-                this.customerId = customerId;
-                localStorage.setItem("stripeCustomerId", customerId);
-            }
+            const response = await this.requestWorld("POST", false, payload,
+    { "Content-Type": "application/json", "X-Request-Type": "stripe.payment" }, "xml");
+const { clientSecret } = JSON.parse(response);
             const result = await this.stripe.confirmCardPayment(clientSecret, { payment_method: { card: this.cardElement } });
             if (result.error) throw result.error;
 
