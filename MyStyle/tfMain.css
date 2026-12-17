@@ -196,15 +196,6 @@ nav form input {
 
 /* LEFT */
 
-aside {
-    flex: 0 0 15%;
-    min-width: 180px;
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    align-self: stretch;
-}
-
 /* Slightly roomier left column so the Stripe card row has breathing room */
 aside {
     flex: 0 0 18%;
