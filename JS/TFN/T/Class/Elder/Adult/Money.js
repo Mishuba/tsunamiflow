@@ -10,22 +10,22 @@ export class StripeDonation extends TsDomCanvas {
     customerId = localStorage.getItem("stripeCustomerId") || null;
     queue = []; // Offline/retry queue
     transport = "xml"; // default
+
     constructor(options = {}) {
         super(options);
         if (options.stripePublicKey) {
-            this.stripePublicKey = options.stripePublicKey;
+            this.#stripePublicKey = options.stripePublicKey;
         }
         if (options.backendUrl) {
-            this.backendUrl = options.backendUrl;
+            this.#backendUrl = options.backendUrl;
         }
-        this.stripePromise = null;
     }
 
     // Load Stripe JS once
     async loadTFMoney() {
         if (window.Stripe) return window.Stripe;
-        if (!this.stripePromise) {
-            this.stripePromise = new Promise((resolve, reject) => {
+        if (!StripeDonation.#stripePromise) {
+            StripeDonation.#stripePromise = new Promise((resolve, reject) => {
                 const script = document.createElement("script");
                 script.src = "https://js.stripe.com/v3";
                 script.onload = () => resolve(window.Stripe);
@@ -33,7 +33,7 @@ export class StripeDonation extends TsDomCanvas {
                 document.head.appendChild(script);
             });
         }
-        return this.stripePromise;
+        return StripeDonation.#stripePromise;
     }
 
     async initMoney() {
@@ -41,46 +41,54 @@ export class StripeDonation extends TsDomCanvas {
         this.stripe = Stripe(this.#stripePublicKey);
     }
 
- mountCard(elementId, customStyle = {}) {
-    if (!this.stripe) throw new Error("Stripe not initialized");
-    if (this.cardElement) this.cardElement.unmount();
+    mountCard(elementId, customStyle = {}) {
+        if (!this.stripe) throw new Error("Stripe not initialized");
+        if (this.cardElement) this.cardElement.unmount();
 
-    const defaultStyle = {
-        base: {
-            color: "#f1f5f9",
-            fontFamily: "system-ui, -apple-system, sans-serif",
-            fontSmoothing: "antialiased",
-            fontSize: "15px",
-            iconColor: "#00b4d8",
-            "::placeholder": {
-                color: "#6b7280",
-            },
-        },
-        invalid: {
-            color: "#ff4d6d",
-            iconColor: "#ff4d6d",
-        },
-    };
-
-    const elements = this.stripe.elements();
-    this.cardElement = elements.create("card", {
-        style: {
-            ...defaultStyle,
-            ...customStyle,
+        const defaultStyle = {
             base: {
-                ...defaultStyle.base,
-                ...customStyle.base,
+                color: "#f1f5f9",
+                fontFamily: "system-ui, -apple-system, sans-serif",
+                fontSmoothing: "antialiased",
+                fontSize: "15px",
+                iconColor: "#00b4d8",
+                "::placeholder": {
+                    color: "#6b7280",
+                },
             },
             invalid: {
-                ...defaultStyle.invalid,
-                ...customStyle.invalid,
+                color: "#ff4d6d",
+                iconColor: "#ff4d6d",
             },
-        },
-    });
+        };
 
-    this.cardElement.mount(`#${elementId}`);
-}
+        const elements = this.stripe.elements();
+        this.cardElement = elements.create("card", {
+            style: {
+                ...defaultStyle,
+                ...customStyle,
+                base: {
+                    ...defaultStyle.base,
+                    ...customStyle.base,
+                },
+                invalid: {
+                    ...defaultStyle.invalid,
+                    ...customStyle.invalid,
+                },
+            },
+        });
 
+        this.cardElement.mount(`#${elementId}`);
+
+        if (elementId === "TfDonation") {
+            this.cardElement.on("change", (event) => {
+                const errorEl = document.getElementById("TfDonationErrors");
+                if (errorEl) {
+                    errorEl.textContent = event.error ? event.error.message : "";
+                }
+            });
+        }
+    }
 
     async donate(amount, currency = "usd", saveCustomer = true, email = null, metadata = {}) {
         if (!this.stripe || !this.cardElement) throw new Error("Stripe not ready");
@@ -92,11 +100,9 @@ export class StripeDonation extends TsDomCanvas {
                 "stripe.payment",
                 "createPaymentIntent",
                 {
-                    worker: "none" //"site"
+                    worker: "none"
                 },
-                {
-
-                },
+                {},
                 "async",
                 {
                     amount: Math.round(amount * 100),
@@ -106,11 +112,21 @@ export class StripeDonation extends TsDomCanvas {
                     metadata,
                     customerId: this.customerId
                 }
-            )
-            const response = await this.requestWorld("POST", false, payload,
-    { "Content-Type": "application/json", "X-Request-Type": "stripe.payment" }, "xml");
-const { clientSecret } = JSON.parse(response);
-            const result = await this.stripe.confirmCardPayment(clientSecret, { payment_method: { card: this.cardElement } });
+            );
+
+            const response = await this.requestWorld(
+                "POST",
+                false,
+                payload,
+                { "Content-Type": "application/json", "X-Request-Type": "stripe.payment" },
+                "xml"
+            );
+            const parsed = typeof response === "string" ? JSON.parse(response) : response;
+            const { clientSecret } = parsed;
+
+            const result = await this.stripe.confirmCardPayment(clientSecret, {
+                payment_method: { card: this.cardElement }
+            });
             if (result.error) throw result.error;
 
             this.emit("success", result);
@@ -120,14 +136,6 @@ const { clientSecret } = JSON.parse(response);
             throw err;
         } finally {
             this.emit("loading", false);
-            if ("store") {
-
-            }
-
-            if ("community") {
-
-            }
-
         }
     }
 
@@ -137,7 +145,6 @@ const { clientSecret } = JSON.parse(response);
 
         this.emit("loading", true);
         try {
-
             const payload = this.tycadome(
                 "id",
                 "money",
@@ -157,7 +164,7 @@ const { clientSecret } = JSON.parse(response);
                     metadata,
                     ...options
                 }
-            )
+            );
             if (this.customerId) payload.id = this.customerId;
 
             const data = await this.requestWorld("POST", false, payload, "application/json", "xml");
@@ -174,7 +181,9 @@ const { clientSecret } = JSON.parse(response);
                 return result;
             }
 
-            const result = await this.stripe.confirmCardPayment(clientSecret, { payment_method: { card: this.cardElement } });
+            const result = await this.stripe.confirmCardPayment(clientSecret, {
+                payment_method: { card: this.cardElement }
+            });
             if (result.error) {
                 if (options.autoRetry !== false) this.queue.push(payload);
                 throw result.error;
