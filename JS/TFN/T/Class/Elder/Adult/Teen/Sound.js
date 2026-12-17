@@ -238,14 +238,25 @@ export class TsunamiFlowSound extends TsDomCanvas {
             //this.TfSoundsSource[id] = this.elementSourceMap.get(id);
             return;// sourceId;
         } else {
-            if (type === "audio" || type === "video") {
-                if (this.RadioElementId !== null) {
-                    return;
-                } else {
-                    this.RadioElementId = element.id;
-                    source = this.MasterSoundsContext.createMediaElementSource(element);
-                    this.elementSourceMap.set(id, source);
+            if (type === "audio") {
+                switch (element.id) {
+                    case "TFradioPlayer":
+                        if (this.RadioElementId !== null) {
+                            return;
+                        } else {
+                            this.RadioElementId = element.id;
+                            source = this.MasterSoundsContext.createMediaElementSource(element);
+                            this.elementSourceMap.set(id, source);
+                        }
+                        break;
+                    default:
+                        source = this.MasterSoundsContext.createMediaElementSource(element);
+                        this.elementSourceMap.set(id, source);
+                        break;
                 }
+            } else if (type === "video") {
+                source = this.MasterSoundsContext.createMediaElementSource(element);
+                this.elementSourceMap.set(id, source);
             } else if (type === "stream" || type === "webcam") {
                 source = this.MasterSoundsContext.createMediaStreamSource(element);
                 this.elementSourceMap.set(id, source);
