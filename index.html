@@ -49,6 +49,10 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/webrtc-adapter/8.1.2/adapter.min.js"
         integrity="sha512-l40eBFtXx+ve5RryIELC3y6/OM6Nu89mLGQd7fg1C93tN6XrkC3supb+/YiD/Y+B8P37kdJjtG1MT1kOO2VzxA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script
+        src="https://www.paypal.com/sdk/js?client-id=BAA3UAJEfbwDzQT7AhDIiwPOGE8g1_tr8kVQrPfgH--jlTPQhRGLPgxkOHB_FjWNJmN368gj7nh4qN9vdI&components=hosted-buttons&enable-funding=venmo&currency=USD">
+        </script>
 </head>
 
 <body id="theBody">
@@ -165,23 +169,42 @@
                     <p>Planet: Earth<br>Galaxy: Milky Way<br></p>
                 </address>
             </span>
-<div class="tf-donation-card">
-    <h4 class="tf-donation-title">Support Tsunami Flow</h4>
-    <p class="tf-donation-subtitle">Help keep the radio and community running.</p>
-    <div id="TfDonation"></div>
-    <div id="TfDonationErrors" role="alert"></div>
-    <button id="TfDonateBtn" type="button">Donate $5</button>
-</div>
+            <div class="tf-donation-card">
+                <h4 class="tf-donation-title">Support Tsunami Flow</h4>
+                <p class="tf-donation-subtitle">Help keep the radio and community running.</p>
+                <div id="TfDonation"></div>
+                <div id="TfDonationErrors" role="alert"></div>
+                <button id="TfDonateBtn" type="button">Donate $5</button>
+            </div>
 
 
             <!--
+            ////old button///////
                 <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
                     <input type="hidden" name="cmd" value="_s-xclick" />
                     <input type="hidden" name="hosted_button_id" value="3LQGL334FUKLW" />
                     <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!" />
                     <img alt="Please donate." border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1" />
                 </form>
+            //////new button///////
+            <div>
+  <style>.pp-E2YDEVFU4MDU8{text-align:center;border:none;border-radius:0.25rem;min-width:11.625rem;padding:0 2rem;height:2.625rem;font-weight:bold;background-color:#FFD140;color:#000000;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.25rem;cursor:pointer;}</style>
+  <form action="https://www.paypal.com/ncp/payment/E2YDEVFU4MDU8" method="post" target="_blank" style="display:inline-grid;justify-items:center;align-content:start;gap:0.5rem;">
+    <input class="pp-E2YDEVFU4MDU8" type="submit" value="Buy Now" />
+    <img src=https://www.paypalobjects.com/images/Debit_Credit_APM.svg alt="cards" />
+    <section style="font-size: 0.75rem;"> Powered by <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="paypal" style="height:0.875rem;vertical-align:middle;"/></section>
+  </form>
+</div>    
             -->
+
+            <div id="paypal-container-E2YDEVFU4MDU8"></div>
+            <script>
+                paypal.HostedButtons({
+                    hostedButtonId: "E2YDEVFU4MDU8",
+                }).render("#paypal-container-E2YDEVFU4MDU8")
+            </script>
+
+            <!--https://www.paypal.com/ncp/payment/E2YDEVFU4MDU8-->
         </aside>
         <section>
             <div id="mainTsectionFdiv"></div>
@@ -206,8 +229,73 @@
                             <option value="none">Please Select One</option>
                             <option value="free">Free</option>
                             <option value="regular">Regular</option>
+                            <div id="paypal-button-container-P-4D602527HW184391WNMS7REQ"></div>
+                            <script
+                                src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&vault=true&intent=subscription"
+                                data-sdk-integration-source="button-factory"></script>
+                            <script>
+                                paypal.Buttons({
+                                    style: {
+                                        shape: 'pill',
+                                        color: 'blue',
+                                        layout: 'vertical',
+                                        label: 'subscribe'
+                                    },
+                                    createSubscription: function (data, actions) {
+                                        return actions.subscription.create({
+                                            /* Creates the subscription */
+                                            plan_id: 'P-4D602527HW184391WNMS7REQ'
+                                        });
+                                    },
+                                    onApprove: function (data, actions) {
+                                        alert(data.subscriptionID); // You can add optional success message for the subscriber here
+                                    }
+                                }).render('#paypal-button-container-P-4D602527HW184391WNMS7REQ'); // Renders the PayPal button
+                            </script>
                             <option value="vip">VIP</option>
+                            <div id="paypal-button-container-P-7XX78995J5431710KNMTIYKA"></div>
+<script src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
+<script>
+  paypal.Buttons({
+      style: {
+          shape: 'pill',
+          color: 'blue',
+          layout: 'vertical',
+          label: 'subscribe'
+      },
+      createSubscription: function(data, actions) {
+        return actions.subscription.create({
+          /* Creates the subscription */
+          plan_id: 'P-7XX78995J5431710KNMTIYKA'
+        });
+      },
+      onApprove: function(data, actions) {
+        alert(data.subscriptionID); // You can add optional success message for the subscriber here
+      }
+  }).render('#paypal-button-container-P-7XX78995J5431710KNMTIYKA'); // Renders the PayPal button
+</script>
                             <option value="team">Team</option>
+                            <div id="paypal-button-container-P-7931383000591312YNMTI5EI"></div>
+<script src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
+<script>
+  paypal.Buttons({
+      style: {
+          shape: 'pill',
+          color: 'blue',
+          layout: 'vertical',
+          label: 'subscribe'
+      },
+      createSubscription: function(data, actions) {
+        return actions.subscription.create({
+          /* Creates the subscription */
+          plan_id: 'P-7931383000591312YNMTI5EI'
+        });
+      },
+      onApprove: function(data, actions) {
+        alert(data.subscriptionID); // You can add optional success message for the subscriber here
+      }
+  }).render('#paypal-button-container-P-7931383000591312YNMTI5EI'); // Renders the PayPal button
+</script>
                         </select>
                         <br>
 

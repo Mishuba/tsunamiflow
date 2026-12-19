@@ -102,7 +102,9 @@ export class StripeDonation extends TsDomCanvas {
                 {
                     worker: "none"
                 },
-                {},
+                {
+
+                },
                 "async",
                 {
                     amount: Math.round(amount * 100),
@@ -122,7 +124,7 @@ export class StripeDonation extends TsDomCanvas {
                 "xml"
             );
             const parsed = typeof response === "string" ? JSON.parse(response) : response;
-            const { clientSecret } = parsed;
+            const clientSecret = parsed.clientSecret;
 
             const result = await this.stripe.confirmCardPayment(clientSecret, {
                 payment_method: { card: this.cardElement }

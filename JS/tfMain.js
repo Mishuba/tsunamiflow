@@ -1,6 +1,6 @@
 import { maxwell } from "./TFN/maxwell.js";
 import { TFwordMishuba } from "./TFN/T/Objects/Objects.js";
-
+//https://www.paypal.com/ncp/payment/E2YDEVFU4MDU8
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     navigator.serviceWorker.register("./service-worker.js")
