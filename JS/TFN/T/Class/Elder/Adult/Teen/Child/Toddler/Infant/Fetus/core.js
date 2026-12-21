@@ -61,7 +61,7 @@ const isTransferable = v => this.TRANSFERABLE_TYPES.some(T => v instanceof T);
 
   return message;
 }
-    }
+ 
     async createBitmap(image) {
         this.bitmap = await createImageBitmap(this.image);
         this.emit("bitmap", this.bitmap);
