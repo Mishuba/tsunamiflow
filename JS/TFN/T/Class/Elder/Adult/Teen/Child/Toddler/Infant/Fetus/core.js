@@ -3,6 +3,11 @@ export class core {
     listeners = {};
     tsunamisocketlink = null;
     VideoFrame = null;
+        TRANSFERABLE_TYPES = [
+  'ArrayBuffer', 'MessagePort', 'ImageBitmap', 'OffscreenCanvas',
+  'AudioData', 'VideoFrame', 'ReadableStream', 'WritableStream',
+  'TransformStream',
+].map(n => globalThis[n]).filter(Boolean); // skip types this browser lacks
     Arraybuffer = null;
     ArraybyteLength = 0;
     Arrayview = null;
@@ -35,16 +40,9 @@ export class core {
             }
         });
     }
-    tycadome(id, type, action, meta, state, mode, payload, transfer = []) {
-        const TRANSFERABLE_TYPES = [
-  'ArrayBuffer', 'MessagePort', 'ImageBitmap', 'OffscreenCanvas',
-  'AudioData', 'VideoFrame', 'ReadableStream', 'WritableStream',
-  'TransformStream',
-].map(n => globalThis[n]).filter(Boolean); // skip types this browser lacks
-
-const isTransferable = v => TRANSFERABLE_TYPES.some(T => v instanceof T);
-
 tycadome(id, type, action, meta = {}, state = {}, mode = 'async', payload = {}, transfer = []) {
+const isTransferable = v => this.TRANSFERABLE_TYPES.some(T => v instanceof T);
+
   const message = {
     id,
     type,
