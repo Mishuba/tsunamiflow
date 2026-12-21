@@ -1,4 +1,5 @@
 export class core {
+image = null;
     lang = "en-US";
     listeners = {};
     tsunamisocketlink = null;
