@@ -1697,7 +1697,10 @@ onMe(id, eventName, callback = null, preventDefault = false, iframe = null) {
 
                     this.onMe("TFchromaKey", "click", async () => {
 
-                        this.videoEngine.ChooseChromaColor = this.videoEngine.ColorPickerChromaKey(this.find("TFchromaKey", true)); // 
+                        this.videoEngine.ChooseChromaColor =
+    this.videoEngine.ColorPickerChromaKey(
+        this.find("TFchromaKey", this.iframe.frame)
+    );
                     }, false, this.iframe.frame);
 
 
