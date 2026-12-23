@@ -114,35 +114,24 @@ export class User extends StripeDonation {
     */
    switch (this.membershipLevels[level]) {
     case "regular":
-      if (this.OldMembershipPayment !== document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ")) {
-              this.OldMembershipPayment.style.display = "hidden"; //none
-              this.OldMembershipPayment = document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ");
-            //  this.membershipLevels[level]
-            } 
-          this.MembershipPayment = document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ");
-          this.MembershipPayment.style.display = "block"; //none  
+      document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "block";
+      document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
+      document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "none"; 
       break;
        case "vip":
-                  if (this.OldMembershipPayment !== document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA")) {
-              this.OldMembershipPayment.style.display = "hidden"; //none
-              this.OldMembershipPayment = document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA");
-            //  this.membershipLevels[level]
-            } 
-          this.MembershipPayment = document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA");
-          this.MembershipPayment.style.display = "block"; //none
+      document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "none";
+      document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "block";
+      document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "none";
       break;
           case "team":
-            if (this.OldMembershipPayment !== document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI")) {
-              this.OldMembershipPayment.style.display = "hidden"; //none
-              this.OldMembershipPayment = document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI");
-            //  this.membershipLevels[level]
-            } 
-          this.MembershipPayment = document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI");
-          this.MembershipPayment.style.display = "block"; //none
+      document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "none";
+      document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
+      document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "block";
       break;
     default:
-      this.MembershipPayment = null;
-      this.OldMembershipPayment = null;
+      document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "none";
+      document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
+      document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "none";
       break;
    }
   }
