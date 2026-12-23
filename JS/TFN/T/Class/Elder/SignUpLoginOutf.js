@@ -5,6 +5,8 @@ export class User extends StripeDonation {
   password = null;
   personalai = null;
   savedUser = null;
+  MembershipPayment = null;
+  OldMembershipPayment = null;
   membershipLevels = {
     none: {
       cost: 0,
@@ -35,7 +37,8 @@ export class User extends StripeDonation {
       ],
       displayText: "$4.00",
       paymentText: "Monthly payment"
-    },
+
+    }
     vip: {
       cost: 7,
       payment: "monthly",
@@ -109,6 +112,39 @@ export class User extends StripeDonation {
   the idea press pay button. other than 0 user submit payment. once accepted data sent to server. and put into database.
    
     */
+   switch (this.membershipLevels[level]) {
+    case "regular":
+                      if (this.OldMembershipPayment !== document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ")) {
+              this.OldMembershipPayment.style.display = "hidden"; //none
+              this.OldMembershipPayment = document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ");
+            //  this.membershipLevels[level]
+            } 
+          this.MembershipPayment = document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ");
+          this.MembershipPayment.style.display = "block"; //none  
+      break;
+       case "vip":
+                  if (this.OldMembershipPayment !== document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA")) {
+              this.OldMembershipPayment.style.display = "hidden"; //none
+              this.OldMembershipPayment = document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA");
+            //  this.membershipLevels[level]
+            } 
+          this.MembershipPayment = document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA");
+          this.MembershipPayment.style.display = "block"; //none
+      break;
+          case "team":
+            if (this.OldMembershipPayment !== document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI")) {
+              this.OldMembershipPayment.style.display = "hidden"; //none
+              this.OldMembershipPayment = document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI");
+            //  this.membershipLevels[level]
+            } 
+          this.MembershipPayment = document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI");
+          this.MembershipPayment.style.display = "block"; //none
+      break;
+    default:
+      this.MembershipPayment = null;
+      this.OldMembershipPayment = null;
+      break;
+   }
   }
   signup(fields, extraFields) {
     const SubFormData = new FormData();
