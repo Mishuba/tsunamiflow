@@ -647,54 +647,51 @@ export class maxwell extends core {
         if (!this.listeners[event]) return;
         this.listeners[event] = this.listeners[event].filter(fn => fn !== callback);
     }
-    onMe(id, eventName, callback = null, preventDefault = false, iframe = null) {
-        const el = this.find(id, iframe);
+    
+onMe(id, eventName, callback = null, preventDefault = false, iframe = null) {
+    const el = this.find(id, iframe);
 
-        if (!el) {
-            console.warn(`Element not found: ${id}`);
-            return;
+    if (!el) {
+        console.warn(`Element not found: ${id}`);
+        return;
+    }
+
+    this.off(id);
+
+    const isForm = el.tagName === "FORM";
+
+    const isSubmitButton =
+        (el.tagName === "BUTTON" && el.type === "submit") ||
+        (el.tagName === "INPUT" &&
+            ["submit", "image"].includes(el.type));
+
+    const runHandler = (event) => {
+        if (isForm || isSubmitButton || preventDefault) {
+            event.preventDefault();
         }
 
-        // Prevent duplicate binding.
-        this.off(`${id}`);
-
-        const isForm =
-            el instanceof HTMLFormElement;
-
-        const isSubmitButton =
-            (el instanceof HTMLButtonElement && el.type === "submit") ||
-            (el instanceof HTMLInputElement &&
-                ["submit", "image"].includes(el.type));
-
-        //const supportsPointer = "PointerEvent" in window;
-        //const supportsTouch = "ontouchstart" in window;
-
-        const runHandler = (event) => {
-            console.log("handler ready");
-            if (isForm || isSubmitButton || preventDefault) {
-                event.preventDefault();
-            }
-
-            const payload = {
-                event,
-                element: el,
-                type: event.type
-            };
-
-            // direct callback if provided
-            if (typeof callback === "function") {
-                callback(payload);
-            }
-
-            // also emit internal event if eventName exists
-            if (el) {
-                this.emit(id, payload);
-            }
+        const payload = {
+            event,
+            element: el,
+            type: event.type
         };
 
-        el.addEventListener(eventName, runHandler);
-        this._storeDomListener(id, el, runHandler, eventName);
-    }
+        if (typeof callback === "function") {
+            callback(payload);
+        }
+
+        this.emit(id, payload);
+    };
+
+    el.addEventListener(eventName, runHandler);
+
+    this._storeDomListener(
+        id,
+        el,
+        runHandler,
+        eventName
+    );
+}
 
     toWorkerData(value, seen = new Map()) {
         if (typeof value === "function" || typeof value === "symbol") return undefined;
@@ -757,18 +754,35 @@ export class maxwell extends core {
         this.domListeners.delete(id);
     }
     async loadNavSource(src) {
-        this.iframe.frame.src = src;
-
-        return new Promise((resolve) => {
-            const onLoad = async () => {
-                this.iframe.frame.removeEventListener("load", onLoad);
-                this.iframe.MenuSwitch(this.iframe.frame);
-                resolve();
-            };
-            this.iframe.frame.addEventListener("load", onLoad);
-        })
-
+    if (!this.iframe?.frame || !src) {
+        throw new Error("Iframe or navigation source is missing.");
     }
+
+    const frame = this.iframe.frame;
+
+    return new Promise((resolve, reject) => {
+        const cleanup = () => {
+            frame.removeEventListener("load", onLoad);
+            frame.removeEventListener("error", onError);
+        };
+
+        const onLoad = () => {
+            cleanup();
+            this.iframe.MenuSwitch(frame);
+            resolve();
+        };
+
+        const onError = () => {
+            cleanup();
+            reject(new Error(`Failed to load iframe: ${src}`));
+        };
+
+        frame.addEventListener("load", onLoad, { once: true });
+        frame.addEventListener("error", onError, { once: true });
+
+        frame.src = src;
+    });
+}
     bindNavBar() {
         // navigation menu
         this.onMe("tfRoster", "click", async () => {
@@ -1265,12 +1279,28 @@ export class maxwell extends core {
         for (const action of this.inputStates.keys()) this.releaseInput(action);
     }
     releaseInput(action, key = null) {
-        const state = this.inputStates.get(action);
-        if (state !== "pressed" && state !== "held") return;
-        clearTimeout(this.holdTimers?.get(action));
-        this.sendInput(action, this.updateInput(action, false), key); // released
-        this.sendInput(action, this.updateInput(action, false), key); // idle
+    const state = this.inputStates.get(action);
+
+    if (state !== "pressed" && state !== "held") {
+        return;
     }
+
+    clearTimeout(this.holdTimers?.get(action));
+
+    this.sendInput(
+        action,
+        this.updateInput(action, false),
+        key
+    );
+
+    this.sendInput(
+        action,
+        this.updateInput(action, false),
+        key
+    );
+
+    this.holdTimers?.delete(action);
+}
     sendInput(action, buttonState, key) {
         const message = this.tycadome(
             "videogamemishuba",
