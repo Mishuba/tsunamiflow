@@ -38,7 +38,7 @@ export class User extends StripeDonation {
       displayText: "$4.00",
       paymentText: "Monthly payment"
 
-    }
+    },
     vip: {
       cost: 7,
       payment: "monthly",
@@ -114,7 +114,7 @@ export class User extends StripeDonation {
     */
    switch (this.membershipLevels[level]) {
     case "regular":
-                      if (this.OldMembershipPayment !== document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ")) {
+      if (this.OldMembershipPayment !== document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ")) {
               this.OldMembershipPayment.style.display = "hidden"; //none
               this.OldMembershipPayment = document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ");
             //  this.membershipLevels[level]
