@@ -1,28 +1,33 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Tsunami Flow Club</title>
 
-    <meta name="description"
-        content="Tsunami Flow is the homebase for turning dreams into reality, achieving goals, and mastering life.">
-    <meta name="theme-color" content="#000000">
+    <!-- SEO -->
+    <meta name="description" content="Tsunami Flow is the homebase for turning dreams into reality, achieving goals, and mastering life.">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-
     <link rel="canonical" href="https://tsunamiflow.club/">
-    <link rel="manifest" href="/manifest.json">
-    <link rel="icon" type="image/png" href="/icons/192Logo.png">
-    <link rel="apple-touch-icon" href="/icons/192Logo.png">
-    <link rel="stylesheet" href="/MyStyle/tfMain.css">
 
+    <!-- PWA -->
+    <meta name="theme-color" content="#000000">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Tsunami Flow Club">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/icons/192Logo.png">
+    <link rel="apple-touch-icon" href="/icons/192Logo.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/MyStyle/tfMain.css">
+
+    <!-- Social Sharing -->
     <meta property="og:title" content="Tsunami Flow Club">
     <meta property="og:description" content="Tsunami Flow is the homebase for turning dreams into reality.">
     <meta property="og:image" content="https://tsunamiflow.club/icons/192Logo.png">
@@ -34,67 +39,95 @@
     <meta name="twitter:description" content="Tsunami Flow is the homebase for turning dreams into reality.">
     <meta name="twitter:image" content="https://tsunamiflow.club/icons/192Logo.png">
 
+    <!-- Verification -->
     <meta name="google-site-verification" content="Yae7Q7bC5eK9FjTbjARZOisTwVTVknEe0tLWT4EiVqU">
     <meta name="google-adsense-account" content="ca-pub-1650194129657038">
 
+    <!-- Connection Optimization -->
     <link rel="preconnect" href="https://js.stripe.com">
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://www.paypal.com">
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1650194129657038"
+    <!-- Advertising -->
+    <script async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1650194129657038"
         crossorigin="anonymous"></script>
 
+    <!-- External Libraries -->
     <script defer src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-    <script src="https://js.stripe.com/v3/"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/webrtc-adapter/8.1.2/adapter.min.js"
-        integrity="sha512-l40eBFtXx+ve5RryIELC3y6/OM6Nu89mLGQd7fg1C93tN6XrkC3supb+/YiD/Y+B8P37kdJjtG1MT1kOO2VzxA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
+    <script src="https://js.stripe.com/v3/"></script>
+
+    <script defer
+        src="https://cdnjs.cloudflare.com/ajax/libs/webrtc-adapter/8.1.2/adapter.min.js"
+        integrity="sha512-l40eBFtXx+ve5RryIELC3y6/OM6Nu89mLGQd7fg1C93tN6XrkC3supb+/YiD/Y+B8P37kdJjtG1MT1kOO2VzxA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"></script>
+
+    <!-- PayPal: Load the SDK only once.
+         Confirm that this client ID belongs to the account
+         that owns BOTH the subscription plans and hosted button. -->
     <script
-        src="https://www.paypal.com/sdk/js?client-id=BAA3UAJEfbwDzQT7AhDIiwPOGE8g1_tr8kVQrPfgH--jlTPQhRGLPgxkOHB_FjWNJmN368gj7nh4qN9vdI&components=hosted-buttons&enable-funding=venmo&currency=USD">
-        </script>
+        src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&components=buttons,hosted-buttons&vault=true&intent=subscription">
+    </script>
 </head>
 
 <body id="theBody">
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
     <header id="tfHeaderFr">
-        <div>
+
+        <section>
             <h3 id="TFtime">Time</h3>
             <p id="tfWordOfTheDay"></p>
-            <br>
             <p id="TimeInfo"></p>
+        </section>
 
-        </div>
-        <div>
-            <h3>TF News & History</h3>
+        <section>
+            <h3>TF News &amp; History</h3>
             <p id="NTS">News Currently Unavailable</p>
-        </div>
-        <div>
+        </section>
+
+        <section>
             <h3>Weather</h3>
             <p id="TFweather"></p>
             <p id="TfAd"></p>
-        </div>
+        </section>
+
     </header>
-    <nav>
+
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================== -->
+
+    <nav aria-label="Main navigation">
+
         <table>
-            <caption> Website Navigation and Login. </caption>
-            <colgroup>
-                <col span="7">
-            </colgroup>
+            <caption>Website Navigation and Login</caption>
+
             <tbody>
                 <tr>
                     <td>
                         <button id="tfRoster" type="button">Roster</button>
                     </td>
+
                     <td>
                         <button id="tfNews" type="button">News</button>
                     </td>
+
                     <td>
                         <button id="tfCompetitions" type="button">Competition</button>
                     </td>
+
                     <td>
-                        TF Network
-                        <br>
-                        <select id="tfNetwork">TF Network
+                        <label for="tfNetwork">TF Network</label>
+
+                        <select id="tfNetwork">
                             <optgroup label="Music">
                                 <option value="Studio Sessions">Studio Sessions</option>
                                 <option value="Music Videos">Music Videos</option>
@@ -111,467 +144,751 @@
                             </optgroup>
 
                             <optgroup label="Video Games">
-                                <option value="Kingdom Deliverance">Kingdom Deliverance </option>
+                                <option value="Kingdom Deliverance">Kingdom Deliverance</option>
                                 <option value="Elden Ring">Elden Ring</option>
                                 <option value="Legend of the Dragoon">Legend of the Dragoon</option>
                                 <option value="Watchdogs Legion">Watchdogs Legion</option>
-                                <option value="Lord of the Rings: Middle Earth Shadow Of War">Lord of the Rings: Middle
-                                    Earth Shadow Of War</option>
-                                <option value="Devil May Cry V ">Devil May Cry V </option>
+                                <option value="Lord of the Rings: Middle Earth Shadow Of War">Lord of the Rings: Middle Earth Shadow Of War</option>
+                                <option value="Devil May Cry V">Devil May Cry V</option>
                                 <option value="Project Nimbus">Project Nimbus</option>
                                 <option value="Skyrim">Skyrim</option>
-
                             </optgroup>
                         </select>
                     </td>
+
                     <td>
-                        Community
+                        <label for="tfCommunity">Community</label>
+
                         <select id="tfCommunity">
-                            <optgroup label="user">
+
+                            <optgroup label="User">
                                 <option value="Profile">Profile</option>
                                 <option value="Community">Community</option>
                                 <option value="Settings">Settings</option>
                             </optgroup>
+
                             <optgroup label="Activities">
                                 <option value="Video Studio">Video Studio</option>
                                 <option value="Audio Studio">Audio Studio</option>
                             </optgroup>
+
                             <optgroup label="Test">
-                                <option value="Real.Estate"> Unoffical Real Estate Tests</option>
+                                <option value="Real.Estate">Unofficial Real Estate Tests</option>
                             </optgroup>
+
                         </select>
                     </td>
                 </tr>
             </tbody>
         </table>
-        <br>
-        <form id="tfNavLoginForm" action="server.php" method="POST" target="_blank">
-            <label for="nun"><input class="nav-input" id="nun" type="text" placeholder="Username" name="NavUserName"
-                    size="4"></label>
-            <label for="npsw"><input class="nav-input" id="npsw" type="password" placeholder="Password"
-                    name="NavPassword" size="4"></label>
-            <label for="NavLoginButton"><input id="NavLoginButton" type="submit" value="Login"></label>
-            <i class="glyphicon glyphicon-user" id="TFloginIcon">Nobody is logged in.</i>
+
+        <!-- Login -->
+
+        <form id="tfNavLoginForm"
+              action="server.php"
+              method="POST"
+              target="_blank">
+
+            <label for="nun">
+                <input
+                    class="nav-input"
+                    id="nun"
+                    type="text"
+                    placeholder="Username"
+                    name="NavUserName"
+                    autocomplete="username"
+                    required>
+            </label>
+
+            <label for="npsw">
+                <input
+                    class="nav-input"
+                    id="npsw"
+                    type="password"
+                    placeholder="Password"
+                    name="NavPassword"
+                    autocomplete="current-password"
+                    required>
+            </label>
+
+            <button id="NavLoginButton" type="submit">Login</button>
+
+            <i class="glyphicon glyphicon-user" id="TFloginIcon">
+                Nobody is logged in.
+            </i>
+
         </form>
+
     </nav>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
     <main id="MainSection">
-        <div id="TfLogBox"> </div>
+
+        <div id="TfLogBox"></div>
+
+
+        <!-- LEFT SIDEBAR -->
+
         <aside>
-            <span>
-                <h6> Tsunami Radio (completely random)</h6>
+
+            <!-- Radio Information -->
+
+            <section>
+                <h6>Tsunami Radio (completely random)</h6>
                 <p id="TfRadioStuff"></p>
                 <p id="CheckRadio"></p>
+            </section>
 
-            </span>
-            <span>
-                <address id="authorStuffTF">
-                    <p>Homebase: Tyacdome <br>Location: The Land of Dreams <br></p>
-                    <p>Planet: Earth<br>Galaxy: Milky Way<br></p>
-                </address>
-            </span>
-            <div class="tf-donation-card">
+
+            <!-- Homebase Information -->
+
+            <address id="authorStuffTF">
+
+                <p>
+                    Homebase: Tycadome<br>
+                    Location: The Land of Dreams
+                </p>
+
+                <p>
+                    Planet: Earth<br>
+                    Galaxy: Milky Way
+                </p>
+
+            </address>
+
+
+            <!-- Donations -->
+
+            <section class="tf-donation-card">
+
                 <h4 class="tf-donation-title">Support Tsunami Flow</h4>
-                <p class="tf-donation-subtitle">Help keep the radio and community running.</p>
+
+                <p class="tf-donation-subtitle">
+                    Help keep the radio and community running.
+                </p>
+
                 <div id="TfDonation"></div>
+
                 <div id="TfDonationErrors" role="alert"></div>
-                <button id="TfDonateBtn" type="button">Donate $5</button>
-            </div>
+
+                <button id="TfDonateBtn" type="button">
+                    Donate $5
+                </button>
+
+            </section>
 
 
-            <!--
-            ////old button///////
-                <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-                    <input type="hidden" name="cmd" value="_s-xclick" />
-                    <input type="hidden" name="hosted_button_id" value="3LQGL334FUKLW" />
-                    <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" border="0" name="submit" alt="PayPal - The safer, easier way to pay online!" />
-                    <img alt="Please donate." border="0" src="https://www.paypalobjects.com/en_US/i/scr/pixel.gif" width="1" height="1" />
-                </form>
-            //////new button///////
-            <div>
-  <style>.pp-E2YDEVFU4MDU8{text-align:center;border:none;border-radius:0.25rem;min-width:11.625rem;padding:0 2rem;height:2.625rem;font-weight:bold;background-color:#FFD140;color:#000000;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.25rem;cursor:pointer;}</style>
-  <form action="https://www.paypal.com/ncp/payment/E2YDEVFU4MDU8" method="post" target="_blank" style="display:inline-grid;justify-items:center;align-content:start;gap:0.5rem;">
-    <input class="pp-E2YDEVFU4MDU8" type="submit" value="Buy Now" />
-    <img src=https://www.paypalobjects.com/images/Debit_Credit_APM.svg alt="cards" />
-    <section style="font-size: 0.75rem;"> Powered by <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="paypal" style="height:0.875rem;vertical-align:middle;"/></section>
-  </form>
-</div>    
-            -->
+            <!-- PayPal Hosted Donation Button -->
 
-            <div id="paypal-container-E2YDEVFU4MDU8"></div>
-            <script>
-                paypal.HostedButtons({
-                    hostedButtonId: "E2YDEVFU4MDU8",
-                }).render("#paypal-container-E2YDEVFU4MDU8")
-            </script>
+            <section id="TfPayPalDonation">
 
-            <!--https://www.paypal.com/ncp/payment/E2YDEVFU4MDU8-->
+                <div id="paypal-container-E2YDEVFU4MDU8"></div>
+
+            </section>
+
         </aside>
-        <section>
-            <div id="mainTsectionFdiv"></div>
-        </section>
-        <aside id="tfExtraSection">
-            <span id="ThoughtsCss">
-                <h2>💬 Live Chat</h2>
-                <div id="TFthought"></div>
-                <input id="TFthoughtsNow" type="text" placeholder="Type a message...">
-                <button id="LiveStreamChat" type="button">Send</button>
-            </span>
-            <span id="ThoughtsCss">
-                <form name="TfCompleteForm" id="TFCompleteForm" class="TfMemberForm" autocomplete="on" target="_self"
-                    method="POST" action="server.php">
-                    <h1>Subscriber Form</h1>
-                    <fieldset name="FreeLevelSection">
-                        <legend>You will have to input your card information to help with verification.</legend>
 
-                        <!-- Membership Level Selection -->
-                        <label for="membershipLevel">Select Membership Level</label><select id="TFMembershipLevel"
-                            name="membershipLevel" required>
+
+        <!-- CENTER CONTENT -->
+
+        <section id="tfMainContent">
+
+            <div id="mainTsectionFdiv"></div>
+
+        </section>
+
+
+        <!-- RIGHT SIDEBAR -->
+
+        <aside id="tfExtraSection">
+
+            <!-- Live Chat -->
+
+            <section class="ThoughtsCss">
+
+                <h2>💬 Live Chat</h2>
+
+                <div id="TFthought"></div>
+
+                <input
+                    id="TFthoughtsNow"
+                    type="text"
+                    placeholder="Type a message...">
+
+                <button id="LiveStreamChat" type="button">
+                    Send
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 SUBSCRIBER REGISTRATION
+            ================================== -->
+
+            <section class="ThoughtsCss">
+
+                <form
+                    name="TfCompleteForm"
+                    id="TFCompleteForm"
+                    class="TfMemberForm"
+                    autocomplete="on"
+                    target="_self"
+                    method="POST"
+                    action="server.php">
+
+                    <h1>Subscriber Form</h1>
+
+                    <fieldset name="FreeLevelSection">
+
+                        <legend>
+                            Membership registration and verification.
+                        </legend>
+
+
+                        <!-- Membership Selection -->
+
+                        <label for="TFMembershipLevel">
+                            Select Membership Level
+                        </label>
+
+                        <select
+                            id="TFMembershipLevel"
+                            name="membershipLevel"
+                            required>
+
                             <option value="none">Please Select One</option>
                             <option value="free">Free</option>
                             <option value="regular">Regular</option>
-                            <div id="paypal-button-container-P-4D602527HW184391WNMS7REQ"></div>
-                            <script
-                                src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&vault=true&intent=subscription"
-                                data-sdk-integration-source="button-factory"></script>
-                            <script>
-                                paypal.Buttons({
-                                    style: {
-                                        shape: 'pill',
-                                        color: 'blue',
-                                        layout: 'vertical',
-                                        label: 'subscribe'
-                                    },
-                                    createSubscription: function (data, actions) {
-                                        return actions.subscription.create({
-                                            /* Creates the subscription */
-                                            plan_id: 'P-4D602527HW184391WNMS7REQ'
-                                        });
-                                    },
-                                    onApprove: function (data, actions) {
-                                        alert(data.subscriptionID); // You can add optional success message for the subscriber here
-                                    }
-                                }).render('#paypal-button-container-P-4D602527HW184391WNMS7REQ'); // Renders the PayPal button
-                            </script>
                             <option value="vip">VIP</option>
-                            <div id="paypal-button-container-P-7XX78995J5431710KNMTIYKA"></div>
-<script src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
-<script>
-  paypal.Buttons({
-      style: {
-          shape: 'pill',
-          color: 'blue',
-          layout: 'vertical',
-          label: 'subscribe'
-      },
-      createSubscription: function(data, actions) {
-        return actions.subscription.create({
-          /* Creates the subscription */
-          plan_id: 'P-7XX78995J5431710KNMTIYKA'
-        });
-      },
-      onApprove: function(data, actions) {
-        alert(data.subscriptionID); // You can add optional success message for the subscriber here
-      }
-  }).render('#paypal-button-container-P-7XX78995J5431710KNMTIYKA'); // Renders the PayPal button
-</script>
                             <option value="team">Team</option>
-                            <div id="paypal-button-container-P-7931383000591312YNMTI5EI"></div>
-<script src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
-<script>
-  paypal.Buttons({
-      style: {
-          shape: 'pill',
-          color: 'blue',
-          layout: 'vertical',
-          label: 'subscribe'
-      },
-      createSubscription: function(data, actions) {
-        return actions.subscription.create({
-          /* Creates the subscription */
-          plan_id: 'P-7931383000591312YNMTI5EI'
-        });
-      },
-      onApprove: function(data, actions) {
-        alert(data.subscriptionID); // You can add optional success message for the subscriber here
-      }
-  }).render('#paypal-button-container-P-7931383000591312YNMTI5EI'); // Renders the PayPal button
-</script>
+
                         </select>
-                        <br>
 
-                        <div id="freeLevelInputs">
-                            <!-- Free Level Fields -->
-                            <label for="FirstName"><input id="TfFirstName" class="TFFormInput"
-                                    name="TFRegisterFirstName" type="text" placeholder="First Name" required></label>
-                            <br>
-                            <label for="LastName"><input id="TfLastName" class="TFFormInput" name="TFRegisterLastName"
-                                    type="text" placeholder="Last Name" required></label>
-                            <br>
-                            <label for="NickName"><input id="TfNickName" class="TFFormInput" name="TFRegisterNickName"
-                                    type="text" placeholder="Nickname"></label>
-                            <br>
-                            <label for="Gender">
-                                Gender
-                                <select id="TfGender" name="TFRegisterGender">
-                                    <option>Please Select</option>
-                                    <option value="Male"> Male </option>
-                                    <option value="Female"> Female </option>
-                                    <option value="Transgender"> Transgender </option>
-                                    <option value="Transexual"> Transexual </option>
-                                    <option value="Transvestite"> Transvestite </option>
-                                </select>
-                                <br>
-                                <label for="Birthday">Birthday<input id="TfBirthday" class="TFFormInput"
-                                        name="TFRegisterBirthday" type="date" min="1890-01-01" max=""
-                                        placeholder="01/01/1900" required></label>
-                                <br>
-                                <label for="Email"><input id="TfEmail" class="TFFormInput" name="TFRegisterEmail"
-                                        type="email" placeholder="Email" required></label>
-                                <br>
-                                <label for="Username"><input id="TFuserName" class="TFFormInput"
-                                        name="TFRegisterUsername" type="text" placeholder="Username" required></label>
-                                <br>
-                                <label for="Password"><input id="TFpassword" class="TFFormInput"
-                                        name="TFRegisterPassword" type="password" placeholder="Password"
-                                        required></label>
-                                <br>
-                        </div>
 
-                        <!-- Regular Member Section -->
-                        <div id="regularLevelInputs" style="display:none;">
+                        <!-- Membership Payment Containers -->
 
-                            <br>
-                            <label for="SpiritAnimal">Spirit Animal
-                                <select id="SpiritAnimal" class="TFFormInput" name="SpiritAnimal">
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                </select>
-                            </label>
-                            <br>
-                            <label for="CelticTreeZodiacSign">Celtic Tree Zodiac Sign
-                                <select id="CelticTreeZodiacSign" class="TFFormInput" name="CelticTreeZodiacSign">
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                    <option value=""></option>
-                                </select>
-                            </label>
-                            <br>
-                            <label for="NativeAmericanZodiacSign">Native American Zodiac Sign<input
-                                    id="NativeAmericanZodiacSign" class="TFFormInput" name="NativeAmericanZodiacSign"
-                                    type="text" placeholder="Native American Zodiac Sign"></label>
-                            <br>
-                            <label for="VedicAstrologySign">Vedic Astrology Sign<input id="VedicAstrologySign"
-                                    class="TFFormInput" name="VedicAstrologySign" type="text"
-                                    placeholder="Verdic Astrology Sign"></label>
-                            <br>
-                            <label for="GuardianAngel">Guardian Angel<input id="GuardianAngel" class="TFFormInput"
-                                    name="GuardianAngel" type="text" placeholder="Guardian Angel"></label>
-                            <br>
-                            <label for="ChineseElement">Chinese Element<input id="ChineseElement" class="TFFormInput"
-                                    name="ChineseElement" type="text" placeholder="Chinese Element"></label>
-                            <br>
-                            <label for="EyeColorMeaning">Eye Color Meaning<input id="EyeColorMeaning"
-                                    class="TFFormInput" name="EyeColorMeaning" type="text"
-                                    placeholder="Eye Color Meaning"></label>
-                            <br>
-                            <label for="GreekMythologyArchetype">Greek Mythology Archetype<input
-                                    id="GreekMythologyArchetype" class="TFFormInput" name="GreekMythologyArchetype"
-                                    type="text" placeholder="Greek Mythology Archetype"></label>
-                            <br>
-                            <label for="NorseMythologyPatronDeity">Norse Mythology Patron Deity<input
-                                    id="NorseMythologyPatronDeity" class="TFFormInput" name="NorseMythologyPatronDeity"
-                                    type="text" placeholder="Norse Mythology Patron Deity"></label>
-                            <br>
-                            <label for="EgyptianZodiacSign">Egyptian Zodiac Sign<input id="EgyptianZodiacSign"
-                                    class="TFFormInput" name="EgyptianZodiacSign" type="text"
-                                    placeholder="Egyptian Zodiac Sign"></label>
-                            <br>
-                            <label for="MayanZodiacSign">Mayan Zodiac Sign<input id="MayanZodiacSign"
-                                    class="TFFormInput" name="MayanZodiacSign" type="text"
-                                    placeholder="Mayan Zodiac Sign">
-                            </label>
-                        </div>
+                        <section id="TfMembershipPayments">
 
-                        <!-- VIP Member Section -->
-                        <div id="vipLevelInputs" style="display:none;">
-                            <label for="LoveLanguage">Love Language<input id="LoveLanguage" class="TFFormInput"
-                                    name="LoveLanguage" type="text" placeholder="Love Language"></label>
-                            <br>
-                            <label for="BloodType">Blood Type<input id="BloodType" class="TFFormInput" name="BloodType"
-                                    type="text" placeholder="Blood Type"></label>
-                            <br>
-                            <label for="AttachmentStyle">Attachment Style<input id="AttachmentStyle" class="TFFormInput"
-                                    name="AttachmentStyle" type="text" placeholder="Attachment Style"></label>
-                            <br>
-                            <label for="CharismaType">Charisma Type<input id="CharismaType" class="TFFormInput"
-                                    name="CharismaType" type="text" placeholder="Charisma Type"></label>
-                        </div>
+                            <div id="paypal-button-container-P-4D602527HW184391WNMS7REQ"></div>
 
-                        <!-- Team Member Section -->
-                        <div id="teamLevelInputs" style="display:none;">
-                            <label for="BusinessPersonality">Business Personality<input id="BusinessPersonality"
-                                    class="TFFormInput" name="BusinessPersonality" type="text"
-                                    placeholder="Business Personality"></label>
-                            <br>
-                            <label for="DISC">DISC<input id="DISC" class="TFFormInput" name="DISC" type="text"
-                                    placeholder="DISC"></label>
-                            <br>
-                            <label for="SocionicsType">Socionics Type<input id="SocionicsType" class="TFFormInput"
-                                    name="SocionicsType" type="text" placeholder="Socionics Type"></label>
-                            <br>
-                            <label for="LearningStyle">Learning Style<input id="LearningStyle" class="TFFormInput"
-                                    name="LearningStyle" type="text" placeholder="Learning Style"></label>
-                            <br>
-                            <label for="FinancialPersonalityType">Financial Personality Type<input
-                                    id="FinancialPersonalityType" class="TFFormInput" name="FinancialPersonalityType"
-                                    type="text" placeholder="Financial Personality Type"></label>
-                            <br>
-                            <label for="PrimaryMotivationStyle">Primary Motivation Style<input
-                                    id="PrimaryMotivationStyle" class="TFFormInput" name="PrimaryMotivationStyle"
-                                    type="text" placeholder="Primary Motivation Style"></label>
-                            <br>
-                            <label for="CreativeStyle">Creative Style<input id="CreativeStyle" class="TFFormInput"
-                                    name="CreativeStyle" type="text" placeholder="Creative Style"></label>
-                            <br>
-                            <label for="ConflictManagementStyle">Conflict Management Style<input
-                                    id="ConflictManagementStyle" class="TFFormInput" name="ConflictManagementStyle"
-                                    type="text" placeholder="Conflict Management Style"></label>
-                            <br>
-                            <label for="TeamRolePreference">Team Role Preference<input id="TeamRolePreference"
-                                    class="TFFormInput" name="TeamRolePreference" type="text"
-                                    placeholder="Team Role Prefernce"></label>
-                        </div>
+                            <div id="paypal-button-container-P-7XX78995J5431710KNMTIYKA"></div>
+
+                            <div id="paypal-button-container-P-7931383000591312YNMTI5EI"></div>
+
+                        </section>
+
+
+                        <hr>
+
+
+                        <!-- FREE MEMBERSHIP -->
+
+                        <fieldset id="freeLevelInputs">
+
+                            <legend>Free Membership Information</legend>
+
+                            <label for="TfFirstName">First Name</label>
+                            <input
+                                id="TfFirstName"
+                                class="TFFormInput"
+                                name="TFRegisterFirstName"
+                                type="text"
+                                placeholder="First Name"
+                                required>
+
+                            <label for="TfLastName">Last Name</label>
+                            <input
+                                id="TfLastName"
+                                class="TFFormInput"
+                                name="TFRegisterLastName"
+                                type="text"
+                                placeholder="Last Name"
+                                required>
+
+                            <label for="TfNickName">Nickname</label>
+                            <input
+                                id="TfNickName"
+                                class="TFFormInput"
+                                name="TFRegisterNickName"
+                                type="text"
+                                placeholder="Nickname">
+
+                            <label for="TfGender">Gender</label>
+
+                            <select id="TfGender" name="TFRegisterGender">
+                                <option value="">Please Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Transgender">Transgender</option>
+                                <option value="Transexual">Transexual</option>
+                                <option value="Transvestite">Transvestite</option>
+                            </select>
+
+                            <label for="TfBirthday">Birthday</label>
+
+                            <input
+                                id="TfBirthday"
+                                class="TFFormInput"
+                                name="TFRegisterBirthday"
+                                type="date"
+                                min="1890-01-01"
+                                required>
+
+                            <label for="TfEmail">Email</label>
+
+                            <input
+                                id="TfEmail"
+                                class="TFFormInput"
+                                name="TFRegisterEmail"
+                                type="email"
+                                placeholder="Email"
+                                autocomplete="email"
+                                required>
+
+                            <label for="TFuserName">Username</label>
+
+                            <input
+                                id="TFuserName"
+                                class="TFFormInput"
+                                name="TFRegisterUsername"
+                                type="text"
+                                placeholder="Username"
+                                autocomplete="username"
+                                required>
+
+                            <label for="TFpassword">Password</label>
+
+                            <input
+                                id="TFpassword"
+                                class="TFFormInput"
+                                name="TFRegisterPassword"
+                                type="password"
+                                placeholder="Password"
+                                autocomplete="new-password"
+                                required>
+
+                        </fieldset>
+
+
+                        <!-- REGULAR MEMBERSHIP -->
+
+                        <fieldset id="regularLevelInputs" style="display:none;">
+
+                            <legend>Regular Membership Information</legend>
+
+                            <label for="SpiritAnimal">Spirit Animal</label>
+
+                            <select
+                                id="SpiritAnimal"
+                                class="TFFormInput"
+                                name="SpiritAnimal">
+
+                                <option value="">Please Select</option>
+
+                                <!-- Add your spirit animal options here. -->
+
+                            </select>
+
+
+                            <label for="CelticTreeZodiacSign">Celtic Tree Zodiac Sign</label>
+
+                            <select
+                                id="CelticTreeZodiacSign"
+                                class="TFFormInput"
+                                name="CelticTreeZodiacSign">
+
+                                <option value="">Please Select</option>
+
+                                <!-- Add your zodiac options here. -->
+
+                            </select>
+
+
+                            <label for="NativeAmericanZodiacSign">Native American Zodiac Sign</label>
+                            <input id="NativeAmericanZodiacSign" class="TFFormInput" name="NativeAmericanZodiacSign" type="text">
+
+                            <label for="VedicAstrologySign">Vedic Astrology Sign</label>
+                            <input id="VedicAstrologySign" class="TFFormInput" name="VedicAstrologySign" type="text">
+
+                            <label for="GuardianAngel">Guardian Angel</label>
+                            <input id="GuardianAngel" class="TFFormInput" name="GuardianAngel" type="text">
+
+                            <label for="ChineseElement">Chinese Element</label>
+                            <input id="ChineseElement" class="TFFormInput" name="ChineseElement" type="text">
+
+                            <label for="EyeColorMeaning">Eye Color Meaning</label>
+                            <input id="EyeColorMeaning" class="TFFormInput" name="EyeColorMeaning" type="text">
+
+                            <label for="GreekMythologyArchetype">Greek Mythology Archetype</label>
+                            <input id="GreekMythologyArchetype" class="TFFormInput" name="GreekMythologyArchetype" type="text">
+
+                            <label for="NorseMythologyPatronDeity">Norse Mythology Patron Deity</label>
+                            <input id="NorseMythologyPatronDeity" class="TFFormInput" name="NorseMythologyPatronDeity" type="text">
+
+                            <label for="EgyptianZodiacSign">Egyptian Zodiac Sign</label>
+                            <input id="EgyptianZodiacSign" class="TFFormInput" name="EgyptianZodiacSign" type="text">
+
+                            <label for="MayanZodiacSign">Mayan Zodiac Sign</label>
+                            <input id="MayanZodiacSign" class="TFFormInput" name="MayanZodiacSign" type="text">
+
+                        </fieldset>
+
+
+                        <!-- VIP MEMBERSHIP -->
+
+                        <fieldset id="vipLevelInputs" style="display:none;">
+
+                            <legend>VIP Membership Information</legend>
+
+                            <label for="LoveLanguage">Love Language</label>
+                            <input id="LoveLanguage" class="TFFormInput" name="LoveLanguage" type="text">
+
+                            <label for="BloodType">Blood Type</label>
+                            <input id="BloodType" class="TFFormInput" name="BloodType" type="text">
+
+                            <label for="AttachmentStyle">Attachment Style</label>
+                            <input id="AttachmentStyle" class="TFFormInput" name="AttachmentStyle" type="text">
+
+                            <label for="CharismaType">Charisma Type</label>
+                            <input id="CharismaType" class="TFFormInput" name="CharismaType" type="text">
+
+                        </fieldset>
+
+
+                        <!-- TEAM MEMBERSHIP -->
+
+                        <fieldset id="teamLevelInputs" style="display:none;">
+
+                            <legend>Team Membership Information</legend>
+
+                            <label for="BusinessPersonality">Business Personality</label>
+                            <input id="BusinessPersonality" class="TFFormInput" name="BusinessPersonality" type="text">
+
+                            <label for="DISC">DISC</label>
+                            <input id="DISC" class="TFFormInput" name="DISC" type="text">
+
+                            <label for="SocionicsType">Socionics Type</label>
+                            <input id="SocionicsType" class="TFFormInput" name="SocionicsType" type="text">
+
+                            <label for="LearningStyle">Learning Style</label>
+                            <input id="LearningStyle" class="TFFormInput" name="LearningStyle" type="text">
+
+                            <label for="FinancialPersonalityType">Financial Personality Type</label>
+                            <input id="FinancialPersonalityType" class="TFFormInput" name="FinancialPersonalityType" type="text">
+
+                            <label for="PrimaryMotivationStyle">Primary Motivation Style</label>
+                            <input id="PrimaryMotivationStyle" class="TFFormInput" name="PrimaryMotivationStyle" type="text">
+
+                            <label for="CreativeStyle">Creative Style</label>
+                            <input id="CreativeStyle" class="TFFormInput" name="CreativeStyle" type="text">
+
+                            <label for="ConflictManagementStyle">Conflict Management Style</label>
+                            <input id="ConflictManagementStyle" class="TFFormInput" name="ConflictManagementStyle" type="text">
+
+                            <label for="TeamRolePreference">Team Role Preference</label>
+                            <input id="TeamRolePreference" class="TFFormInput" name="TeamRolePreference" type="text">
+
+                        </fieldset>
+
+
+                        <!-- Registration Submission -->
+
                         <div id="SubscribeUsers"></div>
-                        <button id="SubscribeUsersSubmit" class="SubFormButton" name="TFRegisterFreeLevelButton"
-                            type="submit" disabled>Subscribe</button>
+
+                        <button
+                            id="SubscribeUsersSubmit"
+                            class="SubFormButton"
+                            name="TFRegisterFreeLevelButton"
+                            type="submit"
+                            disabled>
+
+                            Subscribe
+
+                        </button>
+
                     </fieldset>
+
                 </form>
 
-            </span>
+            </section>
+
         </aside>
+
     </main>
-    <article>
+
+
+    <!-- =========================================
+         RADIO PLAYER
+    ========================================== -->
+
+    <article id="tfRadioSection">
+
         <div id="radioDock">
 
-            <div id="radioHeader">
+            <header id="radioHeader">
+
                 <span>🎧 Tsunami Radio</span>
-                <button id="toggleRadio">▲</button>
-            </div>
+
+                <button id="toggleRadio" type="button" aria-label="Toggle radio player">
+                    ▲
+                </button>
+
+            </header>
+
+
             <div id="radioBody">
-                <canvas id="TFradioCanvas" width="1200" height="100"></canvas>
+
+                <canvas
+                    id="TFradioCanvas"
+                    width="1200"
+                    height="100">
+                </canvas>
+
+
                 <p id="TFradioInfo">
-                    Song Name: , Song Title: , Album Name: , Artist: , Featured Artist: , Writers: , Composers: , Record
-                    Label:
-                    , Publisher: ,
+                    Song Name: ,
+                    Song Title: ,
+                    Album Name: ,
+                    Artist: ,
+                    Featured Artist: ,
+                    Writers: ,
+                    Composers: ,
+                    Record Label: ,
+                    Publisher:
                 </p>
-                <p id="TFradioCurrentTIme">
 
-                </p>
-                <p id="TFradioTimeLeft">
+                <p id="TFradioCurrentTIme"></p>
 
-                </p>
-                <p id="RadioTimeFr">
+                <p id="TFradioTimeLeft"></p>
 
-                </p>
-                <p id="TFradioProcessBar">
+                <p id="RadioTimeFr"></p>
 
-                </p>
-                <audio id="TFradioPlayer" src="" controls controlsList="nodownload" preload="metadata"
+                <p id="TFradioProcessBar"></p>
+
+
+                <audio
+                    id="TFradioPlayer"
+                    src=""
+                    controls
+                    controlsList="nodownload"
+                    preload="metadata"
                     crossorigin="anonymous">
+
                     Radio
+
                 </audio>
+
             </div>
 
         </div>
-    </article>
-    <footer>
-        <div id="TFstore">
-            <h2>Tsunami Flow Store</h2>
-            <ul>
-                <li id="">
-                    <h4></h4>
-                    <img src="" alt="Product Image">
-                    <p>
-                    </p>
 
-                    <form class="cartForm" method="POST" action="/server.php">
-                        <select class="variantSelect" name="product_id" required>
+    </article>
+
+
+    <!-- =========================================
+         FOOTER / STORE
+    ========================================== -->
+
+    <footer>
+
+        <!-- STORE -->
+
+        <section id="TFstore">
+
+            <h2>Tsunami Flow Store</h2>
+
+            <ul>
+
+                <li>
+
+                    <h4></h4>
+
+                    <img src="" alt="Product Image">
+
+                    <p></p>
+
+
+                    <!-- Product Cart Form -->
+
+                    <form
+                        class="cartForm"
+                        method="POST"
+                        action="/server.php">
+
+                        <select
+                            class="variantSelect"
+                            name="product_id"
+                            required>
+
                             <option value="" data-price="">
+                                Select Product
                             </option>
+
                         </select>
+
+
                         <select disabled>
                             <option>No Variants Available</option>
                         </select>
 
-                        <input class="quantityInput" type="number" name="StoreQuantity" value="1" min="1" max="1000">
-                        <span class="itemSubtotal">0.00</span>
-                        <button type="submit" name="addProductToCart">Add to Cart</button>
-                    </form>
-                </li>
-            </ul>
-            <p>No products available.</p>
-            <p>Cart Total: $<span id="cartTotal">0.00</span></p>
-        </div>
-        <div id="UniqueOriginal"></div>
-        <button id="UniqueOriginalBtn" class="SubFormButton" name="TFRegisterFreeLevelButton" type="submit"
-            disabled>Subscribe</button>
-<p>Cart Total: $<span id="cartTotal">0.00</span></p>
-<div id="paypal-cart-button"></div>
-    </footer>
-    <script type="module" src="./JS/tfMain.js"></script>
-</body>
 
+                        <input
+                            class="quantityInput"
+                            type="number"
+                            name="StoreQuantity"
+                            value="1"
+                            min="1"
+                            max="1000">
+
+
+                        <span class="itemSubtotal">0.00</span>
+
+
+                        <button
+                            type="submit"
+                            name="addProductToCart">
+
+                            Add to Cart
+
+                        </button>
+
+                    </form>
+
+                </li>
+
+            </ul>
+
+
+            <p>No products available.</p>
+
+            <p>
+                Cart Total: $
+                <span id="cartTotal">0.00</span>
+            </p>
+
+        </section>
+
+
+        <!-- ORIGINAL / CUSTOM CONTENT -->
+
+        <section id="tfOriginalSection">
+
+            <div id="UniqueOriginal"></div>
+
+            <button
+                id="UniqueOriginalBtn"
+                class="SubFormButton"
+                name="TFRegisterFreeLevelButton"
+                type="button"
+                disabled>
+
+                Subscribe
+
+            </button>
+
+        </section>
+
+
+        <!-- PayPal Cart -->
+
+        <section id="tfPayPalCart">
+
+            <p>
+                Cart Total: $
+                <span id="cartTotalFooter">0.00</span>
+            </p>
+
+            <div id="paypal-cart-button"></div>
+
+        </section>
+
+    </footer>
+
+
+    <!-- =========================================
+         PAYPAL INITIALIZATION
+    ========================================== -->
+
+    <script>
+        // Hosted donation button
+
+        if (window.paypal?.HostedButtons) {
+            paypal.HostedButtons({
+                hostedButtonId: "E2YDEVFU4MDU8"
+            }).render("#paypal-container-E2YDEVFU4MDU8");
+        }
+
+
+        // Subscription buttons
+
+        const tfSubscriptionPlans = [
+            {
+                container: "#paypal-button-container-P-4D602527HW184391WNMS7REQ",
+                plan: "P-4D602527HW184391WNMS7REQ"
+            },
+            {
+                container: "#paypal-button-container-P-7XX78995J5431710KNMTIYKA",
+                plan: "P-7XX78995J5431710KNMTIYKA"
+            },
+            {
+                container: "#paypal-button-container-P-7931383000591312YNMTI5EI",
+                plan: "P-7931383000591312YNMTI5EI"
+            }
+        ];
+
+
+        if (window.paypal?.Buttons) {
+
+            tfSubscriptionPlans.forEach(({ container, plan }) => {
+
+                paypal.Buttons({
+
+                    style: {
+                        shape: "pill",
+                        color: "blue",
+                        layout: "vertical",
+                        label: "subscribe"
+                    },
+
+                    createSubscription: function (data, actions) {
+
+                        return actions.subscription.create({
+                            plan_id: plan
+                        });
+
+                    },
+
+                    onApprove: function (data) {
+
+                        console.log(
+                            "Subscription approved:",
+                            data.subscriptionID
+                        );
+
+                        // Send subscription ID to your backend
+                        // for server-side verification and membership activation.
+
+                    }
+
+                }).render(container);
+
+            });
+
+        }
+
+    </script>
+
+
+    <!-- =========================================
+         MAIN APPLICATION
+    ========================================== -->
+
+    <script type="module" src="./JS/tfMain.js"></script>
+
+</body>
 </html>
