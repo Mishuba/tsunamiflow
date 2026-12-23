@@ -113,6 +113,7 @@ export class User extends StripeDonation {
    
     */
    switch (this.membershipLevels[level]) {
+    console.log(`current membership sign up option ${this.membershipLevels[level]}.`);
     case "regular":
       document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "block";
       document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
