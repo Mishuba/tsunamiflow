@@ -1691,9 +1691,13 @@ onMe(id, eventName, callback = null, preventDefault = false, iframe = null) {
                         }
                     }, false, this.iframe.frame)
 
-                    this.onMe("liveplaylist", "change", async (e) => {
-                        this.soundEngine.loadaudio(URL.createObjectURL(e.target.value));
-                    }, false, this.iframe.frame)
+                    this.onMe("liveplaylist", "change", async ({ event }) => {
+    const file = event.target.files?.[0];
+
+    if (!file) return;
+
+    this.soundEngine.loadaudio(URL.createObjectURL(file));
+}, false, this.iframe.frame);
 
                     this.onMe("TFchromaKey", "click", async () => {
 
