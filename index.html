@@ -56,7 +56,7 @@
     <!-- External Libraries -->
     <script defer src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
-    <script src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://js.stripe.com/v3/"></script>
 
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/webrtc-adapter/8.1.2/adapter.min.js"
         integrity="sha512-l40eBFtXx+ve5RryIELC3y6/OM6Nu89mLGQd7fg1C93tN6XrkC3supb+/YiD/Y+B8P37kdJjtG1MT1kOO2VzxA=="
@@ -65,11 +65,11 @@
     <!-- PayPal: Load the SDK only once.
          Confirm that this client ID belongs to the account
          that owns BOTH the subscription plans and hosted button. -->
-    <script type="module"
+    <script defer type="module"
         src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&components=buttons,hosted-buttons&vault=true&intent=subscription">
-            //import "./JS/tfMain.js";
+            import "./JS/tfMain.js";
         </script>
-    <script type="module" src="./JS/tfMain.js"></script>
+    <!-- <script type="module" src="./JS/tfMain.js"></script> -->
 </head>
 
 <body id="theBody">
