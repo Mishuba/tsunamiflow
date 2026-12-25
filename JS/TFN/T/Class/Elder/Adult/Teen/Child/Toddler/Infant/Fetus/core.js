@@ -1,14 +1,14 @@
 export class core {
-image = null;
+    image = null;
     lang = "en-US";
     listeners = {};
     tsunamisocketlink = null;
     VideoFrame = null;
-        TRANSFERABLE_TYPES = [
-  'ArrayBuffer', 'MessagePort', 'ImageBitmap', 'OffscreenCanvas',
-  'AudioData', 'VideoFrame', 'ReadableStream', 'WritableStream',
-  'TransformStream',
-].map(n => globalThis[n]).filter(Boolean); // skip types this browser lacks
+    TRANSFERABLE_TYPES = [
+        'ArrayBuffer', 'MessagePort', 'ImageBitmap', 'OffscreenCanvas',
+        'AudioData', 'VideoFrame', 'ReadableStream', 'WritableStream',
+        'TransformStream',
+    ].map(n => globalThis[n]).filter(Boolean); // skip types this browser lacks
     Arraybuffer = null;
     ArraybyteLength = 0;
     Arrayview = null;
@@ -41,28 +41,41 @@ image = null;
             }
         });
     }
-tycadome(id, type, action, meta = {}, state = {}, mode = 'async', payload = {}, transfer = []) {
-const isTransferable = v => this.TRANSFERABLE_TYPES.some(T => v instanceof T);
+    tycadome(id, type, action, meta = {}, state = {}, mode = 'async', payload = {}, transfer = []) {
+        let tf = {
+            "id": id, //options.id
+            "type": type, //command
+            "action": action, // video.start
+            "meta": meta, // {}
+            "timestamp": Math.floor(Date.now() / 1000),
+            "state": state, // {}
+            "mode": mode, //"async"
+            "payload": payload // {},
+        };
 
-  const message = {
-    id,
-    type,
-    action,
-    meta,
-    timestamp: Math.floor(Date.now() / 1000),
-    state,
-    mode,
-    payload,
-  };
+        // Attach transferables only if valid
+        const safeTransfer = [];
 
-  // Keep the validated list on the message, but non-enumerable,
-  // so structured clone doesn't copy it into the payload.
-  const safe = Array.isArray(transfer) ? transfer.filter(isTransferable) : [];
-  Object.defineProperty(message, 'transfer', { value: safe, enumerable: false });
+        if (Array.isArray(transfer) && transfer.length > 0) {
+            for (const item of transfer) {
+                if (
+                    item instanceof ArrayBuffer ||
+                    item instanceof MessagePort ||
+                    item instanceof ImageBitmap ||
+                    item instanceof OffscreenCanvas ||
+                    item instanceof AudioData ||
+                    item instanceof VideoFrame
+                ) {
+                    safeTransfer.push(item);
+                }
+            }
+        }
 
-  return message;
-}
- 
+        tf.transfer = safeTransfer;
+
+        return tf;
+    }
+
     async createBitmap(image) {
         this.bitmap = await createImageBitmap(this.image);
         this.emit("bitmap", this.bitmap);
