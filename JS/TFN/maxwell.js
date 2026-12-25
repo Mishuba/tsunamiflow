@@ -2641,7 +2641,7 @@ export class maxwell extends core {
                     });
                     this.RadioOffscreenCanvas = this.RadioCanvas.transferControlToOffscreen();
                     this.mainOffscreenCanvas = this.mainCanvas.transferControlToOffscreen();
-                    this.initTsunamiWorkers();
+                    await this.initTsunamiWorkers();
                 }
                 let TfWotd = this.find("tfWordOfTheDay");
                 TfWotd.innerHTML = this.site.WordOfTheDayArray[0].word;
