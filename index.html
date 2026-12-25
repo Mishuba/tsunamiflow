@@ -68,17 +68,13 @@
     <!-- PayPal: Load the SDK only once.
          Confirm that this client ID belongs to the account
          that owns BOTH the subscription plans and hosted button. -->
-    <script
+    <script>
         src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&components=buttons,hosted-buttons&vault=true&intent=subscription">
     </script>
+        <script type="module" src="./JS/tfMain.js"></script>
 </head>
 
 <body id="theBody">
-
-    <!-- =========================================
-         HEADER
-    ========================================== -->
-
     <header id="tfHeaderFr">
 
         <section>
@@ -874,13 +870,5 @@
         }
 
     </script>
-
-
-    <!-- =========================================
-         MAIN APPLICATION
-    ========================================== -->
-
-    <script type="module" src="./JS/tfMain.js"></script>
-
 </body>
 </html>
