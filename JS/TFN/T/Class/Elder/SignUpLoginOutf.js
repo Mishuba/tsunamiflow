@@ -112,29 +112,29 @@ export class User extends StripeDonation {
   the idea press pay button. other than 0 user submit payment. once accepted data sent to server. and put into database.
    
     */
-   switch (this.membershipLevels[level]) {
     console.log(`current membership sign up option ${this.membershipLevels[level]}.`);
-    case "regular":
-      document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "block";
-      document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
-      document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "none"; 
-      break;
-       case "vip":
-      document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "none";
-      document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "block";
-      document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "none";
-      break;
-          case "team":
-      document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "none";
-      document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
-      document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "block";
-      break;
-    default:
-      document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "none";
-      document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
-      document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "none";
-      break;
-   }
+    switch (this.membershipLevels[level]) {
+      case "regular":
+        document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "block";
+        document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
+        document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "none";
+        break;
+      case "vip":
+        document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "none";
+        document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "block";
+        document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "none";
+        break;
+      case "team":
+        document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "none";
+        document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
+        document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "block";
+        break;
+      default:
+        document.getElementById("paypal-button-container-P-4D602527HW184391WNMS7REQ").style.display = "none";
+        document.getElementById("paypal-button-container-P-7XX78995J5431710KNMTIYKA").style.display = "none";
+        document.getElementById("paypal-button-container-P-7931383000591312YNMTI5EI").style.display = "none";
+        break;
+    }
   }
   signup(fields, extraFields) {
     const SubFormData = new FormData();
