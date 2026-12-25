@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +8,8 @@
     <title>Tsunami Flow Club</title>
 
     <!-- SEO -->
-    <meta name="description" content="Tsunami Flow is the homebase for turning dreams into reality, achieving goals, and mastering life.">
+    <meta name="description"
+        content="Tsunami Flow is the homebase for turning dreams into reality, achieving goals, and mastering life.">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://tsunamiflow.club/">
 
@@ -50,8 +50,7 @@
     <link rel="preconnect" href="https://www.paypal.com">
 
     <!-- Advertising -->
-    <script async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1650194129657038"
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1650194129657038"
         crossorigin="anonymous"></script>
 
     <!-- External Libraries -->
@@ -59,19 +58,18 @@
 
     <script src="https://js.stripe.com/v3/"></script>
 
-    <script defer
-        src="https://cdnjs.cloudflare.com/ajax/libs/webrtc-adapter/8.1.2/adapter.min.js"
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/webrtc-adapter/8.1.2/adapter.min.js"
         integrity="sha512-l40eBFtXx+ve5RryIELC3y6/OM6Nu89mLGQd7fg1C93tN6XrkC3supb+/YiD/Y+B8P37kdJjtG1MT1kOO2VzxA=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"></script>
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- PayPal: Load the SDK only once.
          Confirm that this client ID belongs to the account
          that owns BOTH the subscription plans and hosted button. -->
-    <script>
+    <script type="module"
         src="https://www.paypal.com/sdk/js?client-id=Aamz4BjBhnl97TdPoADLjUgAKYOoZIabVD8plWBeL9uvRtVTYDb4_bLweEgKHFAcP95VwFWDgyI00uwo&components=buttons,hosted-buttons&vault=true&intent=subscription">
-    </script>
-        <script type="module" src="./JS/tfMain.js"></script>
+            //import "./JS/tfMain.js";
+        </script>
+    <script type="module" src="./JS/tfMain.js"></script>
 </head>
 
 <body id="theBody">
@@ -144,7 +142,8 @@
                                 <option value="Elden Ring">Elden Ring</option>
                                 <option value="Legend of the Dragoon">Legend of the Dragoon</option>
                                 <option value="Watchdogs Legion">Watchdogs Legion</option>
-                                <option value="Lord of the Rings: Middle Earth Shadow Of War">Lord of the Rings: Middle Earth Shadow Of War</option>
+                                <option value="Lord of the Rings: Middle Earth Shadow Of War">Lord of the Rings: Middle
+                                    Earth Shadow Of War</option>
                                 <option value="Devil May Cry V">Devil May Cry V</option>
                                 <option value="Project Nimbus">Project Nimbus</option>
                                 <option value="Skyrim">Skyrim</option>
@@ -180,31 +179,16 @@
 
         <!-- Login -->
 
-        <form id="tfNavLoginForm"
-              action="server.php"
-              method="POST"
-              target="_blank">
+        <form id="tfNavLoginForm" action="server.php" method="POST" target="_blank">
 
             <label for="nun">
-                <input
-                    class="nav-input"
-                    id="nun"
-                    type="text"
-                    placeholder="Username"
-                    name="NavUserName"
-                    autocomplete="username"
-                    required>
+                <input class="nav-input" id="nun" type="text" placeholder="Username" name="NavUserName"
+                    autocomplete="username" required>
             </label>
 
             <label for="npsw">
-                <input
-                    class="nav-input"
-                    id="npsw"
-                    type="password"
-                    placeholder="Password"
-                    name="NavPassword"
-                    autocomplete="current-password"
-                    required>
+                <input class="nav-input" id="npsw" type="password" placeholder="Password" name="NavPassword"
+                    autocomplete="current-password" required>
             </label>
 
             <button id="NavLoginButton" type="submit">Login</button>
@@ -310,10 +294,7 @@
 
                 <div id="TFthought"></div>
 
-                <input
-                    id="TFthoughtsNow"
-                    type="text"
-                    placeholder="Type a message...">
+                <input id="TFthoughtsNow" type="text" placeholder="Type a message...">
 
                 <button id="LiveStreamChat" type="button">
                     Send
@@ -328,14 +309,8 @@
 
             <section class="ThoughtsCss">
 
-                <form
-                    name="TfCompleteForm"
-                    id="TFCompleteForm"
-                    class="TfMemberForm"
-                    autocomplete="on"
-                    target="_self"
-                    method="POST"
-                    action="server.php">
+                <form name="TfCompleteForm" id="TFCompleteForm" class="TfMemberForm" autocomplete="on" target="_self"
+                    method="POST" action="server.php">
 
                     <h1>Subscriber Form</h1>
 
@@ -352,10 +327,7 @@
                             Select Membership Level
                         </label>
 
-                        <select
-                            id="TFMembershipLevel"
-                            name="membershipLevel"
-                            required>
+                        <select id="TFMembershipLevel" name="membershipLevel" required>
 
                             <option value="none">Please Select One</option>
                             <option value="free">Free</option>
@@ -375,29 +347,15 @@
                             <legend>Free Membership Information</legend>
 
                             <label for="TfFirstName">First Name</label>
-                            <input
-                                id="TfFirstName"
-                                class="TFFormInput"
-                                name="TFRegisterFirstName"
-                                type="text"
-                                placeholder="First Name"
-                                required>
+                            <input id="TfFirstName" class="TFFormInput" name="TFRegisterFirstName" type="text"
+                                placeholder="First Name" required>
 
                             <label for="TfLastName">Last Name</label>
-                            <input
-                                id="TfLastName"
-                                class="TFFormInput"
-                                name="TFRegisterLastName"
-                                type="text"
-                                placeholder="Last Name"
-                                required>
+                            <input id="TfLastName" class="TFFormInput" name="TFRegisterLastName" type="text"
+                                placeholder="Last Name" required>
 
                             <label for="TfNickName">Nickname</label>
-                            <input
-                                id="TfNickName"
-                                class="TFFormInput"
-                                name="TFRegisterNickName"
-                                type="text"
+                            <input id="TfNickName" class="TFFormInput" name="TFRegisterNickName" type="text"
                                 placeholder="Nickname">
 
                             <label for="TfGender">Gender</label>
@@ -413,46 +371,23 @@
 
                             <label for="TfBirthday">Birthday</label>
 
-                            <input
-                                id="TfBirthday"
-                                class="TFFormInput"
-                                name="TFRegisterBirthday"
-                                type="date"
-                                min="1890-01-01"
-                                required>
+                            <input id="TfBirthday" class="TFFormInput" name="TFRegisterBirthday" type="date"
+                                min="1890-01-01" required>
 
                             <label for="TfEmail">Email</label>
 
-                            <input
-                                id="TfEmail"
-                                class="TFFormInput"
-                                name="TFRegisterEmail"
-                                type="email"
-                                placeholder="Email"
-                                autocomplete="email"
-                                required>
+                            <input id="TfEmail" class="TFFormInput" name="TFRegisterEmail" type="email"
+                                placeholder="Email" autocomplete="email" required>
 
                             <label for="TFuserName">Username</label>
 
-                            <input
-                                id="TFuserName"
-                                class="TFFormInput"
-                                name="TFRegisterUsername"
-                                type="text"
-                                placeholder="Username"
-                                autocomplete="username"
-                                required>
+                            <input id="TFuserName" class="TFFormInput" name="TFRegisterUsername" type="text"
+                                placeholder="Username" autocomplete="username" required>
 
                             <label for="TFpassword">Password</label>
 
-                            <input
-                                id="TFpassword"
-                                class="TFFormInput"
-                                name="TFRegisterPassword"
-                                type="password"
-                                placeholder="Password"
-                                autocomplete="new-password"
-                                required>
+                            <input id="TFpassword" class="TFFormInput" name="TFRegisterPassword" type="password"
+                                placeholder="Password" autocomplete="new-password" required>
 
                         </fieldset>
 
@@ -465,10 +400,7 @@
 
                             <label for="SpiritAnimal">Spirit Animal</label>
 
-                            <select
-                                id="SpiritAnimal"
-                                class="TFFormInput"
-                                name="SpiritAnimal">
+                            <select id="SpiritAnimal" class="TFFormInput" name="SpiritAnimal">
 
                                 <option value="">Please Select</option>
 
@@ -479,10 +411,7 @@
 
                             <label for="CelticTreeZodiacSign">Celtic Tree Zodiac Sign</label>
 
-                            <select
-                                id="CelticTreeZodiacSign"
-                                class="TFFormInput"
-                                name="CelticTreeZodiacSign">
+                            <select id="CelticTreeZodiacSign" class="TFFormInput" name="CelticTreeZodiacSign">
 
                                 <option value="">Please Select</option>
 
@@ -492,7 +421,8 @@
 
 
                             <label for="NativeAmericanZodiacSign">Native American Zodiac Sign</label>
-                            <input id="NativeAmericanZodiacSign" class="TFFormInput" name="NativeAmericanZodiacSign" type="text">
+                            <input id="NativeAmericanZodiacSign" class="TFFormInput" name="NativeAmericanZodiacSign"
+                                type="text">
 
                             <label for="VedicAstrologySign">Vedic Astrology Sign</label>
                             <input id="VedicAstrologySign" class="TFFormInput" name="VedicAstrologySign" type="text">
@@ -507,10 +437,12 @@
                             <input id="EyeColorMeaning" class="TFFormInput" name="EyeColorMeaning" type="text">
 
                             <label for="GreekMythologyArchetype">Greek Mythology Archetype</label>
-                            <input id="GreekMythologyArchetype" class="TFFormInput" name="GreekMythologyArchetype" type="text">
+                            <input id="GreekMythologyArchetype" class="TFFormInput" name="GreekMythologyArchetype"
+                                type="text">
 
                             <label for="NorseMythologyPatronDeity">Norse Mythology Patron Deity</label>
-                            <input id="NorseMythologyPatronDeity" class="TFFormInput" name="NorseMythologyPatronDeity" type="text">
+                            <input id="NorseMythologyPatronDeity" class="TFFormInput" name="NorseMythologyPatronDeity"
+                                type="text">
 
                             <label for="EgyptianZodiacSign">Egyptian Zodiac Sign</label>
                             <input id="EgyptianZodiacSign" class="TFFormInput" name="EgyptianZodiacSign" type="text">
@@ -561,16 +493,19 @@
                             <input id="LearningStyle" class="TFFormInput" name="LearningStyle" type="text">
 
                             <label for="FinancialPersonalityType">Financial Personality Type</label>
-                            <input id="FinancialPersonalityType" class="TFFormInput" name="FinancialPersonalityType" type="text">
+                            <input id="FinancialPersonalityType" class="TFFormInput" name="FinancialPersonalityType"
+                                type="text">
 
                             <label for="PrimaryMotivationStyle">Primary Motivation Style</label>
-                            <input id="PrimaryMotivationStyle" class="TFFormInput" name="PrimaryMotivationStyle" type="text">
+                            <input id="PrimaryMotivationStyle" class="TFFormInput" name="PrimaryMotivationStyle"
+                                type="text">
 
                             <label for="CreativeStyle">Creative Style</label>
                             <input id="CreativeStyle" class="TFFormInput" name="CreativeStyle" type="text">
 
                             <label for="ConflictManagementStyle">Conflict Management Style</label>
-                            <input id="ConflictManagementStyle" class="TFFormInput" name="ConflictManagementStyle" type="text">
+                            <input id="ConflictManagementStyle" class="TFFormInput" name="ConflictManagementStyle"
+                                type="text">
 
                             <label for="TeamRolePreference">Team Role Preference</label>
                             <input id="TeamRolePreference" class="TFFormInput" name="TeamRolePreference" type="text">
@@ -582,12 +517,8 @@
 
                         <div id="SubscribeUsers"></div>
 
-                        <button
-                            id="SubscribeUsersSubmit"
-                            class="SubFormButton"
-                            name="TFRegisterFreeLevelButton"
-                            type="submit"
-                            disabled>
+                        <button id="SubscribeUsersSubmit" class="SubFormButton" name="TFRegisterFreeLevelButton"
+                            type="submit" disabled>
 
                             Subscribe
 
@@ -631,10 +562,7 @@
 
             <div id="radioBody">
 
-                <canvas
-                    id="TFradioCanvas"
-                    width="1200"
-                    height="100">
+                <canvas id="TFradioCanvas" width="1200" height="100">
                 </canvas>
 
 
@@ -659,12 +587,7 @@
                 <p id="TFradioProcessBar"></p>
 
 
-                <audio
-                    id="TFradioPlayer"
-                    src=""
-                    controls
-                    controlsList="nodownload"
-                    preload="metadata"
+                <audio id="TFradioPlayer" src="" controls controlsList="nodownload" preload="metadata"
                     crossorigin="anonymous">
 
                     Radio
@@ -703,15 +626,9 @@
 
                     <!-- Product Cart Form -->
 
-                    <form
-                        class="cartForm"
-                        method="POST"
-                        action="/server.php">
+                    <form class="cartForm" method="POST" action="/server.php">
 
-                        <select
-                            class="variantSelect"
-                            name="product_id"
-                            required>
+                        <select class="variantSelect" name="product_id" required>
 
                             <option value="" data-price="">
                                 Select Product
@@ -725,21 +642,13 @@
                         </select>
 
 
-                        <input
-                            class="quantityInput"
-                            type="number"
-                            name="StoreQuantity"
-                            value="1"
-                            min="1"
-                            max="1000">
+                        <input class="quantityInput" type="number" name="StoreQuantity" value="1" min="1" max="1000">
 
 
                         <span class="itemSubtotal">0.00</span>
 
 
-                        <button
-                            type="submit"
-                            name="addProductToCart">
+                        <button type="submit" name="addProductToCart">
 
                             Add to Cart
 
@@ -768,11 +677,7 @@
 
             <div id="UniqueOriginal"></div>
 
-            <button
-                id="UniqueOriginalBtn"
-                class="SubFormButton"
-                name="TFRegisterFreeLevelButton"
-                type="button"
+            <button id="UniqueOriginalBtn" class="SubFormButton" name="TFRegisterFreeLevelButton" type="button"
                 disabled>
 
                 Subscribe
@@ -871,4 +776,5 @@
 
     </script>
 </body>
+
 </html>
