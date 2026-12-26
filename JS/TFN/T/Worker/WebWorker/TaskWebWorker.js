@@ -74,7 +74,7 @@ class TaskWorkerShu {
         const TheRealTime = await TheTimeIGuess;
 
         if (!TimerTrigger.has(TheRealTime)) {
-            self.postMessage(this.tycadome(
+            self.postMessage(await this.tycadome(
                 "tycadome-guest" /*+ Date.now()*/,
                 "timer",
                 "scheduled.timer",
@@ -95,7 +95,7 @@ class TaskWorkerShu {
                     time: TheRealTime,
                 }));
         } else {
-            self.postMessage(this.tycadome(
+            self.postMessage(await this.tycadome(
                 "tycadome-guest" /*+ Date.now()*/,
                 "timer",
                 "scheduled.timer",
@@ -122,14 +122,14 @@ class TaskWorkerShu {
         }
     }
 
-    setupWorkerThings() {
+    async setupWorkerThings() {
         Object.entries(this.workers).forEach(([name, worker]) => {
             if (!worker) {
                 console.warn(`Child worker ${name} failed to start.`);
                 return;
             }
 
-            worker.onmessage = (e) => {
+            worker.onmessage = async (e) => {
                 const message = e.data;
 
                 // Internal worker-to-worker communication
@@ -150,7 +150,7 @@ class TaskWorkerShu {
 
                 // External response: send it to the main thread
                 self.postMessage(
-                    this.tycadome(
+                    await this.tycadome(
                         message.id || crypto.randomUUID(),
                         message.type || name,
                         message.action || "completed",
@@ -170,9 +170,9 @@ class TaskWorkerShu {
                 );
             };
 
-            worker.onerror = (errEvent) => {
+            worker.onerror = async (errEvent) => {
                 self.postMessage(
-                    this.tycadome(
+                    await this.tycadome(
                         crypto.randomUUID(),
                         name,
                         "worker.error",
@@ -198,13 +198,13 @@ class TaskWorkerShu {
         });
     }
 
-    ShuOnMessages(e) {
+    async ShuOnMessages(e) {
         const task = e.data;
         const target = task?.meta?.worker;
 
         if (!target) {
             self.postMessage(
-                this.tycadome(
+                await this.tycadome(
                     task?.id || crypto.randomUUID(),
                     "system",
                     "routing.error",
@@ -231,7 +231,7 @@ class TaskWorkerShu {
         // Route to child workers
         if (!this.workers[target]) {
             self.postMessage(
-                this.tycadome(
+                await this.tycadome(
                     task.id || crypto.randomUUID(),
                     "system",
                     "routing.error",
@@ -260,7 +260,7 @@ Ruby.startTime();
 Ruby.setupWorkerThings();
 
 onmessage = async (e) => {
-    Ruby.ShuOnMessages(e);
+    await Ruby.ShuOnMessages(e);
 };
 
 onerror = (err) => {

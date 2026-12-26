@@ -2517,6 +2517,7 @@ export class maxwell extends core {
             if (this.worker === null) {
                 this.worker = this.createSafeWorker("T/Worker/WebWorker/TaskWebWorker.js", "https://www.tsunamiflow.club/JS/TFN/T/Worker/WebWorker/TaskWebWorker.js", false);
 
+                /*
                 this.worker.postMessage(this.tycadome(
                     "tycadome-guest" + Date.now(),
                     "timer",
@@ -2537,7 +2538,7 @@ export class maxwell extends core {
                         system: "loading"
                     }
                 ));
-
+*/
                 this.worker.postMessage(
                     this.tycadome(
                         "tycadome-guest" + Date.now(),
