@@ -68,10 +68,8 @@ async function startTime() {
 
     let TheRealTime = await TheTimeIGuess;
 
-    if (TimerTimes.includes(TheRealTime) && !TimerTrigger.has(TheRealTime)) {
-        TimerTrigger.add(TheRealTime);
+    if (!TimerTrigger.has(TheRealTime)) {
         console.log(`Triggering event for ${TheRealTime}`);
-
 
         let tf = tycadome(
             "tycadome-guest" /*+ Date.now()*/,
@@ -95,6 +93,8 @@ async function startTime() {
             });
         self.postMessage(tf);
     } else {
+        console.log(`Triggering event for ${TheRealTime}`);
+
         let tf = tycadome(
             "tycadome-guest" /*+ Date.now()*/,
             "timer",
