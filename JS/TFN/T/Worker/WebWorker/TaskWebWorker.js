@@ -52,26 +52,22 @@ function tycadome(id, type, action, meta, state, mode, payload, transfer = []) {
 
 async function startTime() {
     let TheTimeIGuess = new Promise((resolve) => {
-        let currentTime = new Date();
-        let TsunamiTimes = currentTime.toTimeString().slice(0, 5);// "HH:MM";
+        let TsunamiTimes = now.toTimeString().slice(0, 5);// "HH:MM";
 
         if (TimerLoop === null) {
             TimerLoop = setInterval(() => {
-                currentTime = new Date();
-                TsunamiTimes = currentTime.toTimeString().slice(0, 5);
+                TsunamiTimes = now.toTimeString().slice(0, 5);
             }, 1000);
         } else {
-            TsunamiTimes = currentTime.toTimeString().slice(0, 5);
+            TsunamiTimes = now.toTimeString().slice(0, 5);
         }
         resolve(TsunamiTimes);
     });
 
-    let TheRealTime = await TheTimeIGuess;
+    const TheRealTime = await TheTimeIGuess;
 
     if (!TimerTrigger.has(TheRealTime)) {
-        console.log(`Triggering event for ${TheRealTime}`);
-
-        let tf = tycadome(
+        self.postMessage(tycadome(
             "tycadome-guest" /*+ Date.now()*/,
             "timer",
             "scheduled.timer",
@@ -88,14 +84,11 @@ async function startTime() {
             },
             "async",
             {
-                system: "Tf Schedule",
+                system: "Tf Time",
                 time: TheRealTime,
-            });
-        self.postMessage(tf);
+            }));
     } else {
-        console.log(`Triggering event for ${TheRealTime}`);
-
-        let tf = tycadome(
+        self.postMessage(tycadome(
             "tycadome-guest" /*+ Date.now()*/,
             "timer",
             "scheduled.timer",
@@ -114,8 +107,7 @@ async function startTime() {
             {
                 system: "Tf Schedule",
                 time: TheRealTime,
-            });
-        self.postMessage(tf);
+            }));
     }
 
     if (TheRealTime === "23:59") {
@@ -163,7 +155,7 @@ Object.entries(workers).forEach(([name, worker]) => {
                 message.id || crypto.randomUUID(),
                 message.type || name,
                 message.action || "completed",
-                {
+                message.meta || {
                     source: name,
                     layer: "compute",
                     worker: name
@@ -173,7 +165,8 @@ Object.entries(workers).forEach(([name, worker]) => {
                     priority: "low"
                 },
                 message.mode || "async",
-                message.payload ?? message
+                message.payload || {},
+                message.transfer || []
             )
         );
     };
@@ -205,7 +198,7 @@ Object.entries(workers).forEach(([name, worker]) => {
     };
 });
 
-onmessage = (e) => {
+onmessage = async (e) => {
     const task = e.data;
     const target = task?.meta?.worker;
 
@@ -230,9 +223,8 @@ onmessage = (e) => {
             task.type === "timer" &&
             task.action === "scheduled.timer"
         ) {
-            startTime();
+            await startTime();
         }
-
         return;
     }
 

@@ -2197,6 +2197,8 @@ export class maxwell extends core {
             if (time === word) {
                 let TfWotd = this.find("tfWordOfTheDay");
                 TfWotd.innerHTML = this.site.WordOfTheDay(time);
+            } else {
+                console.log(`Time ${time} does not match any scheduled word.`);
             }
         }
 
@@ -2229,25 +2231,19 @@ export class maxwell extends core {
                 break;
             case "timer":
                 this.find("TFtime").innerHTML = payload.time;
-
-
-                /*
-                    switch (data.action) {
-                        case "scheduled.timer":
-    
-                            break;
-                    }
-                */
-                switch (payload.system) {
-                    case "Tf Schedule":
-                        await this.handleSchedule(payload.time);
+                switch (data.action) {
+                    case "scheduled.timer":
+                        switch (payload.system) {
+                            case "Tf Schedule":
+                                await this.handleSchedule(payload.time);
+                                break;
+                            case "Tf Time":
+                                this.find("TFweather").innerHTML = this.site.requestLocation();
+                                this.soundEngine.AudioNetworkState(worker);
+                                this.find("TFtime").innerHTML = payload.time;
+                                break;
+                        }
                         break;
-                    case "Tf Time":
-                        this.find("TFweather").innerHTML = this.site.requestLocation();
-                        this.soundEngine.AudioNetworkState(worker);
-                        this.find("TFtime").innerHTML = payload.time;
-                        break;
-
                     default:
                         this.site.UpdateNews();
                         this.site.requestLocation();
