@@ -1270,9 +1270,10 @@ export class maxwell extends core {
     }
     bindAudio() {
         this.soundEngine.initAudioContext(this.worker, this.soundEngine.AudioElement, { type: "radio", element: "audio" }, "audio");
-        this.RadioReady();
         this.soundEngine.RadioEventListeners(this.worker, this.soundEngine.MasterSoundsContext);
-        this.soundEngine.loadaudio(this.soundEngine.AudioFile(null));
+        if (this.soundEngine.AudioElement.src === "" || this.soundEngine.AudioElement.src === null || this.soundEngine.AudioElement.src === undefined) {
+            this.soundEngine.loadaudio(this.soundEngine.AudioFile(null));
+        }
     }
     updateInput(action, isDown) {
         const previous = this.inputStates.get(action) || "idle";
@@ -2192,28 +2193,32 @@ export class maxwell extends core {
         }
     }
     async handleSchedule(time) {
-        console.log(`current time is ${time}`);
+        this.find("TFtime").innerHTML = payload.time;
         for (const word of this.site.WordTimes) {
             if (time === word) {
                 let TfWotd = this.find("tfWordOfTheDay");
                 TfWotd.innerHTML = this.site.WordOfTheDay(time);
-            } else {
-                console.log(`Time ${time} does not match any scheduled word.`);
+            }
+
+            for (const tfRT of this.soundEngine.RadioTimes) {
+                if (word === tfRT) {
+                    //this.site.WordOfTheDay(time)
+                    console.log(this.soundEngine.AudioElement.src);
+                    return;
+                }
+
+                if (time === tfRT) {
+                    if (this.soundEngine.AudioElement.paused || this.soundEngine.AudioElement.ended) {
+                        this.soundEngine.AudioNetworkState();
+                    }
+                } else if (this.soundEngine.AudioElement.src === "" || this.soundEngine.AudioElement.src === null || this.soundEngine.AudioElement.src === undefined) {
+                    this.soundEngine.AudioNetworkState();
+                }
             }
         }
-
+        console.log(`current time is ${time}`);
         this.site.UpdateNews();
-
-        for (const tfRT of this.soundEngine.RadioTimes) {
-            if (time === tfRT) {
-                this.soundEngine.AudioNetworkState();
-                return;
-            }
-            else {
-
-            }
-        }
-        //this.ensureRadioPlaying(audio);
+        this.site.requestLocation();
     }
     async handleWorkerMessage(event, worker) {
         const data = event.data || {};
@@ -2230,7 +2235,7 @@ export class maxwell extends core {
                 }
                 break;
             case "timer":
-                this.find("TFtime").innerHTML = payload.time;
+                // this.find("TFtime").innerHTML = payload.time;
                 switch (data.action) {
                     case "scheduled.timer":
                         switch (payload.system) {
@@ -2238,9 +2243,7 @@ export class maxwell extends core {
                                 await this.handleSchedule(payload.time);
                                 break;
                             case "Tf Time":
-                                this.find("TFweather").innerHTML = this.site.requestLocation();
-                                this.soundEngine.AudioNetworkState(worker);
-                                this.find("TFtime").innerHTML = payload.time;
+                                await this.handleSchedule(payload.time);
                                 break;
                         }
                         break;
@@ -2248,7 +2251,6 @@ export class maxwell extends core {
                         this.site.UpdateNews();
                         this.site.requestLocation();
                         this.soundEngine.AudioNetworkState(worker);
-                        this.find("TFtime").innerHTML = payload.time;
                         break;
                 }
                 break;
@@ -2622,6 +2624,14 @@ export class maxwell extends core {
                 this.mainSectionWidth = this.mainSection ? (this.mainSection.clientWidth || this.mainSection.offsetWidth || 800) : 800;
                 this.mainSectionHeight = this.mainSection ? (this.mainSection.clientHeight || this.mainSection.offsetHeight || 600) : 600;
 
+                this.audioSkip = document.createElement("button");
+                this.audioTitle = this.find("TfRadioStuff") || document.createElement('div');
+                this.audioLast = document.createElement('button');
+                this.audioSystem = document.createElement('div');
+                this.audioRestart = document.createElement('button');
+                this.audioStart = document.createElement('button');
+                this.audioSkip = document.createElement('button');
+                this.RadioReady();
                 this.radiodock = document.getElementById("radioDock");
                 this.radiotoggle = document.getElementById("toggleRadio");
                 this.radioheader = document.getElementById("radioHeader");
@@ -2632,14 +2642,6 @@ export class maxwell extends core {
                         this.toggleRadioDock();
                     });
                 }
-
-                this.audioSkip = document.createElement("button");
-                this.audioTitle = this.find("TfRadioStuff") || document.createElement('div');
-                this.audioLast = document.createElement('button');
-                this.audioSystem = document.createElement('div');
-                this.audioRestart = document.createElement('button');
-                this.audioStart = document.createElement('button');
-                this.audioSkip = document.createElement('button');
 
                 if (this.mainSection) {
                     this.iframe.frame.allow = "camera; microphone; geolocation";
