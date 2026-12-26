@@ -1,6 +1,5 @@
 console.log("Task Worker:" + import.meta.url);
 
-var TimerLoop = null;
 var TimerTrigger = new Set();
 const now = new Date();
 
@@ -14,7 +13,9 @@ if (minute % 5 === 0 && !TimerTrigger.has(key)) {
 
     // trigger
 }
-
+const TimerLoop = setInterval(() => {
+    return key;
+}, 1000);
 function tycadome(id, type, action, meta, state, mode, payload, transfer = []) {
     let tf = {
         "id": id, //options.id
@@ -51,17 +52,8 @@ function tycadome(id, type, action, meta, state, mode, payload, transfer = []) {
 }
 
 async function startTime() {
-    let TheTimeIGuess = new Promise((resolve) => {
-        let TsunamiTimes = now.toTimeString().slice(0, 5);// "HH:MM";
-
-        if (TimerLoop === null) {
-            TimerLoop = setInterval(() => {
-                TsunamiTimes = now.toTimeString().slice(0, 5);
-            }, 1000);
-        } else {
-            TsunamiTimes = now.toTimeString().slice(0, 5);
-        }
-        resolve(TsunamiTimes);
+    const TheTimeIGuess = new Promise((resolve) => {
+        resolve(TimerLoop);
     });
 
     const TheRealTime = await TheTimeIGuess;

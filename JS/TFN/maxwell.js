@@ -2193,7 +2193,6 @@ export class maxwell extends core {
         }
     }
     async handleSchedule(time) {
-        this.find("TFtime").innerHTML = payload.time;
         for (const word of this.site.WordTimes) {
             if (time === word) {
                 let TfWotd = this.find("tfWordOfTheDay");
@@ -2216,9 +2215,6 @@ export class maxwell extends core {
                 }
             }
         }
-        console.log(`current time is ${time}`);
-        this.site.UpdateNews();
-        this.site.requestLocation();
     }
     async handleWorkerMessage(event, worker) {
         const data = event.data || {};
@@ -2235,7 +2231,7 @@ export class maxwell extends core {
                 }
                 break;
             case "timer":
-                // this.find("TFtime").innerHTML = payload.time;
+                this.find("TFtime").innerHTML = payload.time;
                 switch (data.action) {
                     case "scheduled.timer":
                         switch (payload.system) {
@@ -2243,14 +2239,13 @@ export class maxwell extends core {
                                 await this.handleSchedule(payload.time);
                                 break;
                             case "Tf Time":
-                                await this.handleSchedule(payload.time);
+                                //this.site.UpdateNews();
+                                this.site.requestLocation();
                                 break;
                         }
                         break;
                     default:
-                        this.site.UpdateNews();
-                        this.site.requestLocation();
-                        this.soundEngine.AudioNetworkState(worker);
+                        this.handleSchedule(payload.time);
                         break;
                 }
                 break;
