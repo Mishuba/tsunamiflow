@@ -14,6 +14,7 @@ import { core } from "./T/Class/Elder/Adult/Teen/Child/Toddler/Infant/Fetus/core
 export class maxwell extends core {
     mainSectionWidth = 800;
     mainSectionHeight = 600;
+    TfWotd = null;
     mainOffscreenCanvas = null;
     buttonPressed = null;
     reconnectTimer = null;
@@ -2193,12 +2194,13 @@ export class maxwell extends core {
         }
     }
     async handleSchedule(time) {
+
         for (const word of this.site.WordTimes) {
             if (time === word) {
-                let TfWotd = this.find("tfWordOfTheDay");
-                TfWotd.innerHTML = this.site.WordOfTheDay(time);
+                this.TfWotd.innerHTML = this.site.WordOfTheDay(time);
+            } else if (this.TfWotd.innerHTML === "") {
+                this.TfWotd.innerHTML = this.site.WordOfTheDay(time);
             }
-
             for (const tfRT of this.soundEngine.RadioTimes) {
                 if (word === tfRT) {
                     //this.site.WordOfTheDay(time)
@@ -2675,8 +2677,13 @@ export class maxwell extends core {
                     this.updateRadioState();
                     await this.initTsunamiWorkers();
                 }
-                let TfWotd = this.find("tfWordOfTheDay");
-                TfWotd.innerHTML = `${this.site.WordOfTheDayArray[0].word} <br> ${this.site.WordOfTheDayArray[0].definition}`;
+                this.TfWotd = this.find("tfWordOfTheDay");
+                const now = new Date();
+                const hour = now.getHours();
+                const minute = now.getMinutes();
+
+                const key = `${hour}:${minute}`;
+                this.TfWotd.innerHTML = this.site.WordOfTheDay(key);
                 break;
             default:
                 break;
