@@ -2498,8 +2498,6 @@ export class maxwell extends core {
     }
 
     async OnServerReady() {
-        this.updateRadioState();
-
         await this.user.showProducts().then(async () => {
             this.bindUsers();
             this.bindPayments();
@@ -2676,6 +2674,7 @@ export class maxwell extends core {
                     });
                     this.RadioOffscreenCanvas = this.RadioCanvas.transferControlToOffscreen();
                     this.mainOffscreenCanvas = this.mainCanvas.transferControlToOffscreen();
+                    this.updateRadioState();
                     await this.initTsunamiWorkers();
                 }
                 let TfWotd = this.find("tfWordOfTheDay");
