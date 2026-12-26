@@ -47,6 +47,9 @@ const indexdb = {
   TsunamiController.site.NewsArray.push("Mishuba received MS in Entertainment Business from Full Sail University in 2020.");
 
   TsunamiController.site.EnHword(TFwordMishuba);
+  //adding words to array list for the word of the day.
+
+  //checking word array list words.
   for (let i = 0; i < TsunamiController.site.WordOfTheDayArray.length; i++) {
     console.log(`suppose tfo be word ${TsunamiController.site.WordOfTheDayArray[i].word}`);
   };

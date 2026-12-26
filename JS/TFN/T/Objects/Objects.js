@@ -1,12 +1,4 @@
-export const navButtons = {
-    //homepage: //document.getElementById("tfHome"),
-    roster: document.getElementById("tfRoster"),
-    news: document.getElementById("tfNews"),
-    Competitions: document.getElementById("tfCompetitions"),
-    TFnetwork: document.getElementById("tfNetwork"),
-    Community: document.getElementById("tfCommunity")
-};
-
+//Mishuba
 export const TFwordMishuba = {
     word: "Mishuba",
     definition: "A heterosexual North American entertainer.",
@@ -47,3 +39,5 @@ export const TFwordMishuba = {
         }
     ]
 };
+
+//for (let i = 0; i < WordsCool.length; i++) { TFwordMishuba.array_push(WordsCool[i]); };

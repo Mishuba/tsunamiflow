@@ -29,6 +29,16 @@ export class maxwell extends core {
     mainSection = null;
     chatBox = null;
     site = new HeaderWeather();
+    /*
+        navButtons = {
+            //homepage: //document.getElementById("tfHome"),
+            roster: document.getElementById("tfRoster"),
+            news: document.getElementById("tfNews"),
+            Competitions: document.getElementById("tfCompetitions"),
+            TFnetwork: document.getElementById("tfNetwork"),
+            Community: document.getElementById("tfCommunity")
+        };
+        */
     user = new TfPrintful({
         stripePublicKey: "pk_live_51LEZXZDEt62FFVusTpTno0riC4cY20IoRtuiM2UnA3AHUdwAAxRj3qaev1RUwonD1pSzOOLmDYUXg9NiOBngYfUy005Tw1msUZ",
         backendUrl: "https://world-l87q.onrender.com/"
@@ -2644,7 +2654,7 @@ export class maxwell extends core {
                     await this.initTsunamiWorkers();
                 }
                 let TfWotd = this.find("tfWordOfTheDay");
-                TfWotd.innerHTML = this.site.WordOfTheDayArray[0].word;
+                TfWotd.innerHTML = `${this.site.WordOfTheDayArray[0].word} <br> ${this.site.WordOfTheDayArray[0].definition}`;
                 break;
             default:
                 break;
