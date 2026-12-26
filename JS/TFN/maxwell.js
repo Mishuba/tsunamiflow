@@ -2230,6 +2230,14 @@ export class maxwell extends core {
             case "timer":
                 this.find("TFtime").innerHTML = payload.time;
 
+
+                /*
+                    switch (data.action) {
+                        case "scheduled.timer":
+    
+                            break;
+                    }
+                */
                 switch (payload.system) {
                     case "Tf Schedule":
                         await this.handleSchedule(payload.time);
@@ -2517,6 +2525,27 @@ export class maxwell extends core {
         } else {
             if (this.worker === null) {
                 this.worker = this.createSafeWorker("T/Worker/WebWorker/TaskWebWorker.js", "https://www.tsunamiflow.club/JS/TFN/T/Worker/WebWorker/TaskWebWorker.js", false);
+
+                this.worker.postMessage(this.tycadome(
+                    "tycadome-guest" + Date.now(),
+                    "timer",
+                    "scheduled.timer",
+                    {
+                        source: "web",
+                        target: "device:web-001",
+                        layer: "tf",
+                        worker: "task",
+                        backend: false
+                    },
+                    {
+                        status: "pending",
+                        priority: "low"
+                    },
+                    "async",
+                    {
+                        system: "loading"
+                    }
+                ));
 
                 this.worker.postMessage(
                     this.tycadome(
