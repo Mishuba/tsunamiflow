@@ -1,6 +1,7 @@
 console.log("Task Worker:" + import.meta.url);
 
 class TaskWorkerShu {
+    TimerTrigger = new Set();
     workers = {
         image: new Worker(new URL("./kid/ImageWebWorker.js", import.meta.url), { type: "module" }),
         input: new Worker(new URL("./kid/GameInputWebWorker.js", import.meta.url), { type: "module" }),
@@ -47,81 +48,71 @@ class TaskWorkerShu {
 
         return tf;
     }
-
     async startTime() {
-        var TimerTrigger = new Set();
-        const now = new Date();
+        this.TaskTimerOk = setInterval(() => {
+            const now = new Date();
 
-        const hour = now.getHours();
-        const minute = now.getMinutes();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
 
-        const key = `${hour}:${minute}`;
+            const key = `${hour}:${minute}`;
 
-        if (minute % 5 === 0 && !TimerTrigger.has(key)) {
-            TimerTrigger.add(key);
+            if (minute % 5 === 0 && !this.TimerTrigger.has(key)) {
+                this.TimerTrigger.add(key);
 
-            // trigger
-        }
+                // trigger
+            }
 
-        const TimerLoop = setInterval(() => {
+            if (!this.TimerTrigger.has(key)) {
+                self.postMessage(this.tycadome(
+                    "tycadome-guest" /*+ Date.now()*/,
+                    "timer",
+                    "scheduled.timer",
+                    {
+                        source: "web",
+                        target: "device:web-001",
+                        layer: "tf",
+                        worker: "task",
+                        backend: false
+                    },
+                    {
+                        status: "pending",
+                        priority: "low"
+                    },
+                    "async",
+                    {
+                        system: "Tf Time",
+                        time: key,
+                    }));
+            } else {
+                self.postMessage(this.tycadome(
+                    "tycadome-guest" /*+ Date.now()*/,
+                    "timer",
+                    "scheduled.timer",
+                    {
+                        source: "web",
+                        target: "device:web-001",
+                        layer: "tf",
+                        worker: "task",
+                        backend: false
+                    },
+                    {
+                        status: "pending",
+                        priority: "low"
+                    },
+                    "async",
+                    {
+                        system: "Tf Schedule",
+                        time: key,
+                    }));
+            }
+
+            if (TheRealTime === "23:59") {
+                this.TimerTrigger.clear();
+            }
             return key;
-        }, 1000);
-
-        const TheTimeIGuess = new Promise((resolve) => {
-            resolve(TimerLoop);
-        });
-
-        const TheRealTime = await TheTimeIGuess;
-
-        if (!TimerTrigger.has(TheRealTime)) {
-            self.postMessage(await this.tycadome(
-                "tycadome-guest" /*+ Date.now()*/,
-                "timer",
-                "scheduled.timer",
-                {
-                    source: "web",
-                    target: "device:web-001",
-                    layer: "tf",
-                    worker: "task",
-                    backend: false
-                },
-                {
-                    status: "pending",
-                    priority: "low"
-                },
-                "async",
-                {
-                    system: "Tf Time",
-                    time: TheRealTime,
-                }));
-        } else {
-            self.postMessage(await this.tycadome(
-                "tycadome-guest" /*+ Date.now()*/,
-                "timer",
-                "scheduled.timer",
-                {
-                    source: "web",
-                    target: "device:web-001",
-                    layer: "tf",
-                    worker: "task",
-                    backend: false
-                },
-                {
-                    status: "pending",
-                    priority: "low"
-                },
-                "async",
-                {
-                    system: "Tf Schedule",
-                    time: TheRealTime,
-                }));
-        }
-
-        if (TheRealTime === "23:59") {
-            TimerTrigger.clear();
-        }
+        }, 60000);
     }
-
     async setupWorkerThings() {
         Object.entries(this.workers).forEach(([name, worker]) => {
             if (!worker) {
