@@ -1,5 +1,6 @@
 import { HeaderNews } from "./Elder/news.js";
 export class HeaderWeather extends HeaderNews {
+    cityName = null;
     constructor(options = {}) {
         super(options)
         this.DSLO = {
@@ -15,6 +16,7 @@ export class HeaderWeather extends HeaderNews {
         //let TFcoords = working.coords;
         //use the latitude and longitude location points.
         let something = "https://api.weatherapi.com/v1" + "/current.json" + "?key=" + "cf5a64c9095e425ab0f52816230110" + "&q=" + TFlat + "," + TFlong + "&aqi=no";
+        //this.requestWorld("GET", something, null, "json", "xml");
         const xhr = new XMLHttpRequest();
         xhr.open('GET', something);
         xhr.responseType = 'json';
@@ -113,34 +115,28 @@ export class HeaderWeather extends HeaderNews {
         const failure = this.Error.bind(this);
         const requestPosition = () => navigator.geolocation.getCurrentPosition(success, failure, this.DSLO);
 
-        console.log("geo working");
         navigator.permissions.query({ name: "geolocation" })
             .then(result => {
-                if (result.state === "granted") {
-                    console.log("geolocation is accessible and you are able to use it for different things. granted");
-                    console.log("getting the information on the current position.");
-                    requestPosition();
-                } else if (result.state === "prompt") {
-                    if (confirm("TF is asking if you will allow it to access your location.")) {
+                switch (result.state) {
+                    case "granted":
                         requestPosition();
-                    } else {
-                        const letmegetloc = prompt("If you want weather updates please type your city name with no spaces if not just press enter. (Your Location will not be accessed");
-                        const cityName = letmegetloc?.trim();
-                        if (cityName) {
-                            this.City(cityName);
+                        break;
+                    case "prompt":
+                        if (confirm("TF is asking if you will allow it to access your location.")) {
+                            requestPosition();
                         } else {
-                            console.log("the weather will not work.");
+                            const letmegetloc = prompt("If you want weather updates please type your city name with no spaces if not just press enter. (Your Location will not be accessed");
+                            this.cityName = letmegetloc?.trim();
+                            if (this.cityName) {
+                                this.City(this.cityName);
+                            } else {
+                                console.log("the weather will not work.");
+                            }
                         }
-                    }
-                } else {
-                    console.log("geo denied");
-                    const letmegetloc = prompt("If you want weather updates please type your city name with no spaces if not just press enter. (Your Location will not be accessed");
-                    const cityName = letmegetloc?.trim();
-                    if (cityName) {
-                        this.City(cityName);
-                    } else {
-                        console.log("the weather will not work.");
-                    }
+                        break;
+                    case "denied":
+
+                        break;
                 }
             })
             .catch(err => {
