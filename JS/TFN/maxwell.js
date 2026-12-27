@@ -2234,7 +2234,7 @@ export class maxwell extends core {
                 }
                 break;
             case "timer":
-                this.find("TFtime").innerHTML = payload.time;
+                this.TfTimeHead.innerHTML = payload.time;
                 switch (data.action) {
                     case "scheduled.timer":
                         switch (payload.system) {
@@ -2684,8 +2684,9 @@ export class maxwell extends core {
                 const hour = now.getHours();
                 const minute = now.getMinutes();
 
+                console.log(`${now.toLocaleTimeString()}`);
                 const key = `${hour}:${minute}`;
-                this.TfTimeHead.innerHTML = key;
+                this.TfTimeHead.innerHTML = "";
                 this.TfWotd.innerHTML = this.site.WordOfTheDay(key);
                 break;
             default:
