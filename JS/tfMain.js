@@ -34,18 +34,6 @@ const indexdb = {
     MasterSoundsContext: SoundsContext,
   });
 
-  TsunamiController.site.NewsArray.push("Mishuba was born at 6 pounds 5 ounces...");
-  TsunamiController.site.NewsArray.push("Mishuba played basketball from 7th to 10th grade.");
-  TsunamiController.site.NewsArray.push("Mishuba received his BA in Sociology from the University of South Carolina in 2014.");
-  TsunamiController.site.NewsArray.push("Mishuba received a Presidential Physical Fitness Award signed by Bill Clinton.");
-  TsunamiController.site.NewsArray.push("Mishuba was a percussionist in school band.");
-  TsunamiController.site.NewsArray.push("Mishuba attended multiple schools across states.");
-  TsunamiController.site.NewsArray.push("Mishuba was a state 400m champion in 2008 and 2009.");
-  TsunamiController.site.NewsArray.push("Mishuba graduated from Blythewood High School.");
-  TsunamiController.site.NewsArray.push("Mishuba ran track at University of South Carolina.");
-  TsunamiController.site.NewsArray.push("Mishuba received TEFL certification in 2017.");
-  TsunamiController.site.NewsArray.push("Mishuba received MS in Entertainment Business from Full Sail University in 2020.");
-
   TsunamiController.site.EnHword(TFwordMishuba);
   //adding words to array list for the word of the day.
 
