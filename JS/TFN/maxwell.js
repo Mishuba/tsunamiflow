@@ -2244,6 +2244,7 @@ export class maxwell extends core {
                         break;
                 }
                 break;
+            /*
             case "timer":
                 switch (data.action) {
                     case "scheduled.timer":
@@ -2262,6 +2263,7 @@ export class maxwell extends core {
                         break;
                 }
                 break;
+            */
             case 'radio':
                 switch (data.action) {
                     case 'receive.radio.file':
@@ -2608,6 +2610,12 @@ export class maxwell extends core {
             }
             this.worker.onerror = (e) => this.handleError(this.worker, e);
 
+            setInterval(async () => {
+                const nowtoday = new Date();
+                this.TfTimeHead.innerHTML = `${nowtoday.toLocaleTimeString()}`;
+                this.site.requestLocation();
+                await this.handleSchedule(`${nowtoday.getHours()}:${nowtoday.getMinutes()}`);
+            }, 1000);
             this.OnServerReady();
 
             if (this.sharedWorker === null) {
@@ -2631,16 +2639,15 @@ export class maxwell extends core {
             case "DOMContentLoaded":
                 this.TfWotd = this.find("tfWordOfTheDay");
                 this.TfTimeHead = this.find("TFtime");
-                setInterval(async () => {
-                    const nowtoday = new Date();
-                    this.TfTimeHead.innerHTML = `${nowtoday.toLocaleTimeString()}`;
-                    this.site.requestLocation();
-                }, 1000);
+
                 const now = new Date();
                 const hour = now.getHours();
                 const minute = now.getMinutes();
+
                 const key = `${hour}:${minute}`;
+
                 this.TfWotd.innerHTML = await this.site.WordOfTheDay(key);
+                this.TfTimeHead.innerHTML = `${now.toLocaleTimeString()}`;
                 this.site.UpdateNews();
                 this.bindNavBar();
 

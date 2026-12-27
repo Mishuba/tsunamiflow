@@ -247,7 +247,7 @@ class TaskWorkerShu {
 
 const Ruby = new TaskWorkerShu();
 
-Ruby.startTime();
+//Ruby.startTime();
 Ruby.setupWorkerThings();
 
 onmessage = async (e) => {
