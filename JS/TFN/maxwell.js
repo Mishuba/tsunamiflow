@@ -15,6 +15,7 @@ export class maxwell extends core {
     mainSectionWidth = 800;
     mainSectionHeight = 600;
     TfWotd = null;
+    TfTimeHead = null;
     mainOffscreenCanvas = null;
     buttonPressed = null;
     reconnectTimer = null;
@@ -2678,13 +2679,14 @@ export class maxwell extends core {
                     await this.initTsunamiWorkers();
                 }
                 this.TfWotd = this.find("tfWordOfTheDay");
+                this.TfTimeHead = this.find("tfTime");
                 const now = new Date();
                 const hour = now.getHours();
                 const minute = now.getMinutes();
 
                 const key = `${hour}:${minute}`;
-                this.TfWotd.innerHTML = key;
-                this.site.WordOfTheDay(key);
+                this.TfTimeHead.innerHTML = key;
+                this.TfWotd.innerHTML = this.site.WordOfTheDay(key);
                 break;
             default:
                 break;
