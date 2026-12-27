@@ -2616,6 +2616,7 @@ export class maxwell extends core {
                 this.site.requestLocation();
                 await this.handleSchedule(`${nowtoday.getHours()}:${nowtoday.getMinutes()}`);
             }, 1000);
+
             this.OnServerReady();
 
             if (this.sharedWorker === null) {
