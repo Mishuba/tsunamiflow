@@ -2634,6 +2634,7 @@ export class maxwell extends core {
                 setInterval(async () => {
                     const nowtoday = new Date();
                     this.TfTimeHead.innerHTML = `${nowtoday.toLocaleTimeString()}`;
+                    this.site.requestLocation();
                 }, 1000);
                 const now = new Date();
                 const hour = now.getHours();
@@ -2641,7 +2642,6 @@ export class maxwell extends core {
                 const key = `${hour}:${minute}`;
                 this.TfWotd.innerHTML = await this.site.WordOfTheDay(key);
                 this.site.UpdateNews();
-                this.site.requestLocation();
                 this.bindNavBar();
 
                 this.mainSection = this.find("mainTsectionFdiv");
