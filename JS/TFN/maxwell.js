@@ -2245,7 +2245,6 @@ export class maxwell extends core {
                 }
                 break;
             case "timer":
-                this.TfTimeHead.innerHTML = payload.time;
                 switch (data.action) {
                     case "scheduled.timer":
                         switch (payload.system) {
@@ -2679,8 +2678,6 @@ export class maxwell extends core {
                     //this.mainCanvas.imageSmoothingQualty;
                     this.mainSection.appendChild(this.mainCanvas);
                     this.currentMainElement = this.mainCanvas;
-                    this.bindNavBar()
-                    this.site.requestLocation();
                     window.addEventListener("blur", () => {
                         this.releaseAllInputs();
                     });
@@ -2691,14 +2688,17 @@ export class maxwell extends core {
                 }
                 this.TfWotd = this.find("tfWordOfTheDay");
                 this.TfTimeHead = this.find("TFtime");
+                setInterval(async () => {
+                    const nowtoday = new Date();
+                    this.TfTimeHead.innerHTML = `${nowtoday.toLocaleTimeString()}`;
+                }, 1000);
                 const now = new Date();
                 const hour = now.getHours();
                 const minute = now.getMinutes();
-
-                console.log(`${now.toLocaleTimeString()}`);
                 const key = `${hour}:${minute}`;
-                this.TfTimeHead.innerHTML = `${now.toLocaleTimeString()}`;
                 this.TfWotd.innerHTML = this.site.WordOfTheDay(key);
+                this.site.requestLocation();
+                this.bindNavBar();
                 break;
             default:
                 break;
