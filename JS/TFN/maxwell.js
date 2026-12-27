@@ -2696,7 +2696,7 @@ export class maxwell extends core {
                 const hour = now.getHours();
                 const minute = now.getMinutes();
                 const key = `${hour}:${minute}`;
-                this.TfWotd.innerHTML = this.site.WordOfTheDay(key);
+                this.TfWotd.innerHTML = await this.site.WordOfTheDay(key);
                 this.site.requestLocation();
                 this.bindNavBar();
                 break;
