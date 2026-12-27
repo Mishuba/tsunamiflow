@@ -2679,14 +2679,14 @@ export class maxwell extends core {
                     await this.initTsunamiWorkers();
                 }
                 this.TfWotd = this.find("tfWordOfTheDay");
-                this.TfTimeHead = this.find("tfTime");
+                this.TfTimeHead = this.find("TFtime");
                 const now = new Date();
                 const hour = now.getHours();
                 const minute = now.getMinutes();
 
                 console.log(`${now.toLocaleTimeString()}`);
                 const key = `${hour}:${minute}`;
-                this.TfTimeHead.innerHTML = "";
+                this.TfTimeHead.innerHTML = `${now.toLocaleTimeString()}`;
                 this.TfWotd.innerHTML = this.site.WordOfTheDay(key);
                 break;
             default:
