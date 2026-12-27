@@ -2202,8 +2202,9 @@ export class maxwell extends core {
             } else if (this.TfWotd.innerHTML === "") {
                 this.TfWotd.innerHTML = this.site.WordOfTheDay(time);
             }
+
             for (const tfRT of this.soundEngine.RadioTimes) {
-                if (word === tfRT) {
+                if (word === tfRT && time) {
                     //this.site.WordOfTheDay(time)
                     console.log(this.soundEngine.AudioElement.src);
                     return;
@@ -2215,6 +2216,16 @@ export class maxwell extends core {
                     }
                 } else if (this.soundEngine.AudioElement.src === "" || this.soundEngine.AudioElement.src === null || this.soundEngine.AudioElement.src === undefined) {
                     this.soundEngine.AudioNetworkState();
+                }
+
+                for (const NewTimes of this.TimerTimes) {
+                    if (time === NewTimes) {
+                        this.site.UpdateNews();
+                    } else {
+                        if (this.find("NTS").innerHTML === "") {
+                            this.site.UpdateNews();
+                        }
+                    }
                 }
             }
         }

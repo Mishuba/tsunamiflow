@@ -1,8 +1,7 @@
-import { HeaderWords} from "./Adult/words.js";
+import { HeaderWords } from "./Adult/words.js";
 export class HeaderNews extends HeaderWords {
-NewsArray = new Array();
-    constructor(options = {})
- {
+    NewsArray = new Array();
+    constructor(options = {}) {
         super(options);
     }
     UpdateNews() {
