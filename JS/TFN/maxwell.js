@@ -2629,28 +2629,24 @@ export class maxwell extends core {
     async onDomEvent(event) {
         switch (event) {
             case "DOMContentLoaded":
+                this.TfWotd = this.find("tfWordOfTheDay");
+                this.TfTimeHead = this.find("TFtime");
+                setInterval(async () => {
+                    const nowtoday = new Date();
+                    this.TfTimeHead.innerHTML = `${nowtoday.toLocaleTimeString()}`;
+                }, 1000);
+                const now = new Date();
+                const hour = now.getHours();
+                const minute = now.getMinutes();
+                const key = `${hour}:${minute}`;
+                this.TfWotd.innerHTML = await this.site.WordOfTheDay(key);
+                this.site.UpdateNews();
+                this.site.requestLocation();
+                this.bindNavBar();
+
                 this.mainSection = this.find("mainTsectionFdiv");
                 this.mainSectionWidth = this.mainSection ? (this.mainSection.clientWidth || this.mainSection.offsetWidth || 800) : 800;
                 this.mainSectionHeight = this.mainSection ? (this.mainSection.clientHeight || this.mainSection.offsetHeight || 600) : 600;
-
-                this.audioSkip = document.createElement("button");
-                this.audioTitle = this.find("TfRadioStuff") || document.createElement('div');
-                this.audioLast = document.createElement('button');
-                this.audioSystem = document.createElement('div');
-                this.audioRestart = document.createElement('button');
-                this.audioStart = document.createElement('button');
-                this.audioSkip = document.createElement('button');
-                this.RadioReady();
-                this.radiodock = document.getElementById("radioDock");
-                this.radiotoggle = document.getElementById("toggleRadio");
-                this.radioheader = document.getElementById("radioHeader");
-                this.RadioCanvas = document.getElementById("TFradioCanvas");
-
-                if (this.radioheader) {
-                    this.radioheader.addEventListener("click", () => {
-                        this.toggleRadioDock();
-                    });
-                }
 
                 if (this.mainSection) {
                     this.iframe.frame.allow = "camera; microphone; geolocation";
@@ -2681,24 +2677,31 @@ export class maxwell extends core {
                     window.addEventListener("blur", () => {
                         this.releaseAllInputs();
                     });
+
+                    this.audioSkip = document.createElement("button");
+                    this.audioTitle = this.find("TfRadioStuff") || document.createElement('div');
+                    this.audioLast = document.createElement('button');
+                    this.audioSystem = document.createElement('div');
+                    this.audioRestart = document.createElement('button');
+                    this.audioStart = document.createElement('button');
+                    this.audioSkip = document.createElement('button');
+                    this.RadioReady();
+                    this.radiodock = document.getElementById("radioDock");
+                    this.radiotoggle = document.getElementById("toggleRadio");
+                    this.radioheader = document.getElementById("radioHeader");
+                    this.RadioCanvas = document.getElementById("TFradioCanvas");
+
+                    if (this.radioheader) {
+                        this.radioheader.addEventListener("click", () => {
+                            this.toggleRadioDock();
+                        });
+                    }
                     this.RadioOffscreenCanvas = this.RadioCanvas.transferControlToOffscreen();
                     this.mainOffscreenCanvas = this.mainCanvas.transferControlToOffscreen();
                     this.updateRadioState();
                     await this.initTsunamiWorkers();
                 }
-                this.TfWotd = this.find("tfWordOfTheDay");
-                this.TfTimeHead = this.find("TFtime");
-                setInterval(async () => {
-                    const nowtoday = new Date();
-                    this.TfTimeHead.innerHTML = `${nowtoday.toLocaleTimeString()}`;
-                }, 1000);
-                const now = new Date();
-                const hour = now.getHours();
-                const minute = now.getMinutes();
-                const key = `${hour}:${minute}`;
-                this.TfWotd.innerHTML = await this.site.WordOfTheDay(key);
-                this.site.requestLocation();
-                this.bindNavBar();
+
                 break;
             default:
                 break;
