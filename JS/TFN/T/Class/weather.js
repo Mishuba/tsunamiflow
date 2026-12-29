@@ -1,6 +1,7 @@
 import { HeaderNews } from "./Elder/news.js";
 export class HeaderWeather extends HeaderNews {
     cityName = null;
+    locationChecking = null;
     constructor(options = {}) {
         super(options)
         this.DSLO = {
