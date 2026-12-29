@@ -2613,7 +2613,6 @@ export class maxwell extends core {
             setInterval(async () => {
                 const nowtoday = new Date();
                 this.TfTimeHead.innerHTML = `${nowtoday.toLocaleTimeString()}`;
-                this.site.requestLocation();
                 await this.handleSchedule(`${nowtoday.getHours()}:${nowtoday.getMinutes()}`);
             }, 1000);
 

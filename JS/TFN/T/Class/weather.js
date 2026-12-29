@@ -45,7 +45,8 @@ export class HeaderWeather extends HeaderNews {
                 let theWeatherFr = `${IWname}, ${IWregion}, ${IWcountry} <br>${IWcText} C: ${IWcTC} F: ${IWcTF} <img src=${IWcIcon}>`;
                 document.getElementById("TFweather").innerHTML = theWeatherFr;
                 //return theWeatherFr;
-                //Make the response do cool stuf.
+                //Make the response do cool stuff.
+                this.locationChecking = false;
             }
         };
         xhr.send();
@@ -81,7 +82,8 @@ export class HeaderWeather extends HeaderNews {
                 document.getElementById("TFweather").innerHTML = theWeatherFr;
                 //return theWeatherFr;
 
-                //Make the response do cool stuff. 
+                //Make the response do cool stuff.
+                this.locationChecking = false;
             }
         };
         userCity.send();
@@ -111,17 +113,23 @@ export class HeaderWeather extends HeaderNews {
             return;
         }
 
+        if (this.locationChecking === true) {
+            return;
+        }
+
         const success = this.LatAndLong.bind(this);
         const failure = this.Error.bind(this);
-        const requestPosition = () => navigator.geolocation.getCurrentPosition(success, failure, this.DSLO);
+        const requestPosition = async () => navigator.geolocation.getCurrentPosition(success, failure, this.DSLO);
 
         navigator.permissions.query({ name: "geolocation" })
-            .then(result => {
+            .then(async (result) => {
                 switch (result.state) {
                     case "granted":
+                        this.locationChecking = true;
                         requestPosition();
                         break;
                     case "prompt":
+                        this.locationChecking = true;
                         if (confirm("TF is asking if you will allow it to access your location.")) {
                             requestPosition();
                         } else {
